@@ -38,3 +38,7 @@ Both meeting presentations follow the Danish script's slide 4 order: Tiltrækker
 ## Slide 4 og 5, 25 November 2026 (GO v44.339)
 
 "Tiltrækker folk" shows Udefra and Indefra on two lines. 20 % is the large orange rate; 40 % in the trial is smaller. The calculator's fine print names the conversion as "erfaringstal fra Europa". CSS cache bumped to v=4.
+
+## Slide order, 29 November 2026 (GO v44.340)
+
+The guarantee slide moved from 2 to 5, after the calculator: 1 box · 2 video · 3 benefits · 4 calculator · 5 guarantee · 6 placement. Slide 3 says "De første seks uger" instead of "I prøveperioden".
