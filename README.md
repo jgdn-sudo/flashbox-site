@@ -42,3 +42,7 @@ Both meeting presentations follow the Danish script's slide 4 order: Tiltrækker
 ## Slide order, 29 November 2026 (GO v44.340)
 
 The guarantee slide moved from 2 to 5, after the calculator: 1 box · 2 video · 3 benefits · 4 calculator · 5 guarantee · 6 placement. Slide 3 says "De første seks uger" instead of "I prøveperioden".
+
+## Slide 3, 29 November 2026 (GO v44.342)
+
+The "En promoter, der betaler jer" punch line is removed (one analogy at a time).
