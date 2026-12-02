@@ -26,7 +26,7 @@ h2{font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:800;margin-bottom:clamp(14px
 .rates strong{display:block;font-family:Archivo,Inter,sans-serif;font-size:clamp(1.8rem,3.4vw,3rem);font-weight:850;color:var(--white);line-height:1}
 .rates span{font-size:clamp(.7rem,1.1vw,.9rem);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fog)}
 .note{font-size:clamp(.72rem,1vw,.85rem);color:var(--fog);margin-top:10px}
-.punch{font-size:clamp(1rem,1.9vw,1.55rem);font-weight:800;color:var(--orange);margin-top:clamp(14px,3vh,30px);line-height:1.2}
+.punch{font-size:clamp(1rem,1.9vw,1.55rem);font-weight:800;color:var(--white);margin-top:clamp(14px,3vh,30px);line-height:1.2}
 .slide--video{padding:clamp(16px,3vh,28px) 20px 90px}
 .video-wrap{position:relative;height:100%;aspect-ratio:9/16;max-width:100%}
 .video-wrap video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:14px;display:block}
@@ -73,5 +73,6 @@ h2{font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:800;margin-bottom:clamp(14px
 .mid--soft{text-transform:none;font-family:Inter,sans-serif;font-weight:500;color:#e9e1d8}
 .benefit .note{margin-top:4px}
 
-.rates>div:first-child strong{font-size:clamp(2.4rem,4.6vw,4rem);color:var(--orange)}
+.rates>div:first-child strong{font-size:clamp(2.4rem,4.6vw,4rem)}
 .rates .rate-minor strong{font-size:clamp(1.3rem,2.4vw,2rem)}
+.benefit h3+.note{color:var(--white);font-size:clamp(.85rem,1.3vw,1.05rem);line-height:1.35}
