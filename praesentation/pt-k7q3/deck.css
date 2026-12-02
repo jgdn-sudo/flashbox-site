@@ -28,8 +28,12 @@ h2{font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:800;margin-bottom:clamp(14px
 .note{font-size:clamp(.72rem,1vw,.85rem);color:var(--fog);margin-top:10px}
 .punch{font-size:clamp(1rem,1.9vw,1.55rem);font-weight:800;color:var(--orange);margin-top:clamp(14px,3vh,30px);line-height:1.2}
 .slide--video{padding:clamp(16px,3vh,28px) 20px 90px}
-.video-wrap{position:relative;height:100%;aspect-ratio:9/16;max-width:100%}
-.video-wrap video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:14px;display:block}
+.video-wrap{position:relative;height:100%;aspect-ratio:9/17.4;max-width:100%;display:flex;flex-direction:column;gap:8px}
+.video-wrap video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000;border-radius:14px;display:block}
+.vbar{display:flex;align-items:center;gap:10px;height:36px;flex:0 0 36px}
+.vbtn{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.vbtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#seek{flex:1;height:36px;accent-color:var(--orange);touch-action:none}
 .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(10,7,6,.55);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .25s}
 .play svg{width:40px;height:40px;fill:#fff;margin-left:6px}
 .play.hidden{opacity:0;pointer-events:none}

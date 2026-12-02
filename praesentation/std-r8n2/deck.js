@@ -38,12 +38,27 @@ deck.addEventListener('touchend', e => {
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
-// Video: play on tap, show the button again when paused or finished.
-function syncPlay() { play.classList.toggle('hidden', !film.paused && !film.ended); film.controls = !film.paused; }
+// Video: no native controls, so nothing covers the box while it plays.
+// Tap the video to pause or resume; the bar below scrubs and restarts.
+const seek = $('seek');
+let scrubbing = false;
+function syncPlay() { play.classList.toggle('hidden', !film.paused && !film.ended); }
+function syncSeek() {
+  if (!scrubbing && film.duration) seek.value = Math.round(film.currentTime / film.duration * 1000);
+  if (!film.paused) requestAnimationFrame(syncSeek);
+}
 play.addEventListener('click', () => { if (film.ended) film.currentTime = 0; film.play(); });
-film.addEventListener('click', () => { if (!film.paused) film.pause(); });
+film.addEventListener('click', () => { if (film.paused) film.play(); else film.pause(); });
 for (const ev of ['play', 'pause', 'ended']) film.addEventListener(ev, syncPlay);
+film.addEventListener('play', syncSeek);
+film.addEventListener('seeked', syncSeek);
 film.addEventListener('ended', () => { film.currentTime = 0; film.pause(); });
+seek.addEventListener('input', () => {
+  scrubbing = true;
+  if (film.duration) film.currentTime = seek.value / 1000 * film.duration;
+});
+seek.addEventListener('change', () => { scrubbing = false; });
+$('restart').addEventListener('click', () => { film.currentTime = 0; seek.value = 0; });
 
 // Fullscreen where supported; on iPad, adding to Home Screen gives the same effect.
 $('fs').addEventListener('click', () => {

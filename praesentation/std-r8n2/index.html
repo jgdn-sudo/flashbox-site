@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=5">
+<link rel="stylesheet" href="deck.css?v=6">
 </head>
 <body>
 <main class="deck" id="deck" aria-roledescription="præsentation">
@@ -35,6 +35,10 @@
   <div class="video-wrap">
     <video id="film" src="video.mp4?v=2" poster="poster.jpg" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
     <button class="play" id="play" type="button" aria-label="Afspil video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+    <div class="vbar">
+      <button class="vbtn" id="restart" type="button" aria-label="Start forfra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+      <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Spol i videoen">
+    </div>
   </div>
 </section>
 
@@ -116,6 +120,6 @@
   <button class="nav-btn nav-btn--fs" id="fs" type="button" aria-label="Fuld skærm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 
-<script type="module" src="deck.js?v=2"></script>
+<script type="module" src="deck.js?v=3"></script>
 </body>
 </html>
