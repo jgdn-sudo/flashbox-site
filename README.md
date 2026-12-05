@@ -61,3 +61,5 @@ The homepage is rebuilt for one reader: a club owner (or co-owner) checking Flas
 - The deal now separates standard (15 %) from lanceringspartner (20 % instead of 15 %, 40 % the first six weeks, minimum DKK 3,500 excl. VAT the first six weeks). The calculator states that it uses the lanceringspartner terms.
 - FAQ modelled on fotonbox.es (cost, earnings, requirements, maintenance, marketing, start and risk) plus "how do you know it works" and guest photos. No claim that Flashbox already runs boxes; the Fotonbox case figures stay out.
 - The pages speak as "vi". People are on `/om-os/` only. Contact: team@flashbox.dk, and WhatsApp, call or SMS to 40 50 54 88.
+
+Later the same day: "En promoter, der betaler jer" did not pass the book's first test (easy to understand) as a headline without context. The headline is now concrete, "Gæsterne tager jeres logo med hjem. Og I tjener på det.", and the promoter analogy is introduced as an analogy ("Tænk på boksen som en promoter …") after the three pillars, where it has context. Share title and image follow.
