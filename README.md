@@ -53,3 +53,11 @@ The homepage is rebuilt for one reader: a club owner (or co-owner) checking Flas
 - Video: `/assets/media/flashbox.mp4` is a 720p web encode of the venue-neutral meeting video (no club logos), loaded only when played. The meeting presentations keep their own copies.
 - Terms on the page mirror Notion's register of current decisions (20 %, 40 % the first six weeks, minimum DKK 3,500 excl. VAT the first six weeks, stop any time). The old homepage's 15 % line and "no guest-count requirement" claim are gone.
 - The calculator keeps its model, IDs and tests and now uses the same header, footer and colours.
+
+## Copy after Salgsbogen, team page and terms split, 5 December 2026 (afternoon)
+
+- One idea per page (Salgsbogen s. 17, Rule of One): "En promoter, der betaler jer", the deck's own analogy. Hero, three pillars and the closing line all prove that one idea.
+- The three pillars are the deck's slide 3: Tiltrækker folk (udefra/indefra), Passer sig selv, Ekstra indtjening, worded as in the Danish Simple Latest script. Features (39 kr., three photos, contactless) live in the video steps and the FAQ (s. 19).
+- The deal now separates standard (15 %) from lanceringspartner (20 % instead of 15 %, 40 % the first six weeks, minimum DKK 3,500 excl. VAT the first six weeks). The calculator states that it uses the lanceringspartner terms.
+- FAQ modelled on fotonbox.es (cost, earnings, requirements, maintenance, marketing, start and risk) plus "how do you know it works" and guest photos. No claim that Flashbox already runs boxes; the Fotonbox case figures stay out.
+- The pages speak as "vi". People are on `/om-os/` only. Contact: team@flashbox.dk, and WhatsApp, call or SMS to 40 50 54 88.

@@ -1,7 +1,8 @@
 /* Beregneren i samme enkle stil som forsiden. */
 .calculator-page [hidden]{display:none!important}
 .calculator-page__main{padding:44px 0 72px}
-.calculator-page__title{font-size:clamp(1.9rem,4.4vw,2.8rem);margin-bottom:28px}
+.calculator-page__title{font-size:clamp(1.9rem,4.4vw,2.8rem);margin-bottom:12px}
+.calculator-page__note{color:var(--muted);max-width:640px;margin-bottom:28px}
 
 .calc-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:stretch}
 .calc-controls,.calc-results{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
