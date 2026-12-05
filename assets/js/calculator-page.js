@@ -5,16 +5,19 @@ const params=new URLSearchParams(location.search);
 for(const id of ['gaester','naetter','personer']){
   const value=params.get(id);if(value!==null&&value.trim()!==''&&Number.isFinite(Number(value)))$(id).value=value;
 }
+const AGREEMENTS={normal:model.STANDARD_TERMS,partner:model.LAUNCH_PARTNER_TERMS};
+if(AGREEMENTS[params.get('aftale')])$('aftale').value=params.get('aftale');
+const terms=()=>AGREEMENTS[$('aftale').value]||model.STANDARD_TERMS;
 function read(){
   const ids=['gaester','naetter','personer'];
   if(!ids.every(id=>$(id).value!==''&&$(id).checkValidity()))return null;
   const guests=Number($('gaester').value),nights=Number($('naetter').value),people=Number($('personer').value);
-  try{return {...model.calculateRange(guests,nights,people,model.STANDARD_TERMS),people};}catch{return null;}
+  try{return {...model.calculateRange(guests,nights,people,terms()),people};}catch{return null;}
 }
 function render(){
   const data=read();$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;
   $('taxLabel').textContent='Ekskl. moms og før skat.';
-  $('termsDescription').textContent=model.DISPLAY_TERMS.description;
+  $('termsDescription').textContent=model.termsDescription(terms());
   $('calculationError').textContent=$('gaester').value===''?'Indtast antal gæster pr. åbningsaften for at se estimatet.':'Udfyld gyldige tal for at se beregningen.';
   if(!data){for(const id of ['annualResult','monthlyResult','annualPrintsResult','monthlyPrintsResult','initialResult','topupResult','regularResult','logoResult','logoMonthly','nightResult','annualPurchases'])$(id).textContent='—';return;}
   const span=(field,format=number)=>{
@@ -32,7 +35,7 @@ function render(){
   $('annualPurchases').textContent=span('annualPurchases')+' køb i første år';
   $('initialResult').textContent=cash('initialTotal');$('topupResult').textContent=cash('guaranteeTopUp');$('regularResult').textContent=cash('annual');
 }
-for(const id of ['gaester','naetter','personer']){
+for(const id of ['aftale','gaester','naetter','personer']){
   $(id).addEventListener('input',render);
   $(id).addEventListener('change',render);
 }

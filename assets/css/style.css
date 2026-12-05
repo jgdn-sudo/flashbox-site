@@ -89,17 +89,23 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .pillar strong{color:var(--text);font-weight:600}
 
 /* Aftalen */
-.deal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:30px;align-items:start}
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;align-items:stretch}
 .deal__card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
-.deal--one{grid-template-columns:minmax(0,620px)}
-.deal__card--main{border-color:rgba(240,149,47,.55);background:linear-gradient(180deg,rgba(240,149,47,.08),rgba(240,149,47,0) 60%),var(--surface)}
+.deal__card--lp{border-color:rgba(240,149,47,.55);background:linear-gradient(180deg,rgba(240,149,47,.08),rgba(240,149,47,0) 60%),var(--surface)}
 .deal__label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:600;color:var(--text)}
 .badge{font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px}
 .deal__big{font:800 clamp(2.4rem,5vw,3.2rem)/1.1 Montserrat,sans-serif;color:var(--accent);letter-spacing:-.02em;margin:12px 0 4px}
 .deal__card p{color:#d8d0c7}
 .deal__card .deal__label{color:var(--text)}
-.deal__list{list-style:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px;color:#d8d0c7}
-.deal__list strong,.terms strong{color:var(--text);font-weight:600}
+.deal__intro{margin-top:22px;max-width:760px;color:#d8d0c7}
+.deal__intro strong{color:var(--text);font-weight:600}
+.deal__rows{margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}
+.deal__rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.deal__rows div:last-child{border-bottom:0;padding-bottom:0}
+.deal__rows dt{color:var(--muted)}
+.deal__rows dd{color:var(--text);font-weight:600;text-align:right;white-space:nowrap}
+.deal__note{margin-top:14px;font-size:.92rem;color:var(--muted)}
+.terms strong{color:var(--text);font-weight:600}
 .terms{margin-top:28px;display:grid;gap:12px;list-style:none;max-width:760px}
 .terms li{position:relative;padding-left:28px;color:#d8d0c7}
 .terms li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--accent)}

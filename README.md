@@ -74,3 +74,7 @@ Supersedes the term figures in the sections above. Numbers are copied from Notio
 - Homepage and `/beregner/` show standard terms only; the 15 % standard card and the public lanceringspartner card are gone.
 - `/praesentation/std-r8n2/` uses standard terms. `/praesentation/pt-k7q3/` uses launch-partner terms (`data-terms="launch-partner"` on the deck): slide 3 shows 25 % with a muted "normalt 20 %", slide 5 shows "Mindst 3.500 kr." with a muted "normalt 2.500 kr.".
 - Reference case, 600 guests, 2 nights, 3 per 100: standard first year 13,029.12 kr. (the 42-day share of 2,695.68 already exceeds the 2,500 floor); launch partner 16,416.80 kr. (3,500 + 1,656 × 7.80).
+
+### Later the same evening: launch partner back on the public site, one per city
+
+Jesper, 5 December 16:15: keep the launch partner on the website. Flashbox picks one launch partner in each city (the first club it partners with there). The homepage now shows the normal deal (20 %, 40 % the first six weeks, minimum DKK 2,500) and the launch partner deal (25 %, 40 %, minimum DKK 3,500) side by side under "Én lanceringspartner i hver by", and supersedes the "standard terms only" line above for the homepage and `/beregner/`. The calculator has an "Aftale" select (default normal; `?aftale=partner` links to the launch partner). The meeting decks are unchanged. A list of cities with a launch partner waits until the first one has signed.

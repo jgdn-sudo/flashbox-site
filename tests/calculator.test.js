@@ -65,11 +65,11 @@ test('both old and canonical calculator URLs contain the same controls and sourc
  const page=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');assert.equal(page,await readFile(new URL('../beregner.html',import.meta.url),'utf8'));
  for(const id of ['gaester','naetter','personer','annualResult','initialResult','topupResult'])assert(page.includes('id="'+id+'"'));
  assert(page.includes('Casenes momsgrundlag'));assert(!page.includes('id="venue"'));assert(!page.includes('app.notion.com'));
- assert(page.includes('mindst 2.500 kr.'));assert(!/(?<!\d)3\.500/.test(page));assert(!/15 %|lanceringspartner/i.test(page));
+ assert(page.includes('id="aftale"'));assert(page.includes('<option value="normal" selected>Normal aftale</option>'));assert(page.includes('én lanceringspartner i hver by'));assert(!/15 %/.test(page));
 });
 test('the site has working canonical calculator links and no calculator form on the homepage',async()=>{
  const page=await readFile(new URL('../index.html',import.meta.url),'utf8');assert(page.includes('href="/beregner/"'));assert(!page.includes('id="gaester"'));assert(!page.includes('24.336'));
- assert(page.includes('Mindst 2.500&nbsp;kr.'));assert(!/(?<!\d)3\.500|15&nbsp;%|anceringspartner/.test(page));
+ assert(page.includes('Mindst 2.500&nbsp;kr.'));assert(page.includes('Mindst 3.500&nbsp;kr.'));assert(page.includes('Én lanceringspartner i hver by.'));assert(page.includes('25&nbsp;%'));assert(!/15&nbsp;%/.test(page));
 });
 test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partner deck',async()=>{
  const std=await readFile(new URL('../praesentation/std-r8n2/index.html',import.meta.url),'utf8');

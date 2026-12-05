@@ -52,3 +52,15 @@ test('guest count starts empty; prints depend on purchases and clear with the in
  assert.equal(f.byId('logoResult').textContent,'1.310 til 2.434');
  f.input('gaester','');assert.equal(f.byId('calculationResults').hidden,true);assert.equal(f.byId('annualPrintsResult').textContent,'—');
 }finally{f.close()}});
+
+test('normal deal is the default; the launch partner deal can be chosen or linked',async()=>{const f=await fixture('?gaester=600');try{
+ assert.equal(f.byId('aftale').value,'normal');
+ assert.match(f.byId('termsDescription').textContent,/20 % de følgende 46 uger.*2\.500 kr\./);
+ f.byId('aftale').value='partner';f.byId('aftale').dispatchEvent(new f.dom.window.Event('change',{bubbles:true}));
+ const lp=model.calculateRange(600,2,2,model.LAUNCH_PARTNER_TERMS);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
+ assert.equal(f.byId('annualResult').textContent,fmt(lp.low.firstYearAnnual)+' til '+fmt(lp.high.firstYearAnnual)+' kr.');
+ assert.equal(f.byId('annualResult').textContent,'12.542 til 20.296 kr.');
+ assert.match(f.byId('termsDescription').textContent,/25 % de følgende 46 uger.*3\.500 kr\./);
+}finally{f.close()}
+ const g=await fixture('?gaester=600&aftale=partner');try{assert.equal(g.byId('aftale').value,'partner');assert.equal(g.byId('annualResult').textContent,'12.542 til 20.296 kr.');}finally{g.close()}
+});

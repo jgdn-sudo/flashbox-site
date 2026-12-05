@@ -13,8 +13,8 @@
 <meta property="og:description" content="Beregn et estimat for jeres klubs indtjening med Flashbox ud fra jeres egne tal.">
 <meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=8">
-<link rel="stylesheet" href="/assets/css/calculator.css?v=6">
+<link rel="stylesheet" href="/assets/css/style.css?v=9">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=7">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -31,10 +31,11 @@
 <main class="calculator-page__main">
 <div class="wrap">
 <h1 class="calculator-page__title">Hvad kan jeres klub tjene?</h1>
-<p class="calculator-page__note">Estimatet bruger vores standardvilkår: 40 % de første seks uger, derefter 20 %, og mindst 2.500 kr. de første seks uger.</p>
+<p class="calculator-page__note">Vælg normal aftale eller lanceringspartner. Vi vælger én lanceringspartner i hver by.</p>
 <div class="calc-layout" id="beregner">
 <form id="calculatorInputs" class="calc-controls">
 <h2>Klubbens tal</h2>
+<div class="field"><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
 <div class="field"><label for="naetter">Åbningsaftener pr. uge</label><select id="naetter" required><option value="0">0 aftener</option><option value="1">1 aften</option><option value="2" selected>2 aftener</option><option value="3">3 aftener</option><option value="4">4 aftener</option><option value="5">5 aftener</option><option value="6">6 aftener</option><option value="7">7 aftener</option></select></div>
 <div class="field"><label for="gaester">Gæster pr. åbningsaften</label><input id="gaester" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Indtast antal gæster" required></div>
 </form>
@@ -67,6 +68,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=6"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=7"></script>
 </body>
 </html>
