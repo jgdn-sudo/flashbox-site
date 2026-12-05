@@ -1,4 +1,4 @@
-import * as model from './calculator.js?v=20261111-net-range';
+import * as model from './calculator.js?v=20261205-terms';
 const $=id=>document.getElementById(id);
 const number=(n,d=0)=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:d}).format(n);
 const params=new URLSearchParams(location.search);
@@ -9,7 +9,7 @@ function read(){
   const ids=['gaester','naetter','personer'];
   if(!ids.every(id=>$(id).value!==''&&$(id).checkValidity()))return null;
   const guests=Number($('gaester').value),nights=Number($('naetter').value),people=Number($('personer').value);
-  try{return {...model.calculateRange(guests,nights,people),people};}catch{return null;}
+  try{return {...model.calculateRange(guests,nights,people,model.STANDARD_TERMS),people};}catch{return null;}
 }
 function render(){
   const data=read();$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;

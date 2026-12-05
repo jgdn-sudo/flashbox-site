@@ -90,7 +90,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 /* Aftalen */
 .deal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:30px;align-items:start}
 .deal__card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
-.deal__card--lp{border-color:rgba(240,149,47,.55);background:linear-gradient(180deg,rgba(240,149,47,.08),rgba(240,149,47,0) 60%),var(--surface)}
+.deal--one{grid-template-columns:minmax(0,620px)}
+.deal__card--main{border-color:rgba(240,149,47,.55);background:linear-gradient(180deg,rgba(240,149,47,.08),rgba(240,149,47,0) 60%),var(--surface)}
 .deal__label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:600;color:var(--text)}
 .badge{font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px}
 .deal__big{font:800 clamp(2.4rem,5vw,3.2rem)/1.1 Montserrat,sans-serif;color:var(--accent);letter-spacing:-.02em;margin:12px 0 4px}

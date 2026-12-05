@@ -8,14 +8,15 @@ async function fixture(query=''){
  const script=await readFile(new URL('../assets/js/calculator-page.js',import.meta.url),'utf8');
  const dom=new JSDOM(html,{url:'https://flashbox.test/beregner/'+query,runScripts:'outside-only'});
  dom.window.__model=model;
- dom.window.eval(script.replace("import * as model from './calculator.js?v=20261111-net-range';",'const model=window.__model;'));
+ dom.window.eval(script.replace("import * as model from './calculator.js?v=20261205-terms';",'const model=window.__model;'));
  const byId=id=>dom.window.document.getElementById(id);
  const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {dom,byId,input,close:()=>dom.window.close()};
 }
 test('calculator shows annual and monthly estimates with optional detail collapsed',async()=>{const f=await fixture('?gaester=600');try{
- assert.equal(f.byId('annualResult').textContent,'10.733 til 16.938 kr.');
- assert.equal(f.byId('monthlyResult').textContent,'894 til 1.411 kr. pr. måned i gennemsnit');
+ assert.equal(f.byId('annualResult').textContent,'9.733 til 16.938 kr.');
+ assert.equal(f.byId('monthlyResult').textContent,'811 til 1.411 kr. pr. måned i gennemsnit');
+ assert.match(f.byId('termsDescription').textContent,/20 % de følgende 46 uger.*Minimumsgarantien er 2\.500 kr\./);
  assert.match(f.byId('taxLabel').textContent,/Ekskl. moms og før skat/);
  assert.equal(f.byId('method').open,false);
  for(const id of ['nightResult','logoResult','initialResult','regularResult'])assert.equal(f.byId(id).closest('details').id,'method');

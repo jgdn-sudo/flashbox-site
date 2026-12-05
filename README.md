@@ -15,7 +15,7 @@ The first-year estimate includes the initial six-week share and then the ongoing
 - Venue names stay in the current page only. Copied links include numerical assumptions and presentation mode, not the venue name. No customer accounts, payments, report collection or dashboard data are added to this public site.
 - The earlier private research calculator supplied interaction/context; its private venue example, internal links and workbook were not copied into the public site. Existing decks, contracts and private script PDFs are separate artifacts and have not been regenerated here.
 
-Run `npm ci` and `npm test` for the 16 arithmetic, DOM-interaction and route tests. `node tools/preview.mjs` serves an optional loopback-only preview at `http://127.0.0.1:48810/beregner/`.
+Run `npm ci` and `npm test` for the arithmetic, DOM-interaction and route tests (20 as of 5 December 2026). `node tools/preview.mjs` serves an optional loopback-only preview at `http://127.0.0.1:48810/beregner/`.
 
 Visual browser QA was unavailable in the development session: browser connection absent and native window capture/input failed. DOM tests validate output and controls, not pixel layout or a real fullscreen transition.
 
@@ -61,3 +61,14 @@ The homepage is rebuilt for one reader: a club owner (or co-owner) checking Flas
 - The deal now separates standard (15 %) from lanceringspartner (20 % instead of 15 %, 40 % the first six weeks, minimum DKK 3,500 excl. VAT the first six weeks). The calculator states that it uses the lanceringspartner terms.
 - FAQ modelled on fotonbox.es (cost, earnings, requirements, maintenance, marketing, start and risk) plus "how do you know it works" and guest photos. No claim that Flashbox already runs boxes; the Fotonbox case figures stay out.
 - The pages speak as "vi". People are on `/om-os/` only. Contact: team@flashbox.dk, and WhatsApp, call or SMS to 40 50 54 88.
+
+## New terms, 5 December 2026 (evening)
+
+Supersedes the term figures in the sections above. Numbers are copied from Notion's register of current decisions.
+
+- Standard, all clubs and every public page: 40 % the first 42 days, then 20 %, minimum DKK 2,500 excl. VAT the first 42 days (only the shortfall is topped up).
+- Launch partner, only Pigen & Trompeten: 40 % the first 42 days, then 25 %, minimum DKK 3,500. 25 % is the ceiling for all clubs.
+- `assets/js/calculator.js` exports `STANDARD_TERMS` and `LAUNCH_PARTNER_TERMS`; every function takes the terms as its last argument and defaults to standard. The calculation model is unchanged.
+- Homepage and `/beregner/` show standard terms only; the 15 % standard card and the public lanceringspartner card are gone.
+- `/praesentation/std-r8n2/` uses standard terms. `/praesentation/pt-k7q3/` uses launch-partner terms (`data-terms="launch-partner"` on the deck): slide 3 shows 25 % with a muted "normalt 20 %", slide 5 shows "Mindst 3.500 kr." with a muted "normalt 2.500 kr.".
+- Reference case, 600 guests, 2 nights, 3 per 100: standard first year 13,029.12 kr. (the 42-day share of 2,695.68 already exceeds the 2,500 floor); launch partner 16,416.80 kr. (3,500 + 1,656 × 7.80).

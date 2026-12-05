@@ -1,7 +1,9 @@
-import * as model from '/assets/js/calculator.js?v=20261111-net-range';
+import * as model from '/assets/js/calculator.js?v=20261205-terms';
 
 const $ = id => document.getElementById(id);
 const deck = $('deck');
+// Terms per deck: data-terms="launch-partner" only on the Pigen & Trompeten deck.
+const terms = deck.dataset.terms === 'launch-partner' ? model.LAUNCH_PARTNER_TERMS : model.STANDARD_TERMS;
 const slides = [...deck.querySelectorAll('.slide')];
 const film = $('film'), play = $('play');
 let i = 0;
@@ -68,7 +70,7 @@ function render() {
   for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(Number(b.dataset.g) === guests));
   let r = null;
   if (raw !== '' && Number.isFinite(guests) && guests >= 0 && guests <= 100000) {
-    try { r = model.calculateRange(guests, nights, 2); } catch { r = null; }
+    try { r = model.calculateRange(guests, nights, 2, terms); } catch { r = null; }
   }
   if (!r) { $('annual').textContent = '—'; $('monthly').textContent = '—'; $('prints').textContent = '—'; $('perNight').textContent = 'Indtast gæster pr. aften'; return; }
   $('annual').textContent = range(r.low.firstYearAnnual, r.high.firstYearAnnual, nf) + ' kr.';
