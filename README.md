@@ -62,6 +62,8 @@ The homepage is rebuilt for one reader: a club owner (or co-owner) checking Flas
 - FAQ modelled on fotonbox.es (cost, earnings, requirements, maintenance, marketing, start and risk) plus "how do you know it works" and guest photos. No claim that Flashbox already runs boxes; the Fotonbox case figures stay out.
 - The pages speak as "vi". People are on `/om-os/` only. Contact: team@flashbox.dk, and WhatsApp, call or SMS to 40 50 54 88.
 
+Later the same day: "En promoter, der betaler jer" did not pass the book's first test (easy to understand) as a headline without context. The headline is now concrete, "Gæsterne tager jeres logo med hjem. Og I tjener på det.", and the promoter analogy is introduced as an analogy ("Forestil jer boksen lidt ligesom en promoter:") after the three pillars, where it has context. Share title and image follow.
+
 ## New terms, 5 December 2026 (evening)
 
 Supersedes the term figures in the sections above. Numbers are copied from Notion's register of current decisions.

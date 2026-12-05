@@ -54,7 +54,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .page-head h1{font-size:clamp(2.3rem,6.2vw,4rem)}
 .hero{padding:56px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(2.3rem,6.2vw,4rem)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem)}
 .hero__lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:#ddd5cc;margin:20px 0 30px;max-width:520px}
 .hero__img{position:relative;margin:0}
 .hero__img img{width:100%;max-height:640px;object-fit:cover;border-radius:16px}
@@ -78,6 +78,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .steps p{color:var(--muted)}
 .punch{margin-top:34px;max-width:760px;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.4 Montserrat,sans-serif;color:var(--text)}
 .punch span{color:var(--accent)}
+.punch .punch__intro{display:block;color:var(--muted);font-size:.8em;font-weight:600;margin-bottom:8px}
 
 /* Tre fordele */
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
