@@ -42,3 +42,14 @@ Both meeting presentations follow the Danish script's slide 4 order: Tiltrækker
 ## Slide order, 29 November 2026 (GO v44.340)
 
 The guarantee slide moved from 2 to 5, after the calculator: 1 box · 2 video · 3 benefits · 4 calculator · 5 guarantee · 6 placement. Slide 3 says "De første seks uger" instead of "I prøveperioden".
+
+## Simplified homepage, 5 December 2026
+
+The homepage is rebuilt for one reader: a club owner (or co-owner) checking Flashbox after a meeting. Four parts only: what it is, a 24-second video with three steps, the deal in plain words, and who is behind it (Jesper and Robert) with phone and email. All animations, placeholder videos, city lists and the old `main.js` are removed. The page has one small inline script that starts the video.
+
+- Logo: the word FLASHBOX in Montserrat ExtraBold, as on the box and at the end of the video. The square mark stays only as the browser and home-screen icon.
+- Accent colour: `#f0952f`, a calmer orange between the old `#ff7a00` and the box/video amber `#f2a02c`.
+- Fonts are self-hosted (`/assets/fonts/`, SIL OFL); no Google Fonts request.
+- Video: `/assets/media/flashbox.mp4` is a 720p web encode of the venue-neutral meeting video (no club logos), loaded only when played. The meeting presentations keep their own copies.
+- Terms on the page mirror Notion's register of current decisions (20 %, 40 % the first six weeks, minimum DKK 3,500 excl. VAT the first six weeks, stop any time). The old homepage's 15 % line and "no guest-count requirement" claim are gone.
+- The calculator keeps its model, IDs and tests and now uses the same header, footer and colours.
