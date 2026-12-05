@@ -8,7 +8,7 @@ async function fixture(query=''){
  const script=await readFile(new URL('../assets/js/calculator-page.js',import.meta.url),'utf8');
  const dom=new JSDOM(html,{url:'https://flashbox.test/beregner/'+query,runScripts:'outside-only'});
  dom.window.__model=model;
- dom.window.eval(script.replace("import * as model from './calculator.js?v=20261205-terms';",'const model=window.__model;'));
+ dom.window.eval(script.replace("import * as model from './calculator.js?v=20261205b-terms';",'const model=window.__model;'));
  const byId=id=>dom.window.document.getElementById(id);
  const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {dom,byId,input,close:()=>dom.window.close()};
@@ -59,8 +59,8 @@ test('normal deal is the default; the launch partner deal can be chosen or linke
  f.byId('aftale').value='partner';f.byId('aftale').dispatchEvent(new f.dom.window.Event('change',{bubbles:true}));
  const lp=model.calculateRange(600,2,2,model.LAUNCH_PARTNER_TERMS);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
  assert.equal(f.byId('annualResult').textContent,fmt(lp.low.firstYearAnnual)+' til '+fmt(lp.high.firstYearAnnual)+' kr.');
- assert.equal(f.byId('annualResult').textContent,'12.542 til 20.296 kr.');
+ assert.equal(f.byId('annualResult').textContent,'12.542 til 21.172 kr.');
  assert.match(f.byId('termsDescription').textContent,/25 % de følgende 46 uger.*3\.500 kr\./);
 }finally{f.close()}
- const g=await fixture('?gaester=600&aftale=partner');try{assert.equal(g.byId('aftale').value,'partner');assert.equal(g.byId('annualResult').textContent,'12.542 til 20.296 kr.');}finally{g.close()}
+ const g=await fixture('?gaester=600&aftale=partner');try{assert.equal(g.byId('aftale').value,'partner');assert.equal(g.byId('annualResult').textContent,'12.542 til 21.172 kr.');}finally{g.close()}
 });

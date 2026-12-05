@@ -8,7 +8,7 @@ export const RANGE_HIGH=1.3;
 // Terms mirror Notion's register (5 December 2026). Standard applies to every club and the public site;
 // launch partner applies only to Pigen & Trompeten. Amounts are excl. VAT; the initial period is 42 days.
 export const STANDARD_TERMS=Object.freeze({initialShare:0.40,share:0.20,minimumInitialIncome:2500});
-export const LAUNCH_PARTNER_TERMS=Object.freeze({initialShare:0.40,share:0.25,minimumInitialIncome:3500});
+export const LAUNCH_PARTNER_TERMS=Object.freeze({initialShare:0.50,share:0.25,minimumInitialIncome:3500});
 const pct=n=>Math.round(n*100)+' %';
 const kr=(n,d=0)=>new Intl.NumberFormat('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n)+' kr.';
 export function termsDescription(terms=STANDARD_TERMS){

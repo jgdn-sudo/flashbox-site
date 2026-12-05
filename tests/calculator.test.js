@@ -7,9 +7,9 @@ const STD=STANDARD_TERMS,LP=LAUNCH_PARTNER_TERMS;
 test('approved after-VAT amounts per purchase for standard and launch-partner terms',()=>{
  assert.equal(PRICE,39);assert.equal(NET_PRICE,31.2);
  assert.deepEqual({...STD},{initialShare:0.40,share:0.20,minimumInitialIncome:2500});
- assert.deepEqual({...LP},{initialShare:0.40,share:0.25,minimumInitialIncome:3500});
+ assert.deepEqual({...LP},{initialShare:0.50,share:0.25,minimumInitialIncome:3500});
  assert.equal(NET_PRICE*STD.initialShare,12.48);assert.equal(NET_PRICE*STD.share,6.24);
- assert.equal(NET_PRICE*LP.initialShare,12.48);assert.equal(Math.round(NET_PRICE*LP.share*100)/100,7.8);
+ assert.equal(NET_PRICE*LP.initialShare,15.6);assert.equal(Math.round(NET_PRICE*LP.share*100)/100,7.8);
  assert(Object.isFrozen(STD)&&Object.isFrozen(LP));
 });
 test('standard terms are the default: 600 guests, two nights, three per hundred',()=>{
@@ -21,7 +21,7 @@ test('standard terms are the default: 600 guests, two nights, three per hundred'
 });
 test('launch-partner terms: 600 guests, two nights, three per hundred is about 16,400',()=>{
  const s=calculateScenario(600,2,3,LP);
- assert.equal(s.initialIncome,2695.68);assert.equal(s.guaranteeTopUp,804.32);assert.equal(s.initialTotal,3500);
+ assert.equal(s.initialIncome,3369.6);assert.equal(s.guaranteeTopUp,130.4);assert.equal(s.initialTotal,3500);
  // 3,500 + 1,656 purchases x 7.80
  assert.equal(s.ongoingFirstYear,12916.8);assert.equal(s.firstYearAnnual,16416.8);assert.equal(s.annual,14601.6);
  assert.equal(calculateRange(600,2,2,LP).base.firstYearAnnual,16416.8);
@@ -34,7 +34,7 @@ test('standard guarantee tops up to 2,500 when the initial share is lower',()=>{
 });
 test('guarantee is only a top-up and is not added when the share is larger',()=>{
  const s=calculateScenario(1000,2,4);assert.equal(s.initialIncome,5990.4);assert.equal(s.guaranteeTopUp,0);assert.equal(s.initialTotal,5990.4);assert.equal(s.firstYearAnnual,28953.6);
- const l=calculateScenario(1000,2,4,LP);assert.equal(l.guaranteeTopUp,0);assert.equal(l.initialTotal,5990.4);assert.equal(l.firstYearAnnual,34694.4);
+ const l=calculateScenario(1000,2,4,LP);assert.equal(l.guaranteeTopUp,0);assert.equal(l.initialTotal,7488);assert.equal(l.firstYearAnnual,36192);
 });
 test('closed scenario carries no guarantee or annual revenue',()=>{
  const s=calculateScenario(600,0,3);assert.equal(s.initialTotal,0);assert.equal(s.firstYearAnnual,0);assert.equal(s.annualPurchases,0);
@@ -45,7 +45,7 @@ test('zero purchases during an otherwise open full-period scenario has only the 
 });
 test('range follows the reference 3 percent and 70 to 130 percent, before guarantee top-ups',()=>{
  const r=calculateRange(600,2,2);assert.equal(r.low.firstYearAnnual,9733.41);assert.equal(r.high.firstYearAnnual,16937.86);assert(Math.abs(r.low.annualPurchases-1310.4)<1e-9);assert(Math.abs(r.high.annualLogoVisits-4867.2)<1e-9);assert(Math.abs(calculateRange(600,2,1).high.annualLogoVisits-2433.6)<1e-9);assert(Math.abs(calculateRange(600,2,1).high.annualPrints-4867.2)<1e-9);assert.equal(calculateRange(600,2,1).high.firstYearAnnual,r.high.firstYearAnnual);
- const l=calculateRange(600,2,2,LP);assert.equal(l.low.firstYearAnnual,12541.76);assert.equal(l.high.firstYearAnnual,20296.22);
+ const l=calculateRange(600,2,2,LP);assert.equal(l.low.firstYearAnnual,12541.76);assert.equal(l.high.firstYearAnnual,21172.32);
 });
 test('invalid values cannot produce misleading numeric results',()=>{
  for(const [g,n,r]of [[NaN,2,3],[600,Infinity,3],[-1,2,3],[600,8,3],[600,1.5,3],[600,2,-1],[600,2,101],[100001,2,3]])assert.throws(()=>calculateScenario(g,n,r));
@@ -59,7 +59,7 @@ test('ordinary-year homepage examples use the same after-VAT basis',()=>{
 test('terms descriptions state the figures of each term set',()=>{
  assert.equal(DISPLAY_TERMS.description,termsDescription(STD));
  for(const text of ['40 % de første seks uger og 20 % de følgende 46 uger','12,48 kr. og 6,24 kr.','Minimumsgarantien er 2.500 kr.'])assert(DISPLAY_TERMS.description.includes(text),text);
- const lp=termsDescription(LP);for(const text of ['og 25 % de følgende 46 uger','12,48 kr. og 7,80 kr.','Minimumsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
+ const lp=termsDescription(LP);for(const text of ['og 25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','Minimumsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
 });
 test('both old and canonical calculator URLs contain the same controls and source caveats',async()=>{
  const page=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');assert.equal(page,await readFile(new URL('../beregner.html',import.meta.url),'utf8'));
