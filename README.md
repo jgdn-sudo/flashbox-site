@@ -107,3 +107,7 @@ Jesper: the line was meant as the title replacing "Ekstra indtjening", not as th
 ### 6 December 2026: benefits as outcomes, not features
 
 Jesper: "jeres logo på hvert billede" is a feature. The first pillar is now "Tiltrækker folk" (same title as slide 3 and the script), with free advertising as its proof: "Den trækker folk hen, hvor den står, og skaber liv. Printene er gratis reklame: jeres logo på køleskabe og i stories." The hero lead names the three outcomes: "Gæsterne køber et minde fra aftenen, og I får en andel af hvert køb. Den trækker folk til, og vi passer den." No claim of more guests at the door (no data yet). The script's slide 3 line waits (Jesper: "vent med script").
+
+### 6 December 2026: the deal in three parts, the guarantee on its own
+
+Jesper's phone: the guarantee column was cut off on mobile and drowned between percentages; "0,83 m² og en stikkontakt" as a hero chip looked random. "Aftalen" now opens with three parts (Det skal vi bruge fra jer · Det står vi for · Det får I); the space part says where it fits best (many people between the wardrobe and the bar) and that we come by, or the club sends a photo. The rate table has two columns (uge 1–6 startbonus, fra uge 7); the guarantee is its own box ("Mindst 2.500 kr." in total for the six weeks; launch partner 3.500 kr.). Hero chips: 0 kr., no staff work, guarantee for six weeks. FAQ adds "Hvad er garantien?" with the amounts. Contact and calculator invite a photo of the spot. Kicker "Klubbens fotoboks" with lines (Jesper's suggestion, Club Machine's device).

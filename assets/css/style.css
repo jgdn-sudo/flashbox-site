@@ -69,8 +69,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
 .facts li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.9rem;font-weight:500;color:#ddd5cc}
 .pillar a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
-.rates{margin-top:28px;max-width:720px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
-.rates__row{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
+.rates{margin-top:22px;max-width:620px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.rates__row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:10px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
 .rates__head{border-top:0;padding-bottom:10px;font-size:.8rem;color:var(--muted);font-weight:600}
 .rates__row span[role=rowheader]{font-weight:600}
 .rates__row small{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
@@ -78,6 +78,11 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .rates__row--lp strong{color:var(--accent)}
 .rates__note{margin-top:14px;max-width:640px;color:#d8d0c7;font-size:.95rem}
 .rates__link{margin-top:18px}
+.rates__head small{display:block;font-weight:400}
+.guarantee{margin-top:22px;max-width:620px;padding:22px 24px;border:1px solid rgba(240,149,47,.45);border-radius:16px;background:var(--surface)}
+.guarantee .split3__label{color:var(--accent)}
+.guarantee__big{font:800 clamp(1.7rem,4.5vw,2.2rem)/1.1 Montserrat,sans-serif;color:var(--text);margin-bottom:8px}
+.guarantee p:last-child{color:#d8d0c7;font-size:.95rem}
 .rates__link a{color:var(--accent);font-weight:600;text-decoration:none}
 .hero__media{margin:0;justify-self:center}
 .video__caption{margin-top:12px;text-align:center;font-size:.85rem;color:var(--muted)}
@@ -204,9 +209,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 }
 @media (max-width:420px){
   .hero__cta .btn{flex:1 1 100%}
-  .rates__row{padding:14px 14px;gap:6px;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr))}
-  .rates__row strong{font-size:1.08rem}
-  .rates__head{font-size:.72rem}
+  .rates__row{padding:14px 16px;gap:8px;grid-template-columns:minmax(0,1.8fr) repeat(2,minmax(0,1fr))}
+  .rates__row strong{font-size:1.2rem}
 }
 .calc-lead{margin-top:28px;padding:26px;border:1px solid rgba(240,149,47,.35);border-radius:16px;background:var(--surface)}
 .calc-lead h2{font-size:1.35rem;margin-bottom:8px}
