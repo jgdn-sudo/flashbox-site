@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=6">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=9">
+<link rel="stylesheet" href="/assets/css/style.css?v=10">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -40,53 +40,47 @@
       <h1>Gæsterne tager jeres logo med hjem. Og I tjener på&nbsp;det.</h1>
       <p class="hero__lead">Flashbox er en fotoboks, hvor gæsterne får et minde fra aftenen med jeres logo på. Vi designer den til jeres klub, betaler for den og passer den. I får en andel af hvert køb.</p>
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#video">Se den på 24 sekunder</a>
-        <a class="btn btn--ghost" href="#kontakt">Skal vi finde pladsen?</a>
+        <a class="btn btn--primary" href="#kontakt">Kontakt os</a>
+        <a class="btn btn--ghost" href="#aftalen">Se aftalen</a>
       </div>
     </div>
-    <figure class="hero__img">
-      <img src="/assets/img/boks.jpg" alt="Flashbox-fotoboksen: sort boks med gardin, skærm og kortlæser" width="900" height="1200">
-      <figcaption class="caption">Visualisering</figcaption>
+    <figure class="hero__media">
+      <div class="video">
+        <video src="/assets/media/flashbox.mp4" poster="/assets/media/flashbox-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Video: sådan bruger gæsterne Flashbox"></video>
+        <button class="video__play" type="button" aria-label="Afspil videoen" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+      </div>
+      <figcaption class="video__caption">Se den i brug · 24 sek.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section" id="video">
-  <div class="wrap how">
-    <div class="how__head">
-      <h2>Det gæsterne oplever</h2>
-      <p class="section__lead">24 sekunder, fra betaling til print.</p>
-    </div>
-    <div class="video">
-      <video src="/assets/media/flashbox.mp4" poster="/assets/media/flashbox-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Video: sådan bruger gæsterne Flashbox"></video>
-      <button class="video__play" type="button" aria-label="Afspil videoen" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
-    </div>
-    <div class="how__body">
-      <ol class="steps">
-        <li><span class="n">1</span><div><h3>De betaler 39&nbsp;kr.</h3><p>Kontaktløst, direkte i boksen.</p></div></li>
-        <li><span class="n">2</span><div><h3>Boksen tager tre billeder</h3><p>Den tæller ned før hvert billede.</p></div></li>
-        <li><span class="n">3</span><div><h3>To print med det samme</h3><p>Et fysisk minde fra aftenen med vennerne. Og to, så de ikke skal slås om det ene.</p></div></li>
-      </ol>
-    </div>
+<section class="section" id="oplevelsen">
+  <div class="wrap">
+    <h2>Det gæsterne oplever</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Gæsterne betaler 39&nbsp;kr.</h3><p>Med kort eller telefon, direkte i boksen.</p></div></li>
+      <li><span class="n">2</span><div><h3>Tre billeder med vennerne</h3><p>Boksen tæller ned, så alle når at stille sig klar.</p></div></li>
+      <li><span class="n">3</span><div><h3>To print med det samme</h3><p>Et fysisk minde fra aftenen. Og to, så de ikke skal slås om det ene.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <section class="section" id="fordele">
   <div class="wrap">
-    <h2>Det får klubben ud af den</h2>
+    <h2>Det får I ud af den</h2>
     <div class="pillars">
       <article class="pillar">
         <h3>Tiltrækker folk</h3>
-        <p><strong>Udefra.</strong> Jeres logo er på hvert print. Forestil jer mandag morgen: jeres klub i en story på Instagram eller på et køleskab. En flyer, folk faktisk gerne vil beholde.</p>
-        <p><strong>Indefra.</strong> Boksen trækker folk hen, hvor den står, og skaber liv i roligere hjørner.</p>
+        <p><strong>Uden for klubben.</strong> Jeres logo er på hvert print. Mandag morgen hænger printet på et køleskab eller ligger i en story på Instagram. En flyer, folk faktisk gerne vil beholde.</p>
+        <p><strong>Inde i klubben.</strong> Boksen trækker folk til og skaber liv, hvor den står.</p>
       </article>
       <article class="pillar">
         <h3>Passer sig selv</h3>
-        <p>I skal ikke tænke på den. Vi skifter papir og tager al support, og jeres personale skal ikke passe den.</p>
+        <p>I skal ikke tænke på den. Vi skifter papir og ordner alt det tekniske, og jeres personale skal ikke passe den.</p>
       </article>
       <article class="pillar">
         <h3>Ekstra indtjening</h3>
-        <p>Gæsterne betaler, og I får en andel af hvert eneste køb. Klubben betaler ingenting.</p>
+        <p>Gæsterne betaler, og I får en andel af hvert eneste køb. Det koster ikke klubben en krone.</p>
       </article>
     </div>
     <p class="punch"><span class="punch__intro">Forestil jer boksen lidt ligesom en promoter:</span> Han står i jeres klub hver aften, tiltrækker gæster og passer sig selv. Men i stedet for at I betaler ham, <span>betaler han jer.</span></p>
@@ -97,7 +91,7 @@
   <div class="wrap">
     <h2>Aftalen</h2>
     <p class="section__lead">Vi betaler boksen, opsætningen og driften. Gæsterne betaler 39&nbsp;kr., og I får en andel af hvert køb.</p>
-    <p class="deal__intro"><strong>Én lanceringspartner i hver by.</strong> Den første klub, vi samarbejder med i en by, får bedre vilkår. Der er kun én pr. by.</p>
+    <p class="deal__intro"><strong>Én lanceringspartner i hver by.</strong> Den første klub, vi samarbejder med i en by, får bedre vilkår.</p>
     <div class="deal">
       <div class="deal__card">
         <p class="deal__label">Normal aftale</p>
@@ -120,7 +114,7 @@
     </div>
     <p class="deal__note">Beløbene er ekskl. moms. Tjener I mindre end garantien de første seks uger, betaler vi forskellen.</p>
     <ul class="terms">
-      <li><strong>Prøveperiode på seks uger.</strong> Bagefter ser vi tallene igennem sammen, og I beslutter, om boksen skal blive.</li>
+      <li><strong>Prøveperiode på seks uger.</strong> Bagefter ser vi tallene igennem sammen og beslutter, om boksen skal blive.</li>
       <li><strong>Stop når som helst.</strong> Vi henter boksen og sætter det hele tilbage, præcis som det var før.</li>
       <li><strong>Ingen køb og intet abonnement.</strong> Boksen er vores.</li>
     </ul>
@@ -146,7 +140,7 @@
       </details>
       <details>
         <summary>Hvem står for papir, service og reparationer?</summary>
-        <p>Det gør vi. Vi skifter papir og tager al support, og jeres personale skal ikke passe boksen. Vores nummer står inde i boksen. Vi reagerer samme dag og går efter at have den kørende igen inden for et døgn.</p>
+        <p>Det gør vi. Vi skifter papir og ordner alt det tekniske, og jeres personale skal ikke passe boksen. Vores nummer står inde i boksen. Driller den, reagerer vi samme dag og går efter at have den kørende igen inden for et døgn.</p>
       </details>
       <details>
         <summary>Virker boksen også som markedsføring?</summary>
@@ -154,7 +148,7 @@
       </details>
       <details>
         <summary>Hvordan kommer vi i gang, og hvad er risikoen?</summary>
-        <p>Vi tager en runde i klubben sammen og finder pladsen, hvor boksen gør mest. I godkender placering, kabler og design, før vi sætter den op. Derefter er det en prøveperiode på seks uger, og I kan stoppe når som helst. Så henter vi boksen og sætter det hele tilbage, præcis som det var før.</p>
+        <p>Vi kommer forbi og finder det bedste sted til boksen sammen med jer. I godkender placering, kabler og design, før vi sætter den op. De første seks uger er en prøveperiode, og I kan stoppe når som helst. Så henter vi boksen og sætter det hele tilbage, præcis som det var før.</p>
       </details>
       <details>
         <summary>Hvordan ved I, at det virker?</summary>
@@ -170,8 +164,8 @@
 
 <section class="section" id="kontakt">
   <div class="wrap">
-    <h2>Skal vi finde pladsen?</h2>
-    <p class="section__lead">En runde i klubben, og vi peger ud, hvor boksen gør mest. Skriv eller ring til os.</p>
+    <h2>Skal vi kigge forbi?</h2>
+    <p class="section__lead">Vi går en tur i klubben med jer og finder det bedste sted til boksen. Skriv eller ring til os.</p>
     <div class="contact">
       <a class="btn btn--primary contact__wa" href="https://wa.me/4540505488">Skriv på WhatsApp</a>
       <a class="btn btn--ghost" href="tel:+4540505488">Ring</a>

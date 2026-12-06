@@ -80,3 +80,9 @@ Supersedes the term figures in the sections above. Numbers are copied from Notio
 Jesper, 5 December 16:15: keep the launch partner on the website. Flashbox picks one launch partner in each city (the first club it partners with there). The homepage now shows the normal deal (20 %, 40 % the first six weeks, minimum DKK 2,500) and the launch partner deal (25 %, 40 %, minimum DKK 3,500) side by side under "Én lanceringspartner i hver by", and supersedes the "standard terms only" line above for the homepage and `/beregner/`. The calculator has an "Aftale" select (default normal; `?aftale=partner` links to the launch partner). The meeting decks are unchanged. A list of cities with a launch partner waits until the first one has signed.
 
 Jesper, 5 December 16:23: launch partner gets 50 % the first six weeks (double of 25 %), then 25 %; guarantee 3,500. Normal deal unchanged: 40 % / 20 % / 2,500.
+
+## Copy pass and video as the first visual, 6 December 2026
+
+- The box image (a visualisation that cut off the top of the box) is gone. The 24-second video now sits in the hero, with the print-with-logo frame as poster and "Se den i brug · 24 sek." under it. Hero buttons: "Kontakt os" and "Se aftalen".
+- The guest steps are their own short section ("Det gæsterne oplever"), three in a row.
+- Plain-language pass: "Uden for klubben / Inde i klubben" instead of "Udefra / Indefra"; "skaber liv, hvor den står" instead of "i roligere hjørner"; "ordner alt det tekniske" instead of "tager al support"; "finder det bedste sted til boksen" instead of "hvor boksen gør mest"; "Skal vi kigge forbi?" as the contact heading; the six-week review is decided together, as in the register.
