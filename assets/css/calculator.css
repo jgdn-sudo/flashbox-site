@@ -20,7 +20,10 @@
 .calc-result-heading h2{overflow-wrap:anywhere;min-width:0}
 .calc-badge{color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:999px;font-size:.7rem;letter-spacing:.05em;white-space:nowrap}
 .calc-big-label,.calc-secondary-label{font-size:.92rem;color:var(--muted)}
+.calc-money{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;align-items:start}
+.calc-regular{padding:14px;background:var(--surface-2);border-radius:10px}
 .calc-big{font:800 clamp(1.9rem,4.4vw,3.2rem)/1.15 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--accent);margin:8px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.calc-money .calc-big{font-size:clamp(1.7rem,3vw,2.4rem)}
 .calc-monthly{color:#d8d0c7}
 .calc-tax{font-size:.85rem;color:var(--muted);margin-top:10px}
 .calc-print-summary{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
