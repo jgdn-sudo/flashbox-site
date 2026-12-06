@@ -8,24 +8,22 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flashbox">
-<meta name="theme-color" content="#0a0706">
+<meta name="theme-color" content="#0b0a09">
 <title>Flashbox</title>
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=10">
+<link rel="stylesheet" href="deck.css?v=11">
 </head>
 <body>
+<header class="bar" aria-hidden="true"><span class="wordmark">FLASHBOX</span></header>
 <main class="deck" id="deck" data-terms="standard" aria-roledescription="præsentation">
 
 <section class="slide" data-n="1" aria-label="Flashbox">
   <div class="split">
     <div class="copy">
-      <p class="kicker">FLASHBOX</p>
-      <h1>Fotoboks til natklubber</h1>
-      <p class="lead">Et fysisk minde fra aftenen</p>
+      <p class="kicker">Klubbens fotoboks</p>
+      <h1>Designet til<br>jeres klub</h1>
+      <p class="lead">Et fysisk minde fra aftenen, med jeres logo på.</p>
     </div>
     <figure class="photo"><img src="boks.jpg" alt="Flashbox-fotoboksen" width="900" height="1200"><figcaption>Visualisering</figcaption></figure>
   </div>
@@ -42,14 +40,16 @@
 <section class="slide" data-n="3" aria-label="Tre fordele">
   <div class="split">
     <div class="copy">
-      <div class="benefit"><h3>Tiltrækker folk</h3><p class="sub">Udefra<br>Indefra</p></div>
-      <div class="benefit"><h3>Passer sig selv</h3></div>
-      <div class="benefit">
-        <h3>I betaler intet. I bliver betalt.</h3>
-        <p class="sub"><b>20 %</b> af hvert køb <small>ekskl. moms</small></p>
-        <p class="sub"><b>40 %</b> de første seks uger</p>
-      </div>
-      <p class="punch">En promoter, der betaler jer</p>
+      <p class="kicker">Det får I ud af den</p>
+      <ol class="benefits">
+        <li><span class="num">01</span><div><h3>Tiltrækker folk</h3><p>Gratis reklame udefra. Liv indefra.</p></div></li>
+        <li><span class="num">02</span><div><h3>Passer sig selv</h3><p>Vi står for papir, service og support.</p></div></li>
+        <li><span class="num">03</span><div><h3>I betaler intet. I&nbsp;bliver betalt.</h3>
+          <div class="rates"><div><b>40 %</b><span>de første seks uger</span></div><div><b>20 %</b><span>af hvert køb derefter</span></div></div>
+          <p class="note">Ekskl. moms</p>
+        </div></li>
+      </ol>
+      <p class="punch">En promoter, der betaler jer.</p>
     </div>
     <figure class="photo photo--cut"><img src="prints.png" alt="Fotostrips med plads til klubbens logo" loading="lazy"></figure>
   </div>
@@ -57,7 +57,8 @@
 
 <section class="slide" data-n="4" aria-label="Jeres tal">
   <div class="calc">
-    <h2>Jeres tal</h2>
+    <p class="kicker">Jeres tal</p>
+    <h2>Hvad kan I tjene?</h2>
     <div class="calc-grid">
       <form class="calc-in" id="calcForm" autocomplete="off">
         <label for="naetter">Åbningsaftener pr. uge</label>
@@ -86,22 +87,22 @@
 
 <section class="slide" data-n="5" aria-label="Indtjeningsgaranti">
   <div class="solo">
-    <p class="kicker">FLASHBOX</p>
-    <p class="label">Indtjeningsgaranti · de første seks uger</p>
+    <p class="kicker">Indtjeningsgaranti</p>
     <p class="big">Mindst 2.500 kr.</p>
-    <p class="small">Eksklusiv moms</p>
-    <p class="mid">Vi betaler forskellen</p>
+    <p class="lead">De første seks uger, ekskl. moms.</p>
+    <p class="statement">Tjener I mindre, betaler vi forskellen.</p>
     <p class="pill">Stop når som helst</p>
   </div>
 </section>
 
 <section class="slide" data-n="6" aria-label="Placering">
   <div class="solo">
-    <p class="kicker">FLASHBOX</p>
-    <p class="label">Placeringen vælger vi sammen</p>
-    <p class="big">Skal vi finde pladsen?</p>
-    <p class="mid mid--soft">En runde i klubben, og vi peger ud, hvor den gør mest</p>
-    <p class="mid mid--soft">Den fylder 0,83 m² og skal bruge en stikkontakt</p>
+    <p class="kicker">Placeringen vælger vi sammen</p>
+    <h2>Skal vi finde pladsen?</h2>
+    <ul class="checks">
+      <li>En runde i klubben, og vi peger ud, hvor den gør mest</li>
+      <li>Den fylder 0,83 m² og skal bruge en stikkontakt</li>
+    </ul>
   </div>
 </section>
 
