@@ -70,7 +70,7 @@ test('both old and canonical calculator URLs contain the same controls and sourc
 test('the site has working canonical calculator links and no calculator form on the homepage',async()=>{
  const page=await readFile(new URL('../index.html',import.meta.url),'utf8');assert(page.includes('href="/beregner/"'));assert(!page.includes('id="gaester"'));assert(!page.includes('24.336'));
  assert(page.includes('2.500&nbsp;kr.'));assert(page.includes('3.500&nbsp;kr.'));assert(page.includes('Første klub i hver by'));assert(page.includes('25&nbsp;%'));assert(page.includes('40&nbsp;%'));assert(!/15&nbsp;%/.test(page));
- assert(page.includes('href="sms:+4540505488?&amp;body='));assert(page.includes('Under 1&nbsp;m²'));assert(!page.includes('strøm'));
+ assert(page.includes('href="sms:+4540505488?&amp;body='));assert(page.includes('0,83&nbsp;m²'));assert(page.includes('<h1>I betaler intet.<br>I&nbsp;bliver betalt.</h1>'));assert.equal((page.match(/<\/h1>/g)||[]).length,1);assert(!/[^&]nbsp;/.test(page));assert(!page.includes('strøm'));
 });
 test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partner deck',async()=>{
  const std=await readFile(new URL('../praesentation/std-r8n2/index.html',import.meta.url),'utf8');
