@@ -85,6 +85,13 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .pillar strong{color:var(--text);font-weight:600}
 
 /* Aftalen */
+.flow{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}
+.flow li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.flow .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font:800 1rem Montserrat,sans-serif}
+.flow h3{font-size:1.1rem;margin:7px 0 6px}
+.flow p{color:#d8d0c7}
+.flow strong{color:var(--accent);font-weight:700}
+#aftalen .deal__intro{margin-top:40px}
 .deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;align-items:stretch}
 .deal__card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
 .deal__card--lp{border-color:rgba(240,149,47,.55);background:linear-gradient(180deg,rgba(240,149,47,.08),rgba(240,149,47,0) 60%),var(--surface)}
@@ -94,7 +101,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .deal__card p{color:#d8d0c7}
 .deal__steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .deal__steps div{display:flex;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:14px 16px}
-.deal__steps span{display:block;font-size:.85rem;color:var(--muted)}
+.deal__steps span{display:block;font-size:.9rem;font-weight:600;color:var(--text)}
+.deal__steps small{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
 .deal__steps strong{display:block;margin-top:auto;padding-top:4px;font:800 clamp(1.9rem,4vw,2.5rem)/1.1 Montserrat,sans-serif;color:var(--accent);letter-spacing:-.02em}
 .deal__steps div+div strong{color:var(--text)}
 .deal__of{margin-top:10px;font-size:.95rem}
@@ -162,7 +170,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
   .page-head{padding:36px 0 32px}
   .section{padding:56px 0}
   .video{width:100%}
-  .steps{grid-template-columns:1fr}
+  .steps,.flow{grid-template-columns:1fr}
   .pillar,.deal__card,.member{padding:22px}
   .team{grid-template-columns:1fr}
 }

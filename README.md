@@ -91,3 +91,7 @@ Jesper, 5 December 16:23: launch partner gets 50 % the first six weeks (double o
 
 - Headline is now "Reklame, der betaler jer." (Rule of One, Salgsbogen s. 17: one idea that is easy to understand, believable and interesting; the three pillars and the promoter analogy all prove it). The previous headline carried two ideas and described the mechanism (logo goes home) rather than the outcome.
 - Each deal card shows the rate as a sequence, "De første seks uger 40 %" then "Derefter 20 %" (launch partner 50 % then 25 %, "i stedet for 40 % og 20 %"), so nobody reads the six-week rate as an extra on top.
+
+### 6 December 2026: the deal as one thread (test, startbonus, review, normal share)
+
+Jesper: keep the six-week boost for everyone (the point is an easier yes, not the money), but it must not be confusing. "Aftalen" now tells one sequence: (1) the first six weeks we test the spot, and because the club lends the space it gets a startbonus (double share and a guarantee); (2) then we review the numbers together, judged on how many used the box and what the normal share gives (Salgsbogen s. 31: agree beforehand what decides whether the trial was worth continuing); (3) if it stays, the club gets its normal share. The cards label the two rates "Startbonus · uge 1–6" and "Derefter · fra uge 7". Numbers unchanged.
