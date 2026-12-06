@@ -121,3 +121,7 @@ Same evening: FAQ space answer no longer repeats "passer bedst … garderoben og
 Same evening: calculator shows purchases per night ("Svarer til 11 til 20 køb på en aften" at 500 guests, 2 nights); prints are called fotostrips on the calculator, both decks and the payment FAQ (Jesper; matches the club app).
 Same evening: the guarantee is named "Indtjeningsgaranti" (Jesper) on the homepage (chip, deal box, FAQ), in the calculator terms text and on slide 5 of both decks. The UI test now strips any calculator.js version query.
 Same evening: calculator links say "Se, hvad I kan tjene med jeres tal →" (Jesper), matching the hero button.
+
+### 6 December 2026, late: sleeker meeting decks
+
+Both decks (/praesentation/pt-k7q3/ and /praesentation/std-r8n2/) now use the site's own fonts (Montserrat, Inter; Google Fonts dropped) and colours, a fixed brand bar (FLASHBOX, plus "× Pigen & Trompeten" on that deck), kickers with a line, white sentence-case headings, and orange only for key numbers. Slide 1 "Designet til Pigen & Trompeten"; slide 3 numbered benefits with the rates large; slide 4 "Hvad kan I tjene?"; slide 5 the guarantee in one line; slide 6 two checks. Same six slides in the same order, so the script still fits. Jesper approved ("Yy").
