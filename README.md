@@ -103,3 +103,7 @@ Approved by Jesper 6 Dec ("ja ændre det"; "husk vacation, ikke features") after
 ### 6 December 2026: headline says what it is; "I betaler intet. I bliver betalt." is the third benefit
 
 Jesper: the line was meant as the title replacing "Ekstra indtjening", not as the page headline. H1 is now "En fotoboks, der tjener penge til jeres klub."; the third pillar and both decks use "I betaler intet. I bliver betalt.". Lead says guests buy (so "hvert køb" makes sense). Guarantee column reads "Garanti i alt, uge 1–6"; a calculator link sits under the table. FAQ: "Hvad hvis gæsterne ikke bruger den?" and "Hvordan ved I, at det virker?" (back). Contact and calculator ask for a personal estimate ("personligt bud"), also in the prefilled SMS.
+
+### 6 December 2026: benefits as outcomes, not features
+
+Jesper: "jeres logo på hvert billede" is a feature. The first pillar is now "Tiltrækker folk" (same title as slide 3 and the script), with free advertising as its proof: "Den trækker folk hen, hvor den står, og skaber liv. Printene er gratis reklame: jeres logo på køleskabe og i stories." The hero lead names the three outcomes: "Gæsterne køber et minde fra aftenen, og I får en andel af hvert køb. Den trækker folk til, og vi passer den." No claim of more guests at the door (no data yet). The script's slide 3 line waits (Jesper: "vent med script").
