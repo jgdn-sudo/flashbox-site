@@ -68,6 +68,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .rates__row strong{font:800 1.3rem/1 Montserrat,sans-serif;color:var(--text)}
 .rates__row--lp strong{color:var(--accent)}
 .rates__note{margin-top:14px;max-width:640px;color:#d8d0c7;font-size:.95rem}
+.rates__link{margin-top:18px}
+.rates__link a{color:var(--accent);font-weight:600;text-decoration:none}
 .hero__media{margin:0;justify-self:center}
 .video__caption{margin-top:12px;text-align:center;font-size:.85rem;color:var(--muted)}
 

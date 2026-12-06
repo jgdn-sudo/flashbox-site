@@ -71,5 +71,5 @@ test('normal deal is the default; the launch partner deal can be chosen or linke
 
 test('the sms link carries the entered guests and nights',async()=>{const f=await fixture('?gaester=600&naetter=3');try{
  const href=decodeURIComponent(f.byId('smsLead').getAttribute('href'));
- assert(href.startsWith('sms:+4540505488?&body='));assert(href.includes('ca. 600 gæster pr. aften og åbent 3 aftener om ugen'));
+ assert(href.startsWith('sms:+4540505488?&body='));assert(href.includes('ca. 600 gæster pr. aften og åbent 3 aftener om ugen'));assert(href.includes('personligt bud'));
 }finally{f.close();}});
