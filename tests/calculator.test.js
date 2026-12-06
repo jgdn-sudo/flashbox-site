@@ -58,8 +58,8 @@ test('ordinary-year homepage examples use the same after-VAT basis',()=>{
 });
 test('terms descriptions state the figures of each term set',()=>{
  assert.equal(DISPLAY_TERMS.description,termsDescription(STD));
- for(const text of ['40 % de første seks uger og 20 % de følgende 46 uger','12,48 kr. og 6,24 kr.','Minimumsgarantien er 2.500 kr.'])assert(DISPLAY_TERMS.description.includes(text),text);
- const lp=termsDescription(LP);for(const text of ['og 25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','Minimumsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
+ for(const text of ['40 % de første seks uger og 20 % de følgende 46 uger','12,48 kr. og 6,24 kr.','Indtjeningsgarantien er 2.500 kr.'])assert(DISPLAY_TERMS.description.includes(text),text);
+ const lp=termsDescription(LP);for(const text of ['og 25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','Indtjeningsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
 });
 test('both old and canonical calculator URLs contain the same controls and source caveats',async()=>{
  const page=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');assert.equal(page,await readFile(new URL('../beregner.html',import.meta.url),'utf8'));
@@ -70,7 +70,7 @@ test('both old and canonical calculator URLs contain the same controls and sourc
 test('the site has working canonical calculator links and no calculator form on the homepage',async()=>{
  const page=await readFile(new URL('../index.html',import.meta.url),'utf8');assert(page.includes('href="/beregner/"'));assert(!page.includes('id="gaester"'));assert(!page.includes('24.336'));
  assert(page.includes('2.500&nbsp;kr.'));assert(page.includes('3.500&nbsp;kr.'));assert(page.includes('Første klub i hver by'));assert(page.includes('25&nbsp;%'));assert(page.includes('40&nbsp;%'));assert(!/15&nbsp;%/.test(page));
- assert(page.includes('href="sms:+4540505488?&amp;body='));assert(page.includes('0,83&nbsp;m²'));assert(page.includes('<h1>En fotoboks, der tjener penge til jeres klub.</h1>'));assert(page.includes('<h3>I betaler intet. I&nbsp;bliver betalt.</h3>'));assert(page.includes('Garanti de første seks uger'));assert(page.includes('<summary>Hvad er garantien?</summary>'));assert(page.includes('Det skal vi bruge fra jer'));assert(page.includes('Til klubber med fyldte aftener'));assert(page.includes('Sådan kommer boksen op hos jer'));assert(page.includes('Mindst 500 gæster på en typisk aften'));assert(page.includes('<h3>Tiltrækker folk</h3>'));assert(!page.includes('minde fra aftenen med jeres logo'));assert.equal((page.match(/<\/h1>/g)||[]).length,1);assert(!/[^&]nbsp;/.test(page));assert(!page.includes('strøm'));
+ assert(page.includes('href="sms:+4540505488?&amp;body='));assert(page.includes('0,83&nbsp;m²'));assert(page.includes('<h1>En fotoboks, der tjener penge til jeres klub.</h1>'));assert(page.includes('<h3>I betaler intet. I&nbsp;bliver betalt.</h3>'));assert(page.includes('Indtjeningsgaranti · de første seks uger'));assert(page.includes('<summary>Hvad er indtjeningsgarantien?</summary>'));assert(page.includes('Det skal vi bruge fra jer'));assert(page.includes('Til klubber med fyldte aftener'));assert(page.includes('Sådan kommer boksen op hos jer'));assert(page.includes('Mindst 500 gæster på en typisk aften'));assert(page.includes('<h3>Tiltrækker folk</h3>'));assert(!page.includes('minde fra aftenen med jeres logo'));assert.equal((page.match(/<\/h1>/g)||[]).length,1);assert(!/[^&]nbsp;/.test(page));assert(!page.includes('strøm'));
 });
 test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partner deck',async()=>{
  const std=await readFile(new URL('../praesentation/std-r8n2/index.html',import.meta.url),'utf8');
