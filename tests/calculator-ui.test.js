@@ -73,3 +73,8 @@ test('the sms link carries the entered guests and nights',async()=>{const f=awai
  const href=decodeURIComponent(f.byId('smsLead').getAttribute('href'));
  assert(href.startsWith('sms:+4540505488?&body='));assert(href.includes('ca. 600 gæster pr. aften og åbent 3 aftener om ugen'));assert(href.includes('personligt bud'));
 }finally{f.close();}});
+
+test('the calculator shows purchases per night and calls the prints fotostrips',async()=>{const f=await fixture('?gaester=500&naetter=2');try{
+ assert.equal(f.byId('purchasesNightResult').textContent,'Svarer til 11 til 20 køb på en aften.');
+ assert(f.dom.window.document.body.textContent.includes('Fotostrips med jeres logo med hjem pr. år'));
+}finally{f.close();}});

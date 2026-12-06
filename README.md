@@ -118,3 +118,4 @@ Jesper asked for Club Machine's "for whom" and "process" sections. After the her
 Same day: "klarer sig bedst" instead of "gør det bedst"; "Man tager billeder med vennerne" removed from the fit list (Jesper: it is the culture in the country, not a club criterion).
 Same day, evening: Aftalen lead "Boksen er vores ansvar." (Jesper), instead of "Boksen er vores."
 Same evening: FAQ space answer no longer repeats "passer bedst … garderoben og baren" (already in "Til klubber med fyldte aftener").
+Same evening: calculator shows purchases per night ("Svarer til 11 til 20 køb på en aften" at 500 guests, 2 nights); prints are called fotostrips on the calculator, both decks and the payment FAQ (Jesper; matches the club app).

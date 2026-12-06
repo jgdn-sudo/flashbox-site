@@ -27,7 +27,7 @@ function render(){
   $('taxLabel').textContent='Ekskl. moms og før skat.';
   $('termsDescription').textContent=model.termsDescription(terms());
   $('calculationError').textContent=$('gaester').value===''?'Indtast antal gæster pr. åbningsaften for at se estimatet.':'Udfyld gyldige tal for at se beregningen.';
-  if(!data){for(const id of ['annualResult','monthlyResult','regularMonthlyResult','annualPrintsResult','monthlyPrintsResult','initialResult','topupResult','regularResult','logoResult','logoMonthly','nightResult','annualPurchases'])$(id).textContent='—';return;}
+  if(!data){for(const id of ['annualResult','monthlyResult','regularMonthlyResult','annualPrintsResult','monthlyPrintsResult','initialResult','topupResult','regularResult','logoResult','logoMonthly','nightResult','annualPurchases','purchasesNightResult'])$(id).textContent='—';return;}
   const span=(field,format=number)=>{
     const low=data.low[field],high=data.high?.[field];
     if(!Number.isFinite(low))return '—';return high===undefined||Math.abs(high-low)<0.005?format(low):format(low)+' til '+format(high);
@@ -36,6 +36,7 @@ function render(){
   const monthlyCash=field=>span(field,n=>number(n/12))+' kr.';
   $('annualResult').textContent=cash('firstYearAnnual');
   $('monthlyResult').textContent=monthlyCash('firstYearAnnual')+' pr. måned i gennemsnit';
+  $('purchasesNightResult').textContent='Svarer til '+span('purchasesPerNight')+' køb på en aften.';
   $('regularMonthlyResult').textContent=monthlyCash('annual');
   $('annualPrintsResult').textContent=span('annualPrints');
   $('monthlyPrintsResult').textContent=span('annualPrints',n=>number(n/12))+' pr. måned i gennemsnit';
