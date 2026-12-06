@@ -69,7 +69,8 @@ test('both old and canonical calculator URLs contain the same controls and sourc
 });
 test('the site has working canonical calculator links and no calculator form on the homepage',async()=>{
  const page=await readFile(new URL('../index.html',import.meta.url),'utf8');assert(page.includes('href="/beregner/"'));assert(!page.includes('id="gaester"'));assert(!page.includes('24.336'));
- assert(page.includes('Mindst 2.500&nbsp;kr.'));assert(page.includes('Mindst 3.500&nbsp;kr.'));assert(page.includes('Én lanceringspartner i hver by.'));assert(page.includes('25&nbsp;%'));assert(!/15&nbsp;%/.test(page));
+ assert(page.includes('2.500&nbsp;kr.'));assert(page.includes('3.500&nbsp;kr.'));assert(page.includes('Første klub i hver by'));assert(page.includes('25&nbsp;%'));assert(page.includes('40&nbsp;%'));assert(!/15&nbsp;%/.test(page));
+ assert(page.includes('href="sms:+4540505488?&amp;body='));assert(page.includes('Under 1&nbsp;m²'));assert(!page.includes('strøm'));
 });
 test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partner deck',async()=>{
  const std=await readFile(new URL('../praesentation/std-r8n2/index.html',import.meta.url),'utf8');
@@ -84,4 +85,8 @@ test('large-volume range exactly follows reference multipliers when no guarantee
  assert.equal(result.high.firstYearAnnual,Math.round(result.base.firstYearAnnual*1.3*100)/100);
  assert.equal(result.low.guaranteeTopUp,0);
  assert.equal(result.high.guaranteeTopUp,0);
+});
+
+test('calculator pages ask for a tailored estimate by sms with the entered numbers',async()=>{
+ for(const file of ['../beregner/index.html','../beregner.html']){const page=await readFile(new URL(file,import.meta.url),'utf8');assert(page.includes('id="smsLead"'));assert(page.includes('Skriv en sms'));assert(!page.includes('Skriv til os på WhatsApp'));}
 });

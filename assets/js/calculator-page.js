@@ -14,7 +14,15 @@ function read(){
   const guests=Number($('gaester').value),nights=Number($('naetter').value),people=Number($('personer').value);
   try{return {...model.calculateRange(guests,nights,people,terms()),people};}catch{return null;}
 }
+function updateSms(){
+  const link=$('smsLead');if(!link)return;
+  const guests=$('gaester').value!==''&&$('gaester').checkValidity()?number(Number($('gaester').value)):'[antal]';
+  const nights=Number($('naetter').value);
+  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights===1?'aften':'aftener'} om ugen. Hvad kan vi tjene?`;
+  link.href='sms:+4540505488?&body='+encodeURIComponent(text);
+}
 function render(){
+  updateSms();
   const data=read();$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;
   $('taxLabel').textContent='Ekskl. moms og før skat.';
   $('termsDescription').textContent=model.termsDescription(terms());
