@@ -56,6 +56,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
 .hero h1{font-size:clamp(2.1rem,5vw,3.4rem)}
 .hero__lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:#ddd5cc;margin:20px 0 30px;max-width:520px}
+.hero__price{margin-top:12px;font-size:.875rem;color:var(--muted)}
 .hero__media{margin:0;justify-self:center}
 .video__caption{margin-top:12px;text-align:center;font-size:.85rem;color:var(--muted)}
 

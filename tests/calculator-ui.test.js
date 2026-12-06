@@ -8,7 +8,7 @@ async function fixture(query=''){
  const script=await readFile(new URL('../assets/js/calculator-page.js',import.meta.url),'utf8');
  const dom=new JSDOM(html,{url:'https://flashbox.test/beregner/'+query,runScripts:'outside-only'});
  dom.window.__model=model;
- dom.window.eval(script.replace("import * as model from './calculator.js?v=20261205b-terms';",'const model=window.__model;'));
+ dom.window.eval(script.replace("import * as model from './calculator.js?v=20261206a-terms';",'const model=window.__model;'));
  const byId=id=>dom.window.document.getElementById(id);
  const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {dom,byId,input,close:()=>dom.window.close()};
