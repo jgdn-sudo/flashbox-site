@@ -55,8 +55,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .hero{padding:56px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
 .hero h1{font-size:clamp(2.1rem,5vw,3.4rem)}
-.hero__lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:#ddd5cc;margin:20px 0 30px;max-width:520px}
-.hero__price{margin-top:12px;font-size:.875rem;color:var(--muted)}
+.hero__lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:#ddd5cc;margin-top:20px;max-width:520px}
+.hero__price{margin:8px 0 26px;font-size:.875rem;color:var(--muted)}
 .hero__media{margin:0;justify-self:center}
 .video__caption{margin-top:12px;text-align:center;font-size:.85rem;color:var(--muted)}
 
@@ -68,11 +68,14 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .video__play svg{width:30px;height:30px;margin-left:4px;fill:currentColor}
 .video__play:hover span{background:var(--accent-hover)}
 .video.is-playing .video__play,.video__play[hidden]{display:none}
-.steps{list-style:none;margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}
+.experience{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:32px;align-items:center}
+.steps{list-style:none;margin-top:28px;display:grid;gap:22px}
 .steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
 .steps .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font:800 1rem Montserrat,sans-serif}
 .steps h3{font-size:1.15rem;margin:7px 0 4px}
 .steps p{color:var(--muted)}
+.print-preview{width:min(220px,100%);justify-self:center}
+.print-preview figcaption{margin-top:8px;color:var(--muted);font-size:.875rem;text-align:center}
 .punch{margin-top:34px;max-width:760px;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.4 Montserrat,sans-serif;color:var(--text)}
 .punch span{color:var(--accent)}
 .punch .punch__intro{display:block;color:var(--muted);font-size:.8em;font-weight:600;margin-bottom:8px}
@@ -171,9 +174,12 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
   .page-head{padding:36px 0 32px}
   .section{padding:56px 0}
   .video{width:100%}
-  .steps,.flow{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
   .pillar,.deal__card,.member{padding:22px}
   .team{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .experience{grid-template-columns:1fr;gap:24px}
 }
 @media (max-width:420px){
   .hero__cta .btn{flex:1 1 100%}
