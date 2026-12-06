@@ -86,3 +86,8 @@ Jesper, 5 December 16:23: launch partner gets 50 % the first six weeks (double o
 - The box image (a visualisation that cut off the top of the box) is gone. The 24-second video now sits in the hero, with the print-with-logo frame as poster and "Se den i brug · 24 sek." under it. Hero buttons: "Kontakt os" and "Se aftalen".
 - The guest steps are their own short section ("Det gæsterne oplever"), three in a row.
 - Plain-language pass: "Uden for klubben / Inde i klubben" instead of "Udefra / Indefra"; "skaber liv, hvor den står" instead of "i roligere hjørner"; "ordner alt det tekniske og står for al support" instead of "tager al support" (Jesper: the word support must stay); "finder det bedste sted til boksen" instead of "hvor boksen gør mest"; "Skal vi kigge forbi?" as the contact heading; the six-week review is decided together, as in the register.
+
+### 6 December 2026: one headline, and the six-week rate shown as a sequence
+
+- Headline is now "Reklame, der betaler jer." (Rule of One, Salgsbogen s. 17: one idea that is easy to understand, believable and interesting; the three pillars and the promoter analogy all prove it). The previous headline carried two ideas and described the mechanism (logo goes home) rather than the outcome.
+- Each deal card shows the rate as a sequence, "De første seks uger 40 %" then "Derefter 20 %" (launch partner 50 % then 25 %, "i stedet for 40 % og 20 %"), so nobody reads the six-week rate as an extra on top.

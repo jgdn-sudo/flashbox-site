@@ -92,6 +92,12 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
 .badge{font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px}
 .deal__big{font:800 clamp(2.4rem,5vw,3.2rem)/1.1 Montserrat,sans-serif;color:var(--accent);letter-spacing:-.02em;margin:12px 0 4px}
 .deal__card p{color:#d8d0c7}
+.deal__steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.deal__steps div{display:flex;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.deal__steps span{display:block;font-size:.85rem;color:var(--muted)}
+.deal__steps strong{display:block;margin-top:auto;padding-top:4px;font:800 clamp(1.9rem,4vw,2.5rem)/1.1 Montserrat,sans-serif;color:var(--accent);letter-spacing:-.02em}
+.deal__steps div+div strong{color:var(--text)}
+.deal__of{margin-top:10px;font-size:.95rem}
 .deal__card .deal__label{color:var(--text)}
 .deal__intro{margin-top:22px;max-width:760px;color:#d8d0c7}
 .deal__intro strong{color:var(--text);font-weight:600}
