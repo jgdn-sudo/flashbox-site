@@ -11,7 +11,7 @@ export const LAUNCH_PARTNER_TERMS=Object.freeze({
   initialShare:0.50,
   share:0.25,
   minimumInitialIncome:3500,
-  volumeTier:Object.freeze({minimumPurchases:250,share:0.30})
+  volumeTier:Object.freeze({minimumPurchases:300,share:0.30})
 });
 const pct=n=>Math.round(n*100)+' %';
 const kr=(n,d=0)=>new Intl.NumberFormat('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n)+' kr.';
