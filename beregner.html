@@ -31,11 +31,11 @@
 <main class="calculator-page__main">
 <div class="wrap">
 <h1 class="calculator-page__title">Hvad kan jeres klub tjene?</h1>
-<p class="calculator-page__note">Vælg normal aftale eller lanceringspartner. Vi vælger én lanceringspartner i hver by.</p>
+<p class="calculator-page__note">Indtast jeres tal og se et estimat for jeres klub.</p>
 <div class="calc-layout" id="beregner">
 <form id="calculatorInputs" class="calc-controls">
 <h2>Klubbens tal</h2>
-<div class="field"><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
+<div class="field" id="aftaleField" hidden><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
 <div class="field"><label for="naetter">Åbningsaftener pr. uge</label><select id="naetter" required><option value="0">0 aftener</option><option value="1">1 aften</option><option value="2" selected>2 aftener</option><option value="3">3 aftener</option><option value="4">4 aftener</option><option value="5">5 aftener</option><option value="6">6 aftener</option><option value="7">7 aftener</option></select></div>
 <div class="field"><label for="gaester">Gæster pr. åbningsaften</label><input id="gaester" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Indtast antal gæster" required></div>
 </form>
@@ -93,6 +93,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=17"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=18"></script>
 </body>
 </html>

@@ -65,3 +65,8 @@ export function calculateRange(guests,nights,peoplePerPurchase=2,terms=STANDARD_
   const withLogo=scenario=>({...scenario,annualPrints:scenario.annualPurchases*2,annualLogoVisits:scenario.annualPurchases*peoplePerPurchase});
   return {guests,nights,peoplePerPurchase,base:withLogo(calculateScenario(guests,nights,BASE_USAGE_PERCENT,terms)),low:withLogo(calculateScenario(guests,nights,BASE_USAGE_PERCENT*70/100,terms)),high:withLogo(calculateScenario(guests,nights,BASE_USAGE_PERCENT*130/100,terms))};
 }
+
+/** Public fine print without share percentages (Jesper 7/12): the rates come in the meeting and the agreement. */
+export function publicTermsDescription(terms=STANDARD_TERMS){
+  return 'Beregneren tager udgangspunkt i tre køb pr. 100 gæstebesøg og viser et spænd fra 70 til 130 % af det forventede antal køb. Spændet er valgt i modellen, ikke målt usikkerhed. Jeres andel beregnes af salget ekskl. moms, med en ekstra stor andel de første seks uger. Indtjeningsgarantien er '+kr(terms.minimumInitialIncome)+' efter moms i de første seks uger ved aftalt drift. Garantien skaleres ikke med spændet: I hver ende medregnes kun den nødvendige forskel op til minimum. Den lægges ikke oveni hele andelen. Jeres præcise andel står i tilbuddet.';
+}

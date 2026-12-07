@@ -1,4 +1,4 @@
-import * as model from './calculator.js?v=20261207c-250';
+import * as model from './calculator.js?v=20261207d-public';
 const $=id=>document.getElementById(id);
 const number=(n,d=0)=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:d}).format(n);
 const params=new URLSearchParams(location.search);
@@ -6,7 +6,10 @@ for(const id of ['gaester','naetter','personer']){
   const value=params.get(id);if(value!==null&&value.trim()!==''&&Number.isFinite(Number(value)))$(id).value=value;
 }
 const AGREEMENTS={normal:model.STANDARD_TERMS,partner:model.LAUNCH_PARTNER_TERMS};
+// 7/12 (Jesper): ingen satser eller lanceringspartner offentligt. Valget og den fulde tekst med satser vises kun via ?aftale=partner (mødebrug).
+const internal=AGREEMENTS[params.get('aftale')]&&params.get('aftale')!=='normal';
 if(AGREEMENTS[params.get('aftale')])$('aftale').value=params.get('aftale');
+if(internal)$('aftaleField').hidden=false;
 const terms=()=>AGREEMENTS[$('aftale').value]||model.STANDARD_TERMS;
 function read(){
   const ids=['gaester','naetter','personer'];
@@ -25,7 +28,7 @@ function render(){
   updateSms();
   const data=read();$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;
   $('taxLabel').textContent='Ekskl. moms og før skat.';
-  $('termsDescription').textContent=model.termsDescription(terms());
+  $('termsDescription').textContent=internal?model.termsDescription(terms()):model.publicTermsDescription(terms());
   $('calculationError').textContent=$('gaester').value===''?'Indtast antal gæster pr. åbningsaften for at se estimatet.':'Udfyld gyldige tal for at se beregningen.';
   if(!data){for(const id of ['annualResult','monthlyResult','regularMonthlyResult','annualPrintsResult','monthlyPrintsResult','initialResult','topupResult','regularResult','logoResult','logoMonthly','nightResult','annualPurchases','purchasesNightResult'])$(id).textContent='—';return;}
   const span=(field,format=number)=>{

@@ -17,7 +17,8 @@ test('calculator shows annual and monthly estimates with optional detail collaps
  assert.equal(f.byId('annualResult').textContent,'9.733 til 16.938 kr.');
  assert.equal(f.byId('monthlyResult').textContent,'811 til 1.411 kr. pr. måned i gennemsnit');
  assert.equal(f.byId('regularMonthlyResult').textContent,'681 til 1.265 kr.');
- assert.match(f.byId('termsDescription').textContent,/20 % de følgende 46 uger.*Indtjeningsgarantien er 2\.500 kr\./);
+ // 7/12: the public fine print has no share percentages.
+ assert.match(f.byId('termsDescription').textContent,/Indtjeningsgarantien er 2\.500 kr\./);assert(!/\d+ % (de|af alle)/.test(f.byId('termsDescription').textContent));
  assert.match(f.byId('taxLabel').textContent,/Ekskl. moms og før skat/);
  assert.equal(f.byId('method').open,false);
  for(const id of ['nightResult','logoResult','initialResult','regularResult'])assert.equal(f.byId(id).closest('details').id,'method');
@@ -56,17 +57,20 @@ test('guest count starts empty; prints depend on purchases and clear with the in
  f.input('gaester','');assert.equal(f.byId('calculationResults').hidden,true);assert.equal(f.byId('annualPrintsResult').textContent,'—');
 }finally{f.close()}});
 
-test('normal deal is the default; the launch partner deal can be chosen or linked',async()=>{const f=await fixture('?gaester=600');try{
- assert.equal(f.byId('aftale').value,'normal');
- assert.match(f.byId('termsDescription').textContent,/20 % de følgende 46 uger.*2\.500 kr\./);
- f.byId('aftale').value='partner';f.byId('aftale').dispatchEvent(new f.dom.window.Event('change',{bubbles:true}));
- const lp=model.calculateRange(600,2,2,model.LAUNCH_PARTNER_TERMS);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
- assert.equal(f.byId('annualResult').textContent,fmt(lp.low.firstYearAnnual)+' til '+fmt(lp.high.firstYearAnnual)+' kr.');
- assert.equal(f.byId('annualResult').textContent,'12.542 til 21.172 kr.');
- assert.equal(f.byId('regularMonthlyResult').textContent,'852 til 1.582 kr.');
- assert.match(f.byId('termsDescription').textContent,/25 % de følgende 46 uger.*3\.500 kr\./);
+test('normal deal is the default and the deal choice is hidden; ?aftale=partner shows it with the rates',async()=>{const f=await fixture('?gaester=600');try{
+ assert.equal(f.byId('aftale').value,'normal');assert.equal(f.byId('aftaleField').hidden,true);
+ assert(!/20 %|25 %|40 %|50 %/.test(f.byId('termsDescription').textContent));
 }finally{f.close()}
- const g=await fixture('?gaester=600&aftale=partner');try{assert.equal(g.byId('aftale').value,'partner');assert.equal(g.byId('annualResult').textContent,'12.542 til 21.172 kr.');}finally{g.close()}
+ const g=await fixture('?gaester=600&aftale=partner');try{
+ assert.equal(g.byId('aftaleField').hidden,false);assert.equal(g.byId('aftale').value,'partner');
+ const lp=model.calculateRange(600,2,2,model.LAUNCH_PARTNER_TERMS);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
+ assert.equal(g.byId('annualResult').textContent,fmt(lp.low.firstYearAnnual)+' til '+fmt(lp.high.firstYearAnnual)+' kr.');
+ assert.equal(g.byId('annualResult').textContent,'12.542 til 21.172 kr.');
+ assert.equal(g.byId('regularMonthlyResult').textContent,'852 til 1.582 kr.');
+ assert.match(g.byId('termsDescription').textContent,/25 % de følgende 46 uger.*3\.500 kr\./);
+ g.byId('aftale').value='normal';g.byId('aftale').dispatchEvent(new g.dom.window.Event('change',{bubbles:true}));
+ assert.match(g.byId('termsDescription').textContent,/20 % de følgende 46 uger.*2\.500 kr\./);
+}finally{g.close()}
 });
 
 test('launch partner estimates apply the 30 percent rate only to the scenarios that qualify',async()=>{const f=await fixture('?gaester=1000&aftale=partner');try{

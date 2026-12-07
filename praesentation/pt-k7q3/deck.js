@@ -1,4 +1,4 @@
-import * as model from '/assets/js/calculator.js?v=20261207c-250';
+import * as model from '/assets/js/calculator.js?v=20261207d-public';
 
 const $ = id => document.getElementById(id);
 const deck = $('deck');
