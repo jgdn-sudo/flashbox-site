@@ -69,6 +69,12 @@ test('normal deal is the default; the launch partner deal can be chosen or linke
  const g=await fixture('?gaester=600&aftale=partner');try{assert.equal(g.byId('aftale').value,'partner');assert.equal(g.byId('annualResult').textContent,'12.542 til 21.172 kr.');}finally{g.close()}
 });
 
+test('launch partner estimates apply the 30 percent rate only to the scenarios that qualify',async()=>{const f=await fixture('?gaester=1000&aftale=partner');try{
+ assert.equal(f.byId('regularMonthlyResult').textContent,'1.420 til 3.164 kr.');
+ assert.equal(f.byId('annualResult').textContent,'19.001 til 40.884 kr.');
+ assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb efter refusioner/);
+}finally{f.close()}});
+
 test('the sms link carries the entered guests and nights',async()=>{const f=await fixture('?gaester=600&naetter=3');try{
  const href=decodeURIComponent(f.byId('smsLead').getAttribute('href'));
  assert(href.startsWith('sms:+4540505488?&body='));assert(href.includes('ca. 600 gæster pr. aften og åbent 3 aftener om ugen'));assert(href.includes('personligt bud'));
