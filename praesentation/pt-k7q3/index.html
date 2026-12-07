@@ -12,7 +12,7 @@
 <title>Flashbox × Pigen &amp; Trompeten</title>
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=3">
-<link rel="stylesheet" href="deck.css?v=12">
+<link rel="stylesheet" href="deck.css?v=13">
 </head>
 <body>
 <header class="bar" aria-hidden="true"><span class="wordmark">FLASHBOX</span><span class="partner">× Pigen &amp; Trompeten</span></header>
@@ -41,12 +41,9 @@
     <div class="copy">
       <p class="kicker">Det får I ud af den</p>
       <ol class="benefits">
-        <li><span class="num">01</span><div><h3>Tiltrækker folk</h3><p>Gratis reklame udefra. Liv indefra.</p></div></li>
+        <li><span class="num">01</span><div><h3>Kan tiltrække gæster</h3></div></li>
         <li><span class="num">02</span><div><h3>Passer sig selv</h3><p>Vi står for papir, service og support.</p></div></li>
-        <li><span class="num">03</span><div><h3>I betaler intet. I&nbsp;bliver betalt.</h3>
-          <div class="rates"><div><b>50 %</b><span>de første seks uger</span><span class="was">normalt 40 %</span></div><div><b>25 %</b><span>af hvert køb derefter</span><span class="was">normalt 20 %</span></div></div>
-          <p class="note">Ekskl. moms · I følger jeres indtjening i jeres egen app</p>
-        </div></li>
+        <li><span class="num">03</span><div><h3>I betaler intet. I&nbsp;bliver betalt.</h3><p>I får en andel af hvert køb.</p></div></li>
       </ol>
       <p class="punch">En promoter, der betaler jer.</p>
     </div>
@@ -58,6 +55,11 @@
   <div class="calc">
     <p class="kicker">Jeres tal</p>
     <h2>Hvad kan I tjene?</h2>
+    <div class="calc-terms">
+      <p><b>50 %</b> de første seks uger (normalt 40 %)</p>
+      <p><b>25 %</b> som udgangspunkt derefter (normalt 20 %)</p>
+      <p>Følg indtjeningen i jeres egen app.</p>
+    </div>
     <div class="calc-grid">
       <form class="calc-in" id="calcForm" autocomplete="off">
         <label for="naetter">Åbningsaftener pr. uge</label>
@@ -73,10 +75,12 @@
         <p class="label">Fotostrips med jeres logo med hjem pr. år</p>
         <p class="result" id="prints">—</p>
         <p class="monthly" id="perNight">Indtast gæster pr. aften</p>
+        <p class="fine scenario-range" id="printsRange"></p>
         <div class="money">
           <p class="label">Til klubben det første år</p>
           <p class="result result--2" id="annual">—</p>
           <p class="monthly" id="monthly">—</p>
+          <p class="fine scenario-range" id="annualRange"></p>
         </div>
         <p class="fine">Estimat ekskl. moms · 3 køb pr. 100 gæster · inkl. indtjeningsgaranti</p>
       </div>
@@ -115,6 +119,6 @@
   <button class="nav-btn nav-btn--fs" id="fs" type="button" aria-label="Fuld skærm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 
-<script type="module" src="deck.js?v=7"></script>
+<script type="module" src="deck.js?v=8"></script>
 </body>
 </html>

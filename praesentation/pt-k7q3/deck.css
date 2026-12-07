@@ -66,7 +66,11 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
 
 /* Slide 4: calculator */
 .calc{width:100%;max-width:1240px}
-.calc h2{margin-bottom:clamp(18px,3.4vh,34px)}
+.calc h2{margin-bottom:clamp(8px,1.8vh,16px)}
+.calc-terms{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:clamp(14px,2.4vh,24px);font-size:clamp(.85rem,1.3vw,1.05rem);color:var(--soft)}
+.calc-terms b{color:var(--accent)}
+.calc-out .scenario-range{margin-top:3px}
+.calc-out .scenario-range:empty{display:none}
 .calc-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.4vw,28px)}
 .calc-in,.calc-out{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:clamp(20px,2.8vw,34px)}
 .calc-out{display:flex;flex-direction:column;justify-content:center;border-color:rgba(240,149,47,.35)}

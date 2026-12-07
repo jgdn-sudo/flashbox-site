@@ -67,11 +67,21 @@ function render() {
   if (raw !== '' && Number.isFinite(guests) && guests >= 0 && guests <= 100000) {
     try { r = model.calculateRange(guests, nights, 2, terms); } catch { r = null; }
   }
-  if (!r) { $('annual').textContent = '—'; $('monthly').textContent = '—'; $('prints').textContent = '—'; $('perNight').textContent = 'Indtast gæster pr. aften'; return; }
-  $('annual').textContent = range(r.low.firstYearAnnual, r.high.firstYearAnnual, nf) + ' kr.';
-  $('monthly').textContent = range(r.low.firstYearAnnual / 12, r.high.firstYearAnnual / 12, nf) + ' kr. pr. måned i gennemsnit';
-  $('prints').textContent = range(r.low.annualPrints, r.high.annualPrints, nf);
-  $('perNight').textContent = 'Svarer til ' + range(r.low.purchasesPerNight, r.high.purchasesPerNight, n => nf(n)) + ' køb pr. åbningsaften i gennemsnit';
+  if (!r) {
+    $('annual').textContent = '—';
+    $('monthly').textContent = '—';
+    $('prints').textContent = '—';
+    $('perNight').textContent = 'Indtast gæster pr. aften';
+    $('annualRange').textContent = '';
+    $('printsRange').textContent = '';
+    return;
+  }
+  $('annual').textContent = 'Ca. ' + nf(Math.round(r.base.firstYearAnnual / 100) * 100) + ' kr.';
+  $('monthly').textContent = 'Ca. ' + nf(r.base.firstYearAnnual / 12) + ' kr. pr. måned i gennemsnit';
+  $('prints').textContent = nf(r.base.annualPrints);
+  $('perNight').textContent = 'Ca. ' + nf(r.base.purchasesPerNight) + ' køb pr. åbningsaften i gennemsnit';
+  $('annualRange').textContent = r.low.firstYearAnnual === r.high.firstYearAnnual ? '' : 'Spænd ' + range(r.low.firstYearAnnual, r.high.firstYearAnnual, nf) + ' kr.';
+  $('printsRange').textContent = r.low.annualPrints === r.high.annualPrints ? '' : 'Spænd ' + range(r.low.annualPrints, r.high.annualPrints, nf) + ' strips';
 }
 for (const b of document.querySelectorAll('.stepper button')) {
   b.addEventListener('click', () => {
