@@ -40,14 +40,9 @@ deck.addEventListener('touchend', e => {
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
-// Video: no native controls, so nothing covers the box while it plays.
-// Tap the video to pause or resume; the small button restarts it.
-function syncPlay() { play.classList.toggle('hidden', !film.paused && !film.ended); }
-play.addEventListener('click', () => { if (film.ended) film.currentTime = 0; film.play(); });
-film.addEventListener('click', () => { if (film.paused) film.play(); else film.pause(); });
-for (const ev of ['play', 'pause', 'ended']) film.addEventListener(ev, syncPlay);
-film.addEventListener('ended', () => { film.currentTime = 0; film.pause(); });
-$('restart').addEventListener('click', () => { film.currentTime = 0; });
+// Video: works like the one on flashbox.dk. Tap play: the button disappears at once
+// and the native controls take over, so the video can be paused and scrubbed back.
+play.addEventListener('click', () => { play.classList.add('hidden'); film.controls = true; film.play(); });
 
 // Fullscreen where supported; on iPad, adding to Home Screen gives the same effect.
 $('fs').addEventListener('click', () => {
@@ -89,6 +84,5 @@ $('gaester').addEventListener('input', render);
 $('calcForm').addEventListener('submit', e => { e.preventDefault(); $('gaester').blur(); });
 
 render();
-syncPlay();
 const start = Number(location.hash.slice(1));
 go(Number.isInteger(start) && start >= 1 ? start - 1 : 0);
