@@ -1,4 +1,4 @@
-import * as model from './calculator.js?v=20261207b-300';
+import * as model from './calculator.js?v=20261207c-250';
 const $=id=>document.getElementById(id);
 const number=(n,d=0)=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:d}).format(n);
 const params=new URLSearchParams(location.search);

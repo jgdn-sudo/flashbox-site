@@ -72,7 +72,7 @@ test('normal deal is the default; the launch partner deal can be chosen or linke
 test('launch partner estimates apply the 30 percent rate only to the scenarios that qualify',async()=>{const f=await fixture('?gaester=1000&aftale=partner');try{
  assert.equal(f.byId('regularMonthlyResult').textContent,'1.420 til 3.164 kr.');
  assert.equal(f.byId('annualResult').textContent,'19.001 til 40.884 kr.');
- assert.match(f.byId('termsDescription').textContent,/30 %.*300 betalte køb efter refusioner/);
+ assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb efter refusioner/);
 }finally{f.close()}});
 
 test('the sms link carries the entered guests and nights',async()=>{const f=await fixture('?gaester=600&naetter=3');try{
