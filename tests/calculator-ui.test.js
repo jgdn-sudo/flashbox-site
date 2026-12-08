@@ -14,9 +14,10 @@ async function fixture(query=''){
  return {dom,byId,input,close:()=>dom.window.close()};
 }
 test('calculator shows annual and monthly estimates with optional detail collapsed',async()=>{const f=await fixture('?gaester=600');try{
- assert.equal(f.byId('annualResult').textContent,'9.733 til 16.938 kr.');
- assert.equal(f.byId('monthlyResult').textContent,'811 til 1.411 kr. pr. måned i gennemsnit');
- assert.equal(f.byId('regularMonthlyResult').textContent,'681 til 1.265 kr.');
+ // 8/12 (Jesper): the big number is an ordinary year; the first year with startbonus is the small line.
+ assert.equal(f.byId('annualResult').textContent,'8.177 til 15.186 kr.');
+ assert.equal(f.byId('monthlyResult').textContent,'681 til 1.265 kr. pr. måned i gennemsnit');
+ assert.equal(f.byId('firstYearResult').textContent,'9.733 til 16.938 kr.');
  // 7/12: the public fine print has no share percentages.
  assert.match(f.byId('termsDescription').textContent,/Indtjeningsgarantien er 2\.500 kr\./);assert(!/\d+ % (de|af alle)/.test(f.byId('termsDescription').textContent));
  assert.match(f.byId('taxLabel').textContent,/Ekskl. moms og før skat/);
@@ -34,13 +35,14 @@ test('calculator needs no venue name and opening presets recalculate',async()=>{
  f.input('gaester','600');
  f.byId('naetter').value='3';f.byId('naetter').dispatchEvent(new f.dom.window.Event('change',{bubbles:true}));
  const expected=model.calculateRange(600,3);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
- assert.equal(f.byId('annualResult').textContent,fmt(expected.low.firstYearAnnual)+' til '+fmt(expected.high.firstYearAnnual)+' kr.');
+ assert.equal(f.byId('annualResult').textContent,fmt(expected.low.annual)+' til '+fmt(expected.high.annual)+' kr.');
+ assert.equal(f.byId('firstYearResult').textContent,fmt(expected.low.firstYearAnnual)+' til '+fmt(expected.high.firstYearAnnual)+' kr.');
 }finally{f.close()}});
 test('invalid inputs hide old estimates and details; zero opening gives zero',async()=>{const f=await fixture();try{
  f.input('gaester','');assert.equal(f.byId('calculationResults').hidden,true);assert.equal(f.byId('calculationError').hidden,false);assert.equal(f.byId('initialResult').textContent,'—');assert.equal(f.byId('logoResult').textContent,'—');
- assert.equal(f.byId('regularMonthlyResult').textContent,'—');
+ assert.equal(f.byId('firstYearResult').textContent,'—');
  f.input('gaester','600');f.input('naetter','0');assert.equal(f.byId('annualResult').textContent,'0 kr.');
- assert.equal(f.byId('regularMonthlyResult').textContent,'0 kr.');
+ assert.equal(f.byId('firstYearResult').textContent,'0 kr.');
  f.input('naetter','8');assert.equal(f.byId('calculationResults').hidden,true);
 }finally{f.close()}});
 test('existing links restore numerical assumptions in the single simplified view',async()=>{const f=await fixture('?visning=praesentation&gaester=1000&naetter=3&personer=1');try{
@@ -64,9 +66,10 @@ test('normal deal is the default and the deal choice is hidden; ?aftale=partner 
  const g=await fixture('?gaester=600&aftale=partner');try{
  assert.equal(g.byId('aftaleField').hidden,false);assert.equal(g.byId('aftale').value,'partner');
  const lp=model.calculateRange(600,2,2,model.LAUNCH_PARTNER_TERMS);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
- assert.equal(g.byId('annualResult').textContent,fmt(lp.low.firstYearAnnual)+' til '+fmt(lp.high.firstYearAnnual)+' kr.');
- assert.equal(g.byId('annualResult').textContent,'12.542 til 21.172 kr.');
- assert.equal(g.byId('regularMonthlyResult').textContent,'852 til 1.582 kr.');
+ assert.equal(g.byId('annualResult').textContent,fmt(lp.low.annual)+' til '+fmt(lp.high.annual)+' kr.');
+ assert.equal(g.byId('annualResult').textContent,'10.221 til 18.982 kr.');
+ assert.equal(g.byId('monthlyResult').textContent,'852 til 1.582 kr. pr. måned i gennemsnit');
+ assert.equal(g.byId('firstYearResult').textContent,'12.542 til 21.172 kr.');
  assert.match(g.byId('termsDescription').textContent,/25 % de følgende 46 uger.*3\.500 kr\./);
  g.byId('aftale').value='normal';g.byId('aftale').dispatchEvent(new g.dom.window.Event('change',{bubbles:true}));
  assert.match(g.byId('termsDescription').textContent,/20 % de følgende 46 uger.*2\.500 kr\./);
@@ -74,8 +77,9 @@ test('normal deal is the default and the deal choice is hidden; ?aftale=partner 
 });
 
 test('launch partner estimates apply the 30 percent rate only to the scenarios that qualify',async()=>{const f=await fixture('?gaester=1000&aftale=partner');try{
- assert.equal(f.byId('regularMonthlyResult').textContent,'1.420 til 3.164 kr.');
- assert.equal(f.byId('annualResult').textContent,'19.001 til 40.884 kr.');
+ assert.equal(f.byId('monthlyResult').textContent,'1.420 til 3.164 kr. pr. måned i gennemsnit');
+ assert.equal(f.byId('annualResult').textContent,'17.035 til 37.964 kr.');
+ assert.equal(f.byId('firstYearResult').textContent,'19.001 til 40.884 kr.');
  assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb efter refusioner/);
 }finally{f.close()}});
 

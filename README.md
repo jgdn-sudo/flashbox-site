@@ -129,3 +129,7 @@ Same night: deck fixes after Jesper tested on his Android phone. Slides scroll w
 Same night: deck slide 4 fine print shortened to "Estimat ekskl. moms · 3 køb pr. 100 gæster · inkl. indtjeningsgaranti" (Jesper: cleaner); the full assumptions stay on /beregner/.
 Same morning (7 Dec): Pigen & Trompeten deck slide 6 says "Skal vi se pladsen?" and "Vi har et sted i tankerne" (the script goes to a known spot); the standard deck keeps the walk-round.
 Same morning: the deck video works like the one on the homepage (Jesper): tap play, the button disappears at once and the native controls take over (pause, scrub back); the custom restart button and tap-to-pause are gone. Leaving the slide still pauses it.
+
+### 8 December 2026: an ordinary year is the big number
+
+Jesper: the meeting compares our estimate with the German figures (ordinary years), and the six-week review is judged on the normal share, so the headline should not include the startbonus. `/beregner/` and both decks now show "Til klubben om året" (an ordinary year after the first six weeks, volume tier included) with its monthly average; the first year with startbonus and guarantee is a small line underneath ("Første år ca. … kr. med startbonus"; on `/beregner/` the secondary box). The deck fine print drops "inkl. indtjeningsgaranti". Model and terms unchanged. The script says the yearly figure and points to the small line.
