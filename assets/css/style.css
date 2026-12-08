@@ -66,7 +66,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
   padding:56px 0 72px;
   background-image:linear-gradient(180deg,transparent,var(--bg) var(--spotlight-fade)),url("../img/hero-spotlight.webp");
   background-position:center,right -38px top -28px;
-  background-size:100% 100%,max(100%,1120px) auto;
+  background-size:100% 100%,max(calc(100% + 38px),1120px) auto;
   background-repeat:no-repeat;
 }
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
@@ -210,7 +210,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing
     --spotlight-fade:445px;
     padding:36px 0 56px;
     background-position:center,right -26px top -22px;
-    background-size:100% 100%,max(100%,780px) auto;
+    background-size:100% 100%,max(calc(100% + 26px),780px) auto;
   }
   .hero .wrap{grid-template-columns:1fr;gap:34px}
   .hero__media{width:min(320px,100%)}
