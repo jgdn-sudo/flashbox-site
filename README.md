@@ -137,3 +137,7 @@ Jesper: the meeting compares our estimate with the German figures (ordinary year
 ### 9 December 2026: Pigen & Trompeten deck starts with the video
 
 Jesper: the composited picture of the box inside Pigen & Trompeten (`klub.jpg`) looked AI-made and showed the box in a different spot than the one we propose, which could raise the space question before the corner. Slide 1 with that picture is removed; the video (its poster shows the box with the club's logo, labelled "Visualisering") is now slide 1, and the deck has five slides. The script says the logo line over the poster before pressing play. The standard deck is unchanged.
+
+### 9 December 2026: shorter Pigen & Trompeten video (14 s)
+
+Jesper: keep the original video and only fix the small things. `praesentation/pt-k7q3/video.mp4` is the same footage, cut from 23 to 14 seconds: the walk-in clip is out (the screen logo showed through the guest, and its left edge was crooked), the countdown before each photo is out (each photo stays as long as before), and the hand taking the prints from the slot is out. The card shot ends before the light spot and the jump, its repeated frames are smoothed out, and the payment beep is kept. In the intro the Nayax terminal is tilted to the same angle as the screen above it, following the camera move; nothing else in the intro changed. New poster from the first frame. The standard deck and the homepage video are unchanged.
