@@ -9,7 +9,13 @@ const AGREEMENTS={normal:model.STANDARD_TERMS,partner:model.LAUNCH_PARTNER_TERMS
 // 7/12 (Jesper): ingen satser eller lanceringspartner offentligt. Valget og den fulde tekst med satser vises kun via ?aftale=partner (mødebrug).
 const internal=AGREEMENTS[params.get('aftale')]&&params.get('aftale')!=='normal';
 if(AGREEMENTS[params.get('aftale')])$('aftale').value=params.get('aftale');
-if(internal)$('aftaleField').hidden=false;
+if(internal){
+  $('aftaleField').hidden=false;
+  const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
+  robots.name='robots';
+  robots.content='noindex,nofollow';
+  document.head.append(robots);
+}
 const terms=()=>AGREEMENTS[$('aftale').value]||model.STANDARD_TERMS;
 function read(){
   const ids=['gaester','naetter','personer'];

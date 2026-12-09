@@ -61,10 +61,12 @@ test('guest count starts empty; prints depend on purchases and clear with the in
 
 test('normal deal is the default and the deal choice is hidden; ?aftale=partner shows it with the rates',async()=>{const f=await fixture('?gaester=600');try{
  assert.equal(f.byId('aftale').value,'normal');assert.equal(f.byId('aftaleField').hidden,true);
+ assert.equal(f.dom.window.document.querySelector('meta[name="robots"]'),null);
  assert(!/20 %|25 %|40 %|50 %/.test(f.byId('termsDescription').textContent));
 }finally{f.close()}
  const g=await fixture('?gaester=600&aftale=partner');try{
  assert.equal(g.byId('aftaleField').hidden,false);assert.equal(g.byId('aftale').value,'partner');
+ assert.equal(g.dom.window.document.querySelector('meta[name="robots"]').content,'noindex,nofollow');
  const lp=model.calculateRange(600,2,2,model.LAUNCH_PARTNER_TERMS);const fmt=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
  assert.equal(g.byId('annualResult').textContent,fmt(lp.low.annual)+' til '+fmt(lp.high.annual)+' kr.');
  assert.equal(g.byId('annualResult').textContent,'10.221 til 18.982 kr.');

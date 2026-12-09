@@ -1,2 +1,7 @@
 User-agent: *
-Disallow: /
+# Meeting pages carry noindex. Exclude their media from crawling as well.
+Disallow: /praesentation/*.jpg
+Disallow: /praesentation/*.png
+Disallow: /praesentation/*.mp4
+
+Sitemap: https://flashbox.dk/sitemap.xml
