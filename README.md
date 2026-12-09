@@ -133,3 +133,7 @@ Same morning: the deck video works like the one on the homepage (Jesper): tap pl
 ### 8 December 2026: an ordinary year is the big number
 
 Jesper: the meeting compares our estimate with the German figures (ordinary years), and the six-week review is judged on the normal share, so the headline should not include the startbonus. `/beregner/` and both decks now show "Til klubben om året" (an ordinary year after the first six weeks, volume tier included) with its monthly average; the first year with startbonus and guarantee is a small line underneath ("Første år ca. … kr. med startbonus"; on `/beregner/` the secondary box). The deck fine print drops "inkl. indtjeningsgaranti". Model and terms unchanged. The script says the yearly figure and points to the small line.
+
+### 9 December 2026: Pigen & Trompeten deck starts with the video
+
+Jesper: the composited picture of the box inside Pigen & Trompeten (`klub.jpg`) looked AI-made and showed the box in a different spot than the one we propose, which could raise the space question before the corner. Slide 1 with that picture is removed; the video (its poster shows the box with the club's logo, labelled "Visualisering") is now slide 1, and the deck has five slides. The script says the logo line over the poster before pressing play. The standard deck is unchanged.
