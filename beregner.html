@@ -13,8 +13,8 @@
 <meta property="og:description" content="Beregn et estimat for jeres klubs indtjening med Flashbox ud fra jeres egne tal.">
 <meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=19">
-<link rel="stylesheet" href="/assets/css/calculator.css?v=8">
+<link rel="stylesheet" href="/assets/css/style.css?v=24">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=9">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -29,59 +29,42 @@
 </header>
 
 <main class="calculator-page__main">
-<div class="wrap">
+<div class="wrap calc-wrap">
 <h1 class="calculator-page__title">Hvad kan jeres klub tjene?</h1>
-<p class="calculator-page__note">Indtast jeres tal og se et estimat for jeres klub.</p>
-<div class="calc-layout" id="beregner">
-<form id="calculatorInputs" class="calc-controls">
-<h2>Klubbens tal</h2>
-<div class="field" id="aftaleField" hidden><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
-<div class="field"><label for="naetter">Åbningsaftener pr. uge</label><select id="naetter" required><option value="0">0 aftener</option><option value="1">1 aften</option><option value="2" selected>2 aftener</option><option value="3">3 aftener</option><option value="4">4 aftener</option><option value="5">5 aftener</option><option value="6">6 aftener</option><option value="7">7 aftener</option></select></div>
-<div class="field"><label for="gaester">Gæster pr. åbningsaften</label><input id="gaester" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Indtast antal gæster" required></div>
+<p class="calculator-page__note">Skriv jeres tal, så ser I et estimat med det samme.</p>
+<section class="calc-card" id="beregner">
+<form id="calculatorInputs" class="calc-inputs">
+<div class="field calc-inputs__deal" id="aftaleField" hidden><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
+<div class="field"><label for="gaester">Gæster pr. aften</label><input id="gaester" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Fx 600" required></div>
+<div class="field"><label for="naetter">Aftener om ugen</label><select id="naetter" required><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
 </form>
-<section class="calc-results" aria-live="polite" aria-atomic="true">
-<div class="calc-result-heading"><h2 id="venueHeading">Jeres klub</h2><span class="calc-badge">ESTIMAT</span></div>
-<p id="calculationError" class="calc-error" hidden>Indtast antal gæster pr. åbningsaften for at se estimatet.</p>
+<div class="calc-out" aria-live="polite" aria-atomic="true">
+<p id="calculationError" class="calc-error" hidden>Skriv antal gæster for at se jeres tal.</p>
 <div id="calculationResults">
-  <div class="calc-money">
-    <div>
-      <p class="calc-big-label">Til klubben om året</p>
-      <p class="calc-big" id="annualResult">—</p>
-      <p class="calc-monthly" id="monthlyResult">—</p>
-      <p class="calc-monthly" id="purchasesNightResult">—</p>
-    </div>
-    <div class="calc-regular">
-      <p class="calc-secondary-label">Første år med startbonus</p>
-      <p class="calc-secondary-value" id="firstYearResult">—</p>
-    </div>
-  </div>
-  <p class="calc-tax" id="taxLabel">Ekskl. moms og før skat.</p>
-  <div class="calc-print-summary">
-    <p class="calc-secondary-label">Fotostrips med jeres logo med hjem pr. år</p>
-    <strong class="calc-secondary-value" id="annualPrintsResult">—</strong>
-    <p class="calc-print-monthly" id="monthlyPrintsResult">—</p>
-    <p class="calc-secondary-foot">Estimat · to fotostrips pr. køb.</p>
-  </div>
+<p class="calc-label">Til klubben om året</p>
+<p class="calc-big" id="annualResult">—</p>
+<p class="calc-monthly" id="monthlyResult">—</p>
+<ul class="calc-stats">
+<li><strong id="purchasesNightResult">—</strong><span>køb på en aften</span></li>
+<li><strong id="annualPrintsResult">—</strong><span>fotostrips med jeres logo om året</span></li>
+</ul>
+<p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat. Vi regner med 3 køb pr. 100 gæster og åbent hele året.</p>
+<div class="calc-internal" id="internalDetails" hidden>
+<p><span>Første år med startbonus</span> <strong id="firstYearResult">—</strong></p>
+<p id="termsDescription"></p>
+</div>
+</div>
 </div>
 </section>
-</div>
 <div class="calc-lead">
-<h2>Få et personligt bud på jeres klub</h2>
-<p>Vi regner med tre køb pr. 100 gæster. Skriv klubbens navn og by på sms, og send gerne et billede af stedet, hvor boksen kunne stå. Så laver vi et bud ud fra netop jeres klub.</p>
-<a class="btn btn--primary" id="smsLead" href="sms:+4540505488?&amp;body=Hej%20Flashbox%21%20Vi%20er%20%5Bklubbens%20navn%5D%20i%20%5Bby%5D.%20Vi%20har%20ca.%20%5Bantal%5D%20g%C3%A6ster%20pr.%20aften%20og%20%C3%A5bent%202%20aftener%20om%20ugen.%20Kan%20vi%20f%C3%A5%20et%20personligt%20bud%20p%C3%A5%2C%20hvad%20vi%20kan%20tjene%3F">Skriv en sms</a>
-<p class="calc-lead__alt">Eller ring på <a href="tel:+4540505488">40 50 54 88</a> · <a href="mailto:team@flashbox.dk">team@flashbox.dk</a></p>
+<div>
+<h2>Vil I have et bud på netop jeres klub?</h2>
+<p>Send klubbens navn og by på sms, gerne med et billede af stedet.</p>
 </div>
-<details class="calc-more" id="method"><summary>Sådan regner vi</summary>
-<p>Årstallet er et almindeligt år efter de første seks uger, og månedstallet er dets gennemsnit. Første år er højere, fordi startbonussen med ekstra stor andel og indtjeningsgaranti gælder de første seks uger. Estimatet forudsætter samme gæstetal og åbning i 52 uger. Det er et regneeksempel, ikke en garanti for salg. Egne eventuelle udgifter er ikke fratrukket.</p>
-<p id="termsDescription"></p>
-<div class="calc-breakdown"><div><span>Første seks uger, inkl. eventuelt garantitillæg</span><strong id="initialResult">—</strong></div><div><span>Garantitillæg, kun forskellen</span><strong id="topupResult">—</strong></div><div><span>Et efterfølgende helår ved samme brug</span><strong id="regularResult">—</strong></div></div>
-<div class="calc-secondaries"><div><p class="calc-secondary-label">Estimerede printmodtagere pr. år</p><strong class="calc-secondary-value" id="logoResult">—</strong><p class="calc-secondary-foot" id="logoMonthly">—</p></div><div><p class="calc-secondary-label">Køb pr. åbningsaften</p><strong class="calc-secondary-value" id="nightResult">—</strong><p class="calc-secondary-foot" id="annualPurchases">—</p></div></div>
-<div class="field"><label for="personer">Antagne printmodtagere pr. køb</label><input id="personer" type="number" min="1" max="2" step="0.1" inputmode="decimal" value="2" required></div>
-<p>Hvert køb giver to print. Modtagere er et skøn og kan omfatte gentagne gæster. Uden åbningsaftener beregnes ingen indtjening eller garanti.</p>
-<details id="clubExamples"><summary>Eksempler fra Spanien</summary><p>To afrundede, anonymiserede cases oplyst af Fotonbox. De dokumenterer ikke Flashbox-resultater eller en forventet købsrate.</p><div class="calc-comparison"><table><thead><tr><th>Oplyst case</th><th>Gæster pr. aften</th><th>Aftener pr. uge</th><th>Årligt til klubben</th></tr></thead><tbody><tr><td>Technoklub</td><td>850</td><td>2 til 3</td><td>4.000 EUR<small>Ca. 30.000 kr. ved regnekurs 7,50</small></td></tr><tr><td>Stort diskotek</td><td>1.500</td><td>3</td><td>7.000 EUR<small>Ca. 52.500 kr. ved regnekurs 7,50</small></td></tr></tbody></table></div><p>Casenes momsgrundlag, klubandel og antal køb er ikke oplyst. Beløbene kan derfor ikke sammenlignes direkte med vores estimat. <a href="https://fotonbox.es/" target="_blank" rel="noopener noreferrer">Kilde: Fotonbox ↗</a>. Kontrolleret 11. november 2026.</p></details>
-</details>
+<a class="btn btn--primary" id="smsLead" href="sms:+4540505488?&amp;body=Hej%20Flashbox%21%20Vi%20er%20%5Bklubbens%20navn%5D%20i%20%5Bby%5D.%20Vi%20har%20ca.%20%5Bantal%5D%20g%C3%A6ster%20pr.%20aften%20og%20%C3%A5bent%202%20aftener%20om%20ugen.%20Kan%20vi%20f%C3%A5%20et%20personligt%20bud%20p%C3%A5%2C%20hvad%20vi%20kan%20tjene%3F">Skriv en sms</a>
+</div>
+<p class="calc-lead__alt">Eller ring på <a href="tel:+4540505488">40 50 54 88</a> · <a href="mailto:team@flashbox.dk">team@flashbox.dk</a></p>
 <noscript><p class="calc-error">Slå JavaScript til for at se beregningen, eller kontakt team@flashbox.dk.</p></noscript>
-
 </div>
 </main>
 
@@ -93,6 +76,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=20"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=21"></script>
 </body>
 </html>

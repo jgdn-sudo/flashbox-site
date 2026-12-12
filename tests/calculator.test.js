@@ -72,10 +72,11 @@ test('terms descriptions state the figures of each term set',()=>{
  assert(!DISPLAY_TERMS.description.includes('250 betalte køb'));
  const lp=termsDescription(LP);for(const text of ['25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','30 % af alle køb i en kalendermåned med mindst 250 betalte køb efter refusioner','gennemsnitlige antal køb pr. måned','Indtjeningsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
 });
-test('both old and canonical calculator URLs contain the same controls and source caveats',async()=>{
+test('both old and canonical calculator URLs contain the same controls',async()=>{
  const page=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');assert.equal(page,await readFile(new URL('../beregner.html',import.meta.url),'utf8'));
- for(const id of ['gaester','naetter','personer','annualResult','initialResult','topupResult'])assert(page.includes('id="'+id+'"'));
- assert(page.includes('Casenes momsgrundlag'));assert(!page.includes('id="venue"'));assert(!page.includes('app.notion.com'));
+ for(const id of ['gaester','naetter','annualResult','monthlyResult','firstYearResult'])assert(page.includes('id="'+id+'"'));
+ // 11/12 (Jesper): no method box, no first-six-weeks breakdown and no foreign cases on the public calculator.
+ assert(!page.includes('Casenes momsgrundlag'));assert(!page.includes('id="initialResult"'));assert(!/startbonus/i.test(page.replace(/<div class="calc-internal"[\s\S]*?<\/div>/,'')));assert(!page.includes('id="venue"'));assert(!page.includes('app.notion.com'));
  assert(page.includes('id="aftale"'));assert(page.includes('<option value="normal" selected>Normal aftale</option>'));assert(page.includes('id="aftaleField" hidden'));assert(!page.includes('lanceringspartner i hver by'));assert(!/15 %/.test(page));
 });
 test('the site has working canonical calculator links and no calculator form on the homepage',async()=>{
