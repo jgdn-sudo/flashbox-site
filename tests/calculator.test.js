@@ -6,11 +6,11 @@ const STD=STANDARD_TERMS,LP=LAUNCH_PARTNER_TERMS;
 
 test('approved after-VAT amounts per purchase for standard and launch-partner terms',()=>{
  assert.equal(PRICE,39);assert.equal(NET_PRICE,31.2);
- assert.deepEqual({...STD},{initialShare:0.40,share:0.20,minimumInitialIncome:2500});
+ assert.deepEqual({...STD},{initialShare:0.40,share:0.20,minimumInitialIncome:2500,volumeTier:{minimumPurchases:250,share:0.25}});
  assert.deepEqual({...LP},{initialShare:0.50,share:0.25,minimumInitialIncome:3500,volumeTier:{minimumPurchases:250,share:0.30}});
  assert.equal(NET_PRICE*STD.initialShare,12.48);assert.equal(NET_PRICE*STD.share,6.24);
  assert.equal(NET_PRICE*LP.initialShare,15.6);assert.equal(Math.round(NET_PRICE*LP.share*100)/100,7.8);
- assert(Object.isFrozen(STD)&&Object.isFrozen(LP));
+ for(const terms of [STD,LP])assert(Object.isFrozen(terms)&&Object.isFrozen(terms.volumeTier));
 });
 test('standard terms are the default: 600 guests, two nights, three per hundred',()=>{
  const s=calculateScenario(600,2,3);assert.deepEqual(s,calculateScenario(600,2,3,STD));
@@ -33,11 +33,18 @@ test('standard guarantee tops up to 2,500 when the initial share is lower',()=>{
  assert.equal(s.ongoingFirstYear,8611.2);assert.equal(s.firstYearAnnual,11111.2);
 });
 test('guarantee is only a top-up and is not added when the share is larger',()=>{
- const s=calculateScenario(1000,2,4);assert.equal(s.initialIncome,5990.4);assert.equal(s.guaranteeTopUp,0);assert.equal(s.initialTotal,5990.4);assert.equal(s.firstYearAnnual,28953.6);
+ const s=calculateScenario(1000,2,4);assert.equal(s.initialIncome,5990.4);assert.equal(s.guaranteeTopUp,0);assert.equal(s.initialTotal,5990.4);assert.equal(s.firstYearAnnual,34694.4);
  const l=calculateScenario(1000,2,4,LP);assert.equal(l.guaranteeTopUp,0);assert.equal(l.initialTotal,7488);assert.equal(l.firstYearAnnual,41932.8);
 });
 test('closed scenario carries no guarantee or annual revenue',()=>{
- const s=calculateScenario(600,0,3);assert.equal(s.initialTotal,0);assert.equal(s.firstYearAnnual,0);assert.equal(s.annualPurchases,0);
+ for(const terms of [STD,LP]){
+  const {low,base,high}=calculateRange(1000,0,2,terms);
+  for(const s of [low,base,high]){
+   for(const field of ['purchasesPerNight','annualPurchases','annualPrints','annual','initialTotal','firstYearAnnual']){
+    assert.equal(s[field],0,field);
+   }
+  }
+ }
 });
 test('zero purchases during an otherwise open full-period scenario has only the conditional minimum',()=>{
  const s=calculateScenario(600,2,0);assert.equal(s.initialIncome,0);assert.equal(s.guaranteeTopUp,2500);assert.equal(s.firstYearAnnual,2500);assert.equal(s.annual,0);
@@ -52,8 +59,18 @@ test('invalid values cannot produce misleading numeric results',()=>{
  for(const people of [NaN,0,3])assert.throws(()=>calculateRange(600,2,people));assert.throws(()=>calculateYearFromPurchases(-1));
  for(const terms of [null,{},{initialShare:0.4,share:1.2,minimumInitialIncome:2500},{initialShare:0.4,share:0.2,minimumInitialIncome:-1},{initialShare:NaN,share:0.2,minimumInitialIncome:2500}])assert.throws(()=>calculateScenario(600,2,3,terms));
 });
-test('ordinary-year homepage examples use the same after-VAT basis',()=>{
- assert.equal(calculateYearFromPurchases(150*12),11232);assert.equal(calculateYearFromPurchases(250*12),18720);assert.equal(calculateYearFromPurchases(400*12),29952);assert.equal(calculateYearFromPurchases(30*2*52),19468.8);
+test('standard tier applies to all ordinary purchases from a monthly average of 250, never to the first 42 days',()=>{
+ assert.equal(calculateYearFromPurchases(150*12),11232);
+ assert.equal(calculateYearFromPurchases(249*12),18645.12);
+ assert.equal(calculateYearFromPurchases(250*12),23400);
+ assert.equal(calculateYearFromPurchases(251*12),23493.6);
+ assert.equal(calculateYearFromPurchases(400*12),37440);
+ assert.equal(calculateYearFromPurchases(30*2*52),24336);
+ const above=calculateScenario(1000,2,3);
+ assert.equal(above.annual,24336);
+ assert.equal(above.initialIncome,4492.8);
+ assert.equal(above.ongoingFirstYear,21528);
+ assert.equal(above.firstYearAnnual,26020.8);
  assert.equal(calculateYearFromPurchases(1656,LP),12916.8);
 });
 test('launch partner gets 30 percent of all purchases at 250 per month',()=>{
@@ -68,9 +85,12 @@ test('launch partner gets 30 percent of all purchases at 250 per month',()=>{
 });
 test('terms descriptions state the figures of each term set',()=>{
  assert.equal(DISPLAY_TERMS.description,termsDescription(STD));
- for(const text of ['40 % de første seks uger og 20 % de følgende 46 uger','12,48 kr. og 6,24 kr.','Indtjeningsgarantien er 2.500 kr.'])assert(DISPLAY_TERMS.description.includes(text),text);
- assert(!DISPLAY_TERMS.description.includes('250 betalte køb'));
- const lp=termsDescription(LP);for(const text of ['25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','30 % af alle køb i en kalendermåned med mindst 250 betalte køb efter refusioner','gennemsnitlige antal køb pr. måned','Indtjeningsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
+ for(const text of ['40 % de første seks uger og som udgangspunkt 20 % de følgende 46 uger','12,48 kr. og 6,24 kr.','Indtjeningsgarantien er 2.500 kr.','Fra uge 7 stiger andelen til 25 %'])assert(DISPLAY_TERMS.description.includes(text),text);
+ const lp=termsDescription(LP);for(const text of ['25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','Fra uge 7 stiger andelen til 30 %','Indtjeningsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
+ for(const terms of [STD,LP]){
+  const description=termsDescription(terms);
+  for(const text of ['kalendermåned med mindst 250 betalte køb pr. boks efter refusioner','Køb i de første seks uger tæller med','gennemsnitlige antal køb pr. måned','frem til og med den dag, I giver besked'])assert(description.includes(text),text);
+ }
 });
 test('both old and canonical calculator URLs contain the same controls',async()=>{
  const page=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');assert.equal(page,await readFile(new URL('../beregner.html',import.meta.url),'utf8'));
@@ -94,6 +114,11 @@ test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partn
  assert.match(pt,/data-n="3"[\s\S]*Normal klubandel <b>20 %<\/b>[\s\S]*Jeres grundandel <b>25 %<\/b>/);
  assert.match(pt,/id="trial" hidden[\s\S]*<b>50 %<\/b>[\s\S]*id="initialIncome"[\s\S]*Mindst 3\.500 kr\.[\s\S]*data-n="4" aria-label="Placering"/);
  assert(!/30 %|250 køb|normalt 2\.500 kr\./.test(pt));
+ for(const page of [std,pt]){
+  assert.doesNotMatch(page,/30\s*%|250 køb/);
+  assert.match(page,/månedsgennemsnit.*kalendermåned/);
+  assert.match(page,/forholdsmæssigt frem til og med den dag, I giver besked/);
+ }
 });
 
 test('large-volume range exactly follows reference multipliers when no guarantee top-up applies',()=>{

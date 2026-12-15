@@ -13,8 +13,8 @@
 <meta property="og:description" content="Beregn et estimat for jeres klubs indtjening med Flashbox ud fra jeres egne tal.">
 <meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=24">
-<link rel="stylesheet" href="/assets/css/calculator.css?v=9">
+<link rel="stylesheet" href="/assets/css/style.css?v=25">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=12">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -35,7 +35,7 @@
 <section class="calc-card" id="beregner">
 <form id="calculatorInputs" class="calc-inputs">
 <div class="field calc-inputs__deal" id="aftaleField" hidden><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
-<div class="field"><label for="gaester">Gæster pr. aften</label><input id="gaester" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Fx 600" required></div>
+<div class="field"><label for="gaester">Gæster pr. aften</label><input id="gaester" type="text" inputmode="numeric" aria-describedby="calculationError" placeholder="Fx 600" required></div>
 <div class="field"><label for="naetter">Aftener om ugen</label><select id="naetter" required><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
 </form>
 <div class="calc-out" aria-live="polite" aria-atomic="true">
@@ -48,7 +48,8 @@
 <li><strong id="purchasesNightResult">—</strong><span>køb på en aften</span></li>
 <li><strong id="annualPrintsResult">—</strong><span>fotostrips med jeres logo om året</span></li>
 </ul>
-<p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat. Vi regner med 3 køb pr. 100 gæster og åbent hele året.</p>
+<p class="calc-condition" id="continuation"></p>
+<p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat. Vi regner med 3 køb pr. 100 gæster og et månedsgennemsnit. Jeres andel beregnes for hver kalendermåned.</p>
 <div class="calc-internal" id="internalDetails" hidden>
 <p><span>Første år med startbonus</span> <strong id="firstYearResult">—</strong></p>
 <p id="termsDescription"></p>
@@ -76,6 +77,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=21"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=26"></script>
 </body>
 </html>

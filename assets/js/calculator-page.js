@@ -1,39 +1,58 @@
-import * as model from './calculator.js?v=20261207d-public';
+import * as model from './calculator.js?v=20261214-2';
 const $=id=>document.getElementById(id);
 const number=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
 // 11/12 (Jesper): beregneren skal kunne skimmes. Runde tal, ét hovedtal, ingen startbonus offentligt.
 const round=step=>n=>Math.round(n/step)*step;
 const params=new URLSearchParams(location.search);
-for(const id of ['gaester','naetter']){
-  const value=params.get(id);if(value!==null&&value.trim()!==''&&Number.isFinite(Number(value)))$(id).value=value;
+const openNote=$('taxLabel').textContent;
+const guestParam=params.get('gaester')?.trim();
+if(guestParam!==undefined){
+  // Keep old links using 600.0 or 600.00. Three digits following a dot
+  // are a Danish thousands group and must go through the shared parser.
+  // Single-line inputs strip embedded line breaks, merging separate numbers.
+  $('gaester').value=/[\r\n]/.test(guestParam)?'':guestParam.replace(/^([0-9]+)\.0{1,2}$/,'$1');
+}
+const nightsParam=params.get('naetter')?.trim();
+if(nightsParam!==undefined){
+  $('naetter').value=/^\d+(?:\.0+)?$/.test(nightsParam)?String(Number(nightsParam)):'';
 }
 const AGREEMENTS={normal:model.STANDARD_TERMS,partner:model.LAUNCH_PARTNER_TERMS};
 // 7/12 (Jesper): ingen satser eller lanceringspartner offentligt. Aftalevalg, satser og første år med startbonus kun via ?aftale=partner (mødebrug).
-const internal=AGREEMENTS[params.get('aftale')]&&params.get('aftale')!=='normal';
-if(AGREEMENTS[params.get('aftale')])$('aftale').value=params.get('aftale');
+const internal=params.get('aftale')==='partner';
+$('aftale').value=internal?'partner':'normal';
 if(internal){
-  $('aftaleField').hidden=false;$('internalDetails').hidden=false;
+  $('aftaleField').hidden=false;
   const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
   robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);
 }
-const terms=()=>AGREEMENTS[$('aftale').value]||model.STANDARD_TERMS;
-function read(){
-  if(!['gaester','naetter'].every(id=>$(id).value!==''&&$(id).checkValidity()))return null;
-  try{return model.calculateRange(Number($('gaester').value),Number($('naetter').value),2,terms());}catch{return null;}
+const terms=()=>internal&&$('aftale').value==='partner'?AGREEMENTS.partner:AGREEMENTS.normal;
+function read(guests){
+  if(guests===null||!$('naetter').checkValidity())return null;
+  try{return model.calculateRange(guests,Number($('naetter').value),2,terms());}catch{return null;}
 }
-function updateSms(){
+function updateSms(guestCount){
   const link=$('smsLead');if(!link)return;
-  const guests=$('gaester').value!==''&&$('gaester').checkValidity()?number(Number($('gaester').value)):'[antal]';
-  const nights=Number($('naetter').value);
-  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights===1?'aften':'aftener'} om ugen. Kan vi få et personligt bud på, hvad vi kan tjene?`;
+  const guests=guestCount===null?'[antal]':number(guestCount);
+  const nights=$('naetter').checkValidity()?$('naetter').value:'[antal]';
+  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights==='1'?'aften':'aftener'} om ugen. Kan vi få et personligt bud på, hvad vi kan tjene?`;
   link.href='sms:+4540505488?&body='+encodeURIComponent(text);
 }
 const OUTPUTS=['annualResult','monthlyResult','purchasesNightResult','annualPrintsResult','firstYearResult'];
 function render(){
-  updateSms();
-  const data=read();$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;
-  $('termsDescription').textContent=internal?model.termsDescription(terms()):'';
-  $('calculationError').textContent=$('gaester').value===''?'Skriv antal gæster for at se jeres tal.':'Skriv gyldige tal for at se jeres tal.';
+  if(!internal)$('aftale').value='normal';
+  const guestField=$('gaester'), guests=model.parseGuests(guestField.value);
+  const invalid=guests===null&&guestField.value!=='';
+  guestField.setCustomValidity(invalid?model.GUEST_ERROR:'');
+  guestField.setAttribute('aria-invalid',String(invalid));
+  updateSms(guests);
+  const data=read(guests);$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;
+  const closed=data?.nights===0;
+  $('continuation').textContent=model.continuationNote(data);
+  $('taxLabel').textContent=closed?'Ingen åbningsaftener valgt. Vælg mindst én aften for at se et estimat.':openNote;
+  $('internalDetails').hidden=!internal||closed;
+  $('termsDescription').textContent=internal&&!closed?model.termsDescription(terms()):'';
+  $('calculationError').textContent=$('naetter').value===''?'Vælg antal aftener om ugen.':
+    $('gaester').value===''?'Skriv antal gæster for at se jeres tal.':model.GUEST_ERROR;
   if(!data){for(const id of OUTPUTS)$(id).textContent='—';return;}
   const span=(field,fmt)=>{
     const low=fmt(data.low[field]),high=fmt(data.high[field]);
@@ -45,9 +64,30 @@ function render(){
   $('annualPrintsResult').textContent=span('annualPrints',round(100));
   $('firstYearResult').textContent=span('firstYearAnnual',round(100))+' kr.';
 }
+// WebKit can restore only some form fields after Back. Keep the three
+// choices together on this history entry, without altering the shared URL.
+function edit(){
+  render();
+  const values={path:location.pathname+location.search, guests:$('gaester').value, nights:$('naetter').value, deal:$('aftale').value};
+  try{
+    history.replaceState({...history.state,flashboxCalculator:values},'');
+  }catch{ /* The browser may disallow history updates. The calculator still works. */ }
+}
 for(const id of ['aftale','gaester','naetter']){
-  $(id).addEventListener('input',render);
-  $(id).addEventListener('change',render);
+  $(id).addEventListener('input',edit);
+  $(id).addEventListener('change',edit);
 }
 $('calculatorInputs').addEventListener('submit',event=>event.preventDefault());
-render();
+function restore(){
+  const state=history.state?.flashboxCalculator;
+  if(state?.path===location.pathname+location.search&&typeof state.guests==='string'&&
+    !/[\r\n]/.test(state.guests)&&typeof state.nights==='string'&&/^[0-7]?$/.test(state.nights)){
+    $('gaester').value=state.guests;
+    $('naetter').value=state.nights;
+    $('aftale').value=internal&&state.deal==='partner'?'partner':'normal';
+  }
+  render();
+}
+// Native form restoration may finish just after pageshow.
+window.addEventListener('pageshow',()=>window.setTimeout(restore,0));
+restore();

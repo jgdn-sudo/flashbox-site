@@ -209,6 +209,31 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
   .stats p{width:100%}
 }
 @media (max-width:640px) and (max-height:650px){
-  .calc h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .calc h2{font-size:1.26rem;margin-bottom:8px}
   .slide--calc{padding-top:52px}
 }
+
+[hidden]{display:none!important}
+.play.retry svg{display:none}
+.play.retry::after{content:"Prøv igen";color:var(--ink);font-weight:700}
+.slide{scroll-padding-block:60px 110px}
+.slide--calc{padding-bottom:max(108px,calc(env(safe-area-inset-bottom) + 96px))}
+.stats p,#trial p{flex-wrap:wrap}
+.stats b,#trial b{white-space:normal;overflow-wrap:anywhere}
+#perNight[aria-invalid=true]{font-size:.85rem}
+#method summary{cursor:pointer;display:list-item;padding-block:9px;color:var(--soft)}
+#method p{margin-block:5px}
+#trial .stop{font-size:.86em;color:var(--muted)}
+.result{overflow-wrap:anywhere}
+@media (max-width:760px), (orientation:portrait){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:380px){
+  .calc-in{display:block}
+  .calc-in label:not(:first-child){margin-top:10px}
+  .stepper{justify-content:space-between}
+}
+@media (orientation:landscape) and (max-height:510px){
+  .split{height:auto;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){.deck{transition:none}}

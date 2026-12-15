@@ -1,8 +1,31 @@
 # Flashbox website
 
-Static GitHub Pages site. Publish the main branch from the repository root. The calculator is at /beregner/. Contact is by email; no form service is configured.
+Static GitHub Pages site. Publish the main branch from the repository root. The calculator is at /beregner/. Contact links open the visitor's SMS, phone, WhatsApp or mail app.
 
-The first-year estimate includes the initial six-week share and then the ongoing share. Business assumptions are owned by Notion. The usage scenarios and logo recipients are estimates.
+## Current rules, 15 December 2026
+
+The public calculator shows an ordinary year and its monthly average, rounded to the nearest 100 and 10 kroner respectively. Both estimates exclude VAT. The meeting view (`/beregner/?aftale=partner`) also shows the first year and the full terms. This is a display option on a static site. Business assumptions are maintained in Notion.
+
+| Agreement | First 42 days | From day 43 | From day 43 in qualifying months | Full six-week minimum |
+|---|---:|---:|---:|---:|
+| Standard | 40% | 20% | 25% | DKK 2,500 |
+| Launch partner | 50% | 25% | 30% | DKK 3,500 |
+
+A box qualifies at 250 paid purchases after refunds in a calendar month. Introductory purchases count towards the threshold and keep their original rate. The higher ongoing rate applies to every eligible purchase in that month. Since the calculator has no calendar or actual monthly sales, it estimates the monthly count as the annual count divided by twelve for each scenario. Uneven months can change actual earnings. With 1,000 guests and two nights a week the standard range is DKK 13,600–31,600. Public pages omit share rates. The partner deck keeps the volume rate for agreement discussions and questions.
+
+Estimates assume 52 weeks of operation. The calculator flags forecasts below the current target of 500 guests per opening night. After the trial, fewer than 120 actual paid purchases per month lead to removal with 14 days’ notice. Forecasts alone do not trigger removal.
+
+If the club stops early, its minimum is prorated through the notice date, including that day. Only the difference between the minimum and a lower earned share is topped up. The homepage, FAQ and both decks explain this. Without internet the club follows the agreed operating procedure with Flashbox and there are no live alerts. Staff must leave power connected until a safe shutdown has been verified. The three dashboard images are from one fictional demo club in the 0.18 app. They show sales excluding VAT. The public demo omits the rate, normal rate comparison and power controls. The sample has 208 purchases, 416 strips and DKK 2,595.84 in provisional earnings. There is no actual customer data.
+
+The calculator, its shared links and both decks accept whole guest counts from 0 to 100,000. In Danish notation `1000`, `1.000` and `1 000` mean the same thing. Invalid counts clear the estimate and leave a placeholder in the SMS draft.
+
+The Pigen & Trompeten deck has four slides and five steps. Slide 3 shows an ordinary year first, then the six-week offer with the estimated share and minimum separated. At 600 guests on two nights a week, the estimate is DKK 14,600 a year, DKK 3,370 before the minimum and DKK 16,400 for year one. The standard deck retains six slides. Both meeting URLs are unlisted and accessible to anyone with the link.
+
+Returning to a calculator page restores the numbers and deal on the same browser history entry. Changing them does not add entries, change the shareable URL or send a message.
+
+Run `npm ci` and `npm test`. The tests cover the rate boundary, closed weeks, shared calculator links, SMS drafts, page copy, local links, whole guest counts, keyboard handling, swipe cancellation and video retries. An optional check with Playwright and Chromium available is `node tools/check-displays.cjs`. It serves files from disk and tests both decks and calculator layouts at twelve viewport sizes. It also checks browser history restoration, the mobile contact menu, scroll clearance above slide navigation and retries after failed video requests on all three pages. Use `CHROMIUM` to specify a custom executable. Set `FLASHBOX_BROWSER=webkit` to use the WebKit binary installed by Playwright.
+
+During a manual check, use Tab and Space to play the video without advancing the slide, and enter 555 guests in both decks. The two calculator URLs should show the same results. The dated notes below describe earlier revisions.
 
 ## Calculator update, 11 November 2026
 

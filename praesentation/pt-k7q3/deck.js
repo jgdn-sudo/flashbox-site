@@ -1,4 +1,4 @@
-import * as model from '/assets/js/calculator.js?v=20261207d-public';
+import * as model from '/assets/js/calculator.js?v=20261214-2';
 
 const $ = id => document.getElementById(id);
 const deck = $('deck');
@@ -18,17 +18,35 @@ function updateControls() {
 
 function showTrial(visible) {
   if (document.activeElement?.matches('input')) document.activeElement.blur();
+  $('method').open = false;
   trial.hidden = $('firstYear').hidden = !visible;
   $('showTrial').hidden = visible;
   updateControls();
-  // On short screens, keep the guarantee clear of the fixed navigation.
-  if (visible) {
-    const overlap = calculator.querySelector('.assumptions').getBoundingClientRect().bottom - document.querySelector('.ui').getBoundingClientRect().top;
-    if (overlap > 0) calculator.scrollTop += overlap + 8;
-  } else {
-    calculator.scrollTop = 0;
-  }
+  if (visible) revealTrial();
+  else calculator.scrollTop = 0;
 }
+
+// Keep the estimate and the guarantee together, even if the fine print
+// needs scrolling. Never hide the top of the offer behind the header.
+function revealTrial() {
+  const top = document.querySelector('.bar').getBoundingClientRect().bottom + 6;
+  const bottom = document.querySelector('.ui').getBoundingClientRect().top - 6;
+  if (bottom <= top) return;
+  const start = trial.querySelector('h3').getBoundingClientRect().top;
+  const end = trial.querySelector('.guarantee').getBoundingClientRect().bottom;
+  const notes = calculator.querySelector('.assumptions').getBoundingClientRect().bottom;
+  const preferred = Math.max(0, notes - bottom);
+  calculator.scrollTop += Math.max(end - bottom, Math.min(preferred, start - top));
+}
+let lastWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  // Don't pull someone away from the inputs or terms as the keyboard opens.
+  if (window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
+  if (slides[i] === calculator && !trial.hidden && !$('method').open && document.activeElement !== $('gaester')) {
+    revealTrial();
+  }
+});
 
 function go(n) {
   i = Math.max(0, Math.min(slides.length - 1, n));
@@ -36,9 +54,10 @@ function go(n) {
   $('count').textContent = `${i + 1} / ${slides.length}`;
   $('prev').disabled = i === 0;
   $('next').disabled = i === slides.length - 1;
-  slides.forEach((s, j) => { s.inert = j !== i; });
+  slides.forEach((s, j) => { s.toggleAttribute('inert', j !== i); });
   if (!slides[i].contains(film) && !film.paused) film.pause();
-  if (document.activeElement && !slides[i].contains(document.activeElement)) document.activeElement.blur();
+  if (document.activeElement?.closest?.('[inert]')) document.activeElement.blur();
+  if (slides[i] !== calculator) $('method').open = false;
   updateControls();
   try { history.replaceState(null, '', '#' + (i + 1)); } catch {}
 }
@@ -57,7 +76,8 @@ $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input, video') || (e.key === ' ' && e.target.matches('button'))) return;
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+  if (e.target.closest?.('input,video,summary,button:not(.nav-btn)') || (e.key === ' ' && e.target.closest?.('button'))) return;
   if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
@@ -65,9 +85,10 @@ document.addEventListener('keydown', e => {
 // Swipe only: a plain tap never changes slide.
 let sx = null, sy = null;
 deck.addEventListener('touchstart', e => {
-  if (e.target.closest('input,button,.calc-in,video')) { sx = null; return; }
+  if (e.touches.length !== 1 || e.target.closest('input,button,.calc-in,video,details')) { sx = null; return; }
   sx = e.touches[0].clientX; sy = e.touches[0].clientY;
 }, { passive: true });
+deck.addEventListener('touchcancel', () => { sx = null; }, { passive: true });
 deck.addEventListener('touchend', e => {
   if (sx === null) return;
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
@@ -75,39 +96,81 @@ deck.addEventListener('touchend', e => {
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
 }, { passive: true });
 
-// Video: works like the one on flashbox.dk. Tap play: the button disappears at once
-// and the native controls take over, so the video can be paused and scrubbed back.
-play.addEventListener('click', () => { play.classList.add('hidden'); film.controls = true; film.play(); });
-
-// Fullscreen where supported; on iPad, adding to Home Screen gives the same effect.
-$('fs').addEventListener('click', () => {
-  const el = document.documentElement;
-  const req = el.requestFullscreen || el.webkitRequestFullscreen;
-  const exit = document.exitFullscreen || document.webkitExitFullscreen;
-  const on = document.fullscreenElement || document.webkitFullscreenElement;
-  if (on) exit && exit.call(document); else if (req) req.call(el);
+// A failed preload leaves the media element in an error state. On the next
+// gesture retry the request. Ignore a late rejection from an earlier attempt.
+let attempt = 0;
+function restorePlay(retry) {
+  attempt++;
+  film.controls = false;
+  play.disabled = false;
+  play.classList.remove('hidden');
+  play.classList.toggle('retry', retry);
+  play.setAttribute('aria-label', retry ? 'Prøv igen at afspille videoen' : 'Afspil video');
+  if (slides[i].contains(play) && document.activeElement === film) play.focus({preventScroll: true});
+}
+film.addEventListener('error', () => {
+  if (play.disabled) restorePlay(true);
 });
-if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) $('fs').hidden = true;
+play.addEventListener('click', async () => {
+  const current = ++attempt;
+  play.disabled = true;
+  play.classList.add('hidden');
+  try {
+    if (film.error) film.load();
+    film.controls = true;
+    film.focus({preventScroll: true});
+    await film.play();
+  } catch {
+    if (attempt === current) restorePlay(slides[i].contains(play));
+  }
+});
+
+// Some browsers expose the API but block fullscreen in the current window.
+const fs = $('fs');
+const root = document.documentElement;
+const request = root.requestFullscreen || root.webkitRequestFullscreen;
+const leave = document.exitFullscreen || document.webkitExitFullscreen;
+const fullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+if (!request || (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false) fs.hidden = true;
+fs.addEventListener('click', async () => {
+  try {
+    if (fullscreen()) await leave.call(document);
+    else await request.call(root);
+  } catch {
+    if (!fullscreen()) fs.hidden = true;
+  }
+});
+function updateFullscreen() {
+  fs.setAttribute('aria-label', fullscreen() ? 'Afslut fuld skærm' : 'Fuld skærm');
+}
+document.addEventListener('fullscreenchange', updateFullscreen);
+document.addEventListener('webkitfullscreenchange', updateFullscreen);
 
 // Calculator, same model as /beregner/.
 const nf = (n, d = 0) => new Intl.NumberFormat('da-DK', { maximumFractionDigits: d }).format(n);
 function render() {
   const nights = Number($('naetter').value);
   const raw = $('gaester').value.trim();
-  const guests = Math.round(Number(raw));
+  const guests = model.parseGuests(raw);
+  const invalid = guests === null && raw !== '';
+  $('gaester').setCustomValidity(invalid ? model.GUEST_ERROR : '');
+  $('gaester').setAttribute('aria-invalid', String(invalid));
   $('naetterOut').textContent = nights;
   for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(Number(b.dataset.g) === guests));
   let r = null;
-  if (raw !== '' && Number.isFinite(guests) && guests >= 0 && guests <= 100000) {
+  if (guests !== null) {
     try { r = model.calculateRange(guests, nights, 2, terms); } catch { r = null; }
   }
+  $('continuation').textContent = model.continuationNote(r);
   const base = r?.base;
   const yearly = value => nf(Math.round(value / 100) * 100) + ' kr.';
   $('annual').textContent = base ? 'Ca. ' + yearly(base.annual) : '—';
   $('monthly').textContent = base ? 'Ca. ' + nf(base.annual / 12) + ' kr. pr. måned i gennemsnit' : 'Indtast gæster pr. aften';
   $('firstYear').textContent = base ? 'Første år ca. ' + yearly(base.firstYearAnnual) + ' med startbonus' : '';
   $('prints').textContent = base ? nf(base.annualPrints) : '—';
-  $('perNight').textContent = base ? nf(base.purchasesPerNight, 1) : '—';
+  $('perNight').textContent = base ? nf(base.purchasesPerNight, 1) : invalid ? model.GUEST_ERROR : '—';
+  $('annualRange').textContent = r ? 'Skøn pr. år ved lavere og højere salg · ' + nf(r.low.annual) + '–' + nf(r.high.annual) + ' kr.' : '';
+  $('printsRange').textContent = r ? 'Fotostrips pr. år · ' + nf(r.low.annualPrints) + '–' + nf(r.high.annualPrints) : '';
   // This is the estimated share alone. The fixed minimum is shown on the next line.
   $('initialIncome').textContent = base ? 'Ca. ' + nf(base.initialIncome) + ' kr.' : '—';
 }
@@ -121,6 +184,12 @@ for (const b of document.querySelectorAll('.chips button')) b.addEventListener('
 $('gaester').addEventListener('input', render);
 $('calcForm').addEventListener('submit', e => { e.preventDefault(); $('gaester').blur(); });
 
+function openSlide() {
+  const start = Number(location.hash.slice(1));
+  go(Number.isInteger(start) && start >= 1 ? start - 1 : 0);
+  if (slides[i] === calculator) showTrial(false);
+}
+window.addEventListener('hashchange', openSlide);
+window.addEventListener('pageshow', () => window.setTimeout(render, 0));
 render();
-const start = Number(location.hash.slice(1));
-go(Number.isInteger(start) && start >= 1 ? start - 1 : 0);
+openSlide();

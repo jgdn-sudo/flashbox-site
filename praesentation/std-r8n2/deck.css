@@ -63,6 +63,12 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
 .play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.45);transition:opacity .25s}
 .play svg{width:38px;height:38px;fill:#1a0f05;margin-left:5px}
 .play.hidden{opacity:0;pointer-events:none}
+.play.retry svg{display:none}
+.play.retry::after{content:"Prøv igen";color:var(--ink);font-weight:700}
+@media (max-height:330px){
+  .play{width:clamp(44px,18dvh,72px);height:clamp(44px,18dvh,72px);margin:0;transform:translate(-50%,-50%);font-size:.8rem}
+  .play svg{width:26px;height:26px}
+}
 
 /* Slide 4: calculator */
 .calc{width:100%;max-width:1240px}
@@ -81,8 +87,8 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
 .chips button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-weight:600;font-size:.95rem}
 .chips button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .calc-out .label{font-size:clamp(.9rem,1.3vw,1.05rem);font-weight:600;color:var(--muted)}
-.result{white-space:nowrap;font:800 clamp(1.8rem,3.4vw,2.8rem)/1.1 Montserrat,sans-serif;color:var(--text);letter-spacing:-.02em;margin:8px 0;font-variant-numeric:tabular-nums}
-.result--2{font-size:clamp(2rem,3.7vw,3.2rem);color:var(--accent);white-space:nowrap}
+.result{overflow-wrap:anywhere;font:800 clamp(1.8rem,3.4vw,2.8rem)/1.1 Montserrat,sans-serif;color:var(--text);letter-spacing:-.02em;margin:8px 0;font-variant-numeric:tabular-nums}
+.result--2{font-size:clamp(2rem,3.7vw,3.2rem);color:var(--accent)}
 .monthly{font-size:clamp(.95rem,1.4vw,1.15rem);color:var(--soft)}
 .money{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .fine{margin-top:16px;font-size:.76rem;color:var(--muted);line-height:1.5}
@@ -92,9 +98,15 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
 .nav-btn{pointer-events:auto;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
 .nav-btn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .nav-btn:disabled{opacity:.22}
+.nav-btn[hidden]{display:none}
 .nav-btn--fs{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(21px,calc(env(safe-area-inset-bottom) + 5px));width:44px;height:44px}
 .nav-btn--fs svg{width:19px;height:19px}
 .count{pointer-events:none;font-size:.82rem;color:var(--muted);min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Let long copy set the scrollable height, including space for the fixed navigation. */
+@media (orientation:landscape){
+  .split{height:auto;min-height:min(100%,820px);max-height:none}
+}
 
 @media (orientation:portrait){
   .split{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start}
@@ -107,7 +119,7 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
   :root{--pad-x:22px}
   .slide{padding-top:72px;padding-bottom:110px}
   .slide--video{padding:68px 16px 104px}
-  .split{height:auto;max-height:none;gap:22px}
+  .split{height:auto;grid-template-columns:1fr;max-height:none;gap:22px}
   .photo{height:auto;max-height:none}
   .photo img{height:auto;width:100%;max-height:calc(100dvh - 430px);min-height:220px;object-fit:contain}
   .photo--cut{display:none}
@@ -127,8 +139,10 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
   .statement{font-size:1.25rem}
   .checks li{font-size:1rem;padding-left:32px}
   .calc h2{margin-bottom:16px}
+  /* A short landscape phone also needs the full width for the two inputs. */
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
   .calc-in,.calc-out{padding:18px;border-radius:16px}
-  .calc-in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:16px;align-items:end}
+  .calc-in{display:grid;grid-template-columns:minmax(134px,.9fr) minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:16px;align-items:end}
   .calc-in label,.calc-in label:not(:first-child){margin:0 0 8px}
   .stepper{gap:6px}
   .stepper button{width:44px;height:52px;font-size:1.4rem}
@@ -140,3 +154,9 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
   .nav-btn{width:48px;height:48px}
   .nav-btn--fs{width:40px;height:40px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 4px))}
 }
+@media (max-width:380px){
+  .calc-in{display:block}
+  .calc-in label:not(:first-child){margin-top:16px}
+}
+.condition{margin-top:14px;padding-left:12px;border-left:3px solid var(--accent);color:var(--soft);font-size:clamp(.85rem,1.2vw,1rem);line-height:1.4}
+.condition:empty{display:none}

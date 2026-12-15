@@ -68,7 +68,7 @@ test('normal deal is the default and hidden; ?aftale=partner shows the deal, rat
 test('launch partner estimates apply the 30 percent rate only to the scenarios that qualify',async()=>{const f=await fixture('?gaester=1000&aftale=partner');try{
  assert.equal(f.byId('annualResult').textContent,'17.000–38.000 kr.');
  assert.equal(f.byId('firstYearResult').textContent,'19.000–40.900 kr.');
- assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb efter refusioner/);
+ assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb pr. boks efter refusioner/);
 }finally{f.close()}});
 test('the sms link carries the entered guests and nights',async()=>{const f=await fixture('?gaester=600&naetter=3');try{
  const href=decodeURIComponent(f.byId('smsLead').getAttribute('href'));
@@ -78,6 +78,221 @@ test('the calculator shows purchases per night and calls the prints fotostrips',
  assert.equal(f.byId('purchasesNightResult').textContent,'11–20');
  assert(f.dom.window.document.body.textContent.includes('fotostrips med jeres logo om året'));
 }finally{f.close();}});
+
+test('standard calculator prices each end of the range separately without disclosing rates',async t=>{
+ const f=await fixture('?gaester=1000&naetter=02');
+ t.after(f.close);
+ assert.equal(f.byId('naetter').value,'2');
+ assert.equal(f.byId('annualResult').textContent,'13.600–31.600 kr.');
+ assert.equal(f.byId('termsDescription').textContent,'');
+ assert.match(f.byId('taxLabel').textContent,/månedsgennemsnit.*kalendermåned/);
+ assert.match(decodeURIComponent(f.byId('smsLead').href),/åbent 2 aftener/);
+});
+
+test('zero opening clears the assumptions, including after switching back',async t=>{
+ const f=await fixture('?gaester=1000&naetter=0&aftale=partner');
+ t.after(f.close);
+ assert.equal(f.byId('purchasesNightResult').textContent,'0');
+ assert.equal(f.byId('annualPrintsResult').textContent,'0');
+ assert.equal(f.byId('monthlyResult').textContent,'0 kr. om måneden');
+ assert.equal(f.byId('annualResult').textContent,'0 kr.');
+ assert.equal(f.byId('internalDetails').hidden,true);
+ assert.doesNotMatch(f.byId('taxLabel').textContent,/åbent hele året/);
+ f.input('naetter','1');
+ assert.match(f.byId('continuation').textContent,/52 ugers drift/);
+ assert.equal(f.byId('internalDetails').hidden,false);
+ assert.equal(f.byId('purchasesNightResult').textContent,'21–39');
+ assert.match(decodeURIComponent(f.byId('smsLead').href),/åbent 1 aften om/);
+});
+
+test('invalid nights from a link are never sent as zero in the SMS draft',async t=>{
+ for(const value of ['8','-1','2.3','bad','']){
+  const f=await fixture('?gaester=600&naetter='+value);
+  t.after(f.close);
+  assert.equal(f.byId('calculationResults').hidden,true);
+  assert.match(f.byId('calculationError').textContent,/aftener/);
+  assert.match(decodeURIComponent(f.byId('smsLead').href),/åbent \[antal\] aftener/);
+  f.input('naetter','2');
+  assert.match(decodeURIComponent(f.byId('smsLead').href),/åbent 2 aftener/);
+ }
+});
+
+test('homepage explains internet and early stop at both decision and FAQ',async t=>{
+ const dom=new JSDOM(await readFile(new URL('../index.html',import.meta.url),'utf8'));
+ t.after(()=>dom.window.close());
+ const doc=dom.window.document;
+ assert.doesNotMatch(doc.body.textContent,/Intet arbejde for personalet|\d\s*%|startbonus|lanceringspartner/i);
+ assert.match(doc.getElementById('aftalen').textContent,/De første seks uger får I en ekstra stor andel/);
+ for(const id of ['aftalen','faq']){
+  const copy=doc.getElementById(id).textContent;
+  assert.match(copy,/forholdsmæssigt frem til og med den dag, I giver besked/);
+  assert.match(copy,/det højeste af jeres optjente andel og garantien for perioden/);
+  assert.doesNotMatch(copy,/på stikket|træk stikket|slukker automatisk/i);
+  assert.match(copy,/Uden internet aftaler vi med jer, hvordan personalet starter og lukker boksen/);
+ }
+ assert.match(doc.getElementById('faq').textContent,/ingen driftsalarmer/);
+ assert.match(doc.getElementById('faq').textContent,/lad stikket sidde i/);
+ assert.match(doc.getElementById('faq').textContent,/under 120 køb om måneden efter prøveperioden.*14 dages varsel/);
+ assert.match(doc.getElementById('dashboard').textContent,/salg, vi har registreret.*på nettet og sender målinger/);
+ assert.match(doc.querySelector('#dashboard img').alt,/ekskl. moms/);
+});
+
+test('annual estimates reflect the continuation rule without deciding on actual sales',async t=>{
+ for(const query of ['?gaester=500&naetter=1','?gaester=500&naetter=1&aftale=partner']){
+  const f=await fixture(query);
+  t.after(f.close);
+  const note=()=>f.byId('continuation').textContent;
+  assert.match(note(),/52 ugers drift.*under 120 køb om måneden efter prøveperioden.*14 dages varsel.*faktiske køb/);
+  assert.match(note(),/høje skøn/);
+  assert.doesNotMatch(note(),/mindst 500/);
+  assert.equal(f.byId('annualResult').textContent,query.includes('partner')?'4.300–7.900 kr.':'3.400–6.300 kr.');
+  f.input('gaester','499');
+  assert.match(note(),/mindst 500 gæster/);
+  f.input('gaester','1000');
+  f.input('naetter','2');
+  assert.match(note(),/under 120 køb/);
+  assert.doesNotMatch(note(),/høje skøn|mindst 500/);
+  f.input('naetter','0');
+  assert.equal(note(),'');
+  f.input('naetter','1');
+  assert.match(note(),/faktiske køb/);
+  f.input('gaester','');
+  assert.equal(note(),'');
+ }
+});
+
+test('Danish grouped guest counts work in links, typing, presets and SMS drafts',async t=>{
+  const f=await fixture('?gaester=1.000&naetter=02');
+  t.after(f.close);
+  const link=()=>decodeURIComponent(f.byId('smsLead').href);
+  for(const guests of [null,'1000','1.000','1 000','1\u00a0000','1\u202f000']){
+    if(guests!==null)f.input('gaester',guests);
+    assert.equal(f.byId('annualResult').textContent,'13.600–31.600 kr.');
+    assert.equal(f.byId('purchasesNightResult').textContent,'21–39');
+    assert.doesNotMatch(f.byId('continuation').textContent,/mindst 500/);
+    assert.match(link(),/ca\. 1\.000 gæster pr. aften og åbent 2 aftener/);
+  }
+  f.input('naetter','3');
+  assert.match(link(),/ca\. 1\.000 gæster pr. aften og åbent 3 aftener/);
+});
+
+test('bad grouping and decimals clear prices and SMS counts until corrected',async t=>{
+  const f=await fixture('?gaester=600.0');
+  t.after(f.close);
+  assert.equal(f.byId('gaester').value,'600');
+  for(const guests of ['1.00','1,000','555.1','1e3','1.000.000','100.001','0.500','100001']){
+    f.input('gaester',guests);
+    assert(!f.byId('gaester').checkValidity(),guests);
+    assert(f.byId('calculationResults').hidden,guests);
+    assert.match(f.byId('calculationError').textContent,/1000 eller 1\.000/);
+    assert.equal(f.byId('annualResult').textContent,'—');
+    assert.match(decodeURIComponent(f.byId('smsLead').href),/ca\. \[antal\] gæster/);
+  }
+  f.input('gaester','100.000');
+  assert(f.byId('gaester').checkValidity());
+  assert.equal(f.byId('calculationResults').hidden,false);
+  assert.equal(model.parseGuests('100.000'),100000);
+  assert.equal(model.parseGuests('12.345'),12345);
+  assert.equal(model.parseGuests('0'),0);
+});
+
+test('homepage video restores the play button on rejection or media error, then reloads on retry',async t=>{
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const dom=new JSDOM(html,{runScripts:'outside-only'});
+  t.after(()=>dom.window.close());
+  const w=dom.window,d=w.document;
+  const film=d.querySelector('.video video'),button=d.querySelector('.video__play');
+  const caption=d.querySelector('.video__caption'),initial=caption.textContent;
+  let loads=0,attempts=0;
+  film.load=()=>{loads++};
+  film.play=async()=>{if(++attempts===1)throw Error('offline')};
+  w.eval([...d.scripts].find(s=>s.textContent.includes('video__play')).textContent);
+  button.click();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(button.disabled,false);
+  assert.equal(film.controls,false);
+  assert(!button.closest('.is-playing'));
+  assert.match(caption.textContent,/prøve igen/);
+  button.click();
+  assert.equal(film.controls,true);
+  assert.equal(caption.textContent,initial);
+  Object.defineProperty(film,'error',{value:{code:2}});
+  film.dispatchEvent(new w.Event('error'));
+  assert(!button.disabled);
+  assert.match(button.getAttribute('aria-label'),/igen/);
+  button.click();
+  assert.equal(loads,1);
+  assert.equal(attempts,3);
+  assert.equal(film.controls,true);
+  assert.equal(caption.textContent,initial);
+});
+
+test('browser history restores price and SMS from restored fields, including invalid values',async t=>{
+  const f=await fixture('?gaester=500&naetter=2');
+  t.after(f.close);
+  const w=f.dom.window;
+  const show=()=>w.dispatchEvent(new w.PageTransitionEvent('pageshow',{persisted:true}));
+  show();
+  f.byId('gaester').value='998';
+  f.byId('naetter').value='3';
+  await new Promise(resolve=>w.setTimeout(resolve,0));
+  assert.equal(f.byId('annualResult').textContent,'25.500–47.400 kr.');
+  assert.match(decodeURIComponent(f.byId('smsLead').href),/998 gæster.*3 aftener/);
+  show();
+  f.byId('gaester').value='998,5';
+  await new Promise(resolve=>w.setTimeout(resolve,0));
+  assert.equal(f.byId('annualResult').textContent,'—');
+  assert.match(decodeURIComponent(f.byId('smsLead').href),/\[antal\] gæster/);
+});
+
+test('shared links never join different lines into one guest count',async t=>{
+  for(const newline of ['%0A','%0D','%0D%0A']){
+    const f=await fixture('?gaester=600'+newline+'5');
+    t.after(f.close);
+    assert.equal(f.byId('annualResult').textContent,'—');
+    assert.match(decodeURIComponent(f.byId('smsLead').href),/\[antal\] gæster/);
+  }
+});
+
+test('FAQ matches the agreement on refunds, photo deletion and access',async t=>{
+  const dom=new JSDOM(await readFile(new URL('../index.html',import.meta.url),'utf8'));
+  t.after(()=>dom.window.close());
+  const faq=dom.window.document.getElementById('faq').textContent;
+  assert.match(faq,/betalte køb efter refusioner, ekskl. moms/);
+  assert.match(faq,/Originaler og printfiler.*60–75 minutter.*ingen adgang.*ikke online/);
+});
+
+test('local pages, links, media, scripts, fragments and contact details resolve consistently',async t=>{
+  const origin='https://flashbox.dk';
+  const pages=['/','/om-os/','/beregner/','/beregner.html','/404.html','/praesentation/pt-k7q3/','/praesentation/std-r8n2/'];
+  const file=path=>new URL('..'+path+(path.endsWith('/')?'index.html':''),import.meta.url);
+  const contacts=['mailto:team@flashbox.dk','sms:+4540505488','tel:+4540505488','https://wa.me/4540505488'];
+  const {access}=await import('node:fs/promises');
+  for(const page of pages){
+    const dom=new JSDOM(await readFile(file(page),'utf8'),{url:origin+page});
+    t.after(()=>dom.window.close());
+    const d=dom.window.document;
+    const ids=[...d.querySelectorAll('[id]')].map(e=>e.id);
+    assert.equal(new Set(ids).size,ids.length,page);
+    const found=new Set();
+    for(const node of d.querySelectorAll('[href],[src],[poster]')){
+      for(const attr of ['href','src','poster']){
+        if(!node.hasAttribute(attr))continue;
+        const u=new URL(node.getAttribute(attr),d.baseURI);
+        if(u.origin!==origin){
+          assert(contacts.includes(u.href.split('?')[0]),u.href);
+          found.add(u.protocol);
+          continue;
+        }
+        await access(file(u.pathname));
+        if(u.hash)assert(d.getElementById(u.hash.slice(1)),u.href);
+      }
+    }
+    if(['/', '/om-os/', '/beregner/', '/beregner.html'].includes(page)){
+      for(const protocol of ['tel:', 'mailto:', 'sms:']) assert(found.has(protocol),page+protocol);
+    }
+  }
+});
 
 test('P&T shows the estimate, then six weeks and the guarantee, on slide 3', async () => {
  const dir = new URL('../praesentation/pt-k7q3/', import.meta.url);
@@ -119,4 +334,52 @@ test('P&T shows the estimate, then six weeks and the guarantee, on slide 3', asy
   assert.equal(el('annual').textContent, '—');
   assert.equal(el('initialIncome').textContent, '—');
  } finally { window.close(); }
+});
+
+test('Back restores one consistent calculator entry and preserves the shared URL and unrelated history state', async t=>{
+  const f=await fixture('?aftale=partner&gaester=500&naetter=2');
+  t.after(f.close);
+  const w=f.dom.window, url=w.location.href;
+  w.history.replaceState({other:7},'');
+  f.input('gaester','998');
+  f.input('naetter','3');
+  f.input('aftale','normal');
+  assert.equal(w.location.href,url);
+  assert.equal(w.history.length,1);
+  assert.equal(w.history.state.other,7);
+  f.byId('gaester').value='500';
+  f.byId('aftale').value='partner';
+  w.dispatchEvent(new w.PageTransitionEvent('pageshow'));
+  await new Promise(resolve=>w.setTimeout(resolve,0));
+  assert.equal(f.byId('gaester').value,'998');
+  assert.equal(f.byId('aftale').value,'normal');
+  assert.equal(f.byId('annualResult').textContent,'25.500–47.400 kr.');
+  assert.match(decodeURIComponent(f.byId('smsLead').href),/998 gæster.*3 aftener/);
+});
+
+test('public calculator uses the public rates even after form restoration or unavailable history', async t=>{
+  const f=await fixture('?gaester=500');
+  t.after(f.close);
+  const w=f.dom.window;
+  w.history.replaceState=()=>{throw new w.DOMException('blocked','SecurityError')};
+  f.byId('aftale').value='partner';
+  f.input('gaester','600');
+  assert.equal(f.byId('annualResult').textContent,'8.200–15.200 kr.');
+  assert.equal(f.byId('aftale').value,'normal');
+  assert(f.byId('internalDetails').hidden);
+});
+
+test('a club can tell monthly statements from bank dates, actual start and pickup deadlines',async t=>{
+ const dom=new JSDOM(await readFile(new URL('../index.html',import.meta.url),'utf8'));
+ t.after(()=>dom.window.close());
+ const doc=dom.window.document;
+ const copy=doc.querySelector('#faq').textContent.replace(/\s+/g,' ');
+ assert.match(copy,/opgørelse hver måned.*afsluttede kvartal på første bankdag i januar, april, juli og oktober/);
+ assert.match(copy,/garantitillæg.*efter de 42 dage.*senest 14 dage efter afhentning/);
+ assert.match(copy,/Dag 1.*gæsterne kan betale.*printet.*skriftligt.*hel uge.*forlænges prøven/);
+ assert.match(copy,/henter boksen inden for en uge/);
+ assert.match(copy,/reagerer samme dag/);
+ assert.match(copy,/39 kr. inkl. moms.*to ens fotostrips med tre billeder/);
+ assert.match(doc.querySelector('#dashboard').textContent,/fiktive tal/);
+ assert.deepEqual([...doc.querySelectorAll('#dashboard img')].map(i=>i.width+'x'+i.height),Array(3).fill('780x1702'));
 });

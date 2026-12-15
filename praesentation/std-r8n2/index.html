@@ -12,7 +12,7 @@
 <title>Flashbox</title>
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=3">
-<link rel="stylesheet" href="deck.css?v=12">
+<link rel="stylesheet" href="deck.css?v=17">
 </head>
 <body>
 <header class="bar" aria-hidden="true"><span class="wordmark">FLASHBOX</span></header>
@@ -42,13 +42,12 @@
       <p class="kicker">Det får I ud af den</p>
       <ol class="benefits">
         <li><span class="num">01</span><div><h3>Gratis reklame</h3><p>Striben ender på køleskabet, ofte i årevis.</p></div></li>
-        <li><span class="num">02</span><div><h3>Passer sig selv</h3><p>Vi klarer det tekniske, support og papiret.</p></div></li>
+        <li><span class="num">02</span><div><h3>Vi passer boksen</h3><p>Vi skifter papir og står for service og support. Uden internet aftaler vi med jer, hvordan personalet starter og lukker boksen.</p></div></li>
         <li><span class="num">03</span><div><h3>I betaler intet. I&nbsp;bliver betalt.</h3>
-          <div class="rates"><div><b>40 %</b><span>de første seks uger</span></div><div><b>20 %</b><span>af hvert køb derefter</span></div></div>
-          <p class="note">Ekskl. moms · I følger jeres indtjening i jeres egen app</p>
+          <div class="rates"><div><b>40 %</b><span>de første seks uger</span></div><div><b>20 %</b><span>i grundandel derefter</span></div></div>
+          <p class="note">Ekskl. moms · I kan følge de registrerede salg i jeres app</p>
         </div></li>
       </ol>
-      <p class="punch">En promoter, der betaler jer.</p>
     </div>
     <figure class="photo photo--cut"><img src="prints.png?v=2" alt="Fotostrips med plads til klubbens logo" loading="lazy"></figure>
   </div>
@@ -64,9 +63,9 @@
         <div class="stepper" data-for="naetter"><button type="button" data-d="-1" aria-label="Færre aftener">−</button><output id="naetterOut">2</output><button type="button" data-d="1" aria-label="Flere aftener">+</button></div>
         <input type="hidden" id="naetter" value="2">
         <label for="gaester">Gæster pr. åbningsaften</label>
-        <input id="gaester" type="number" inputmode="numeric" min="0" max="100000" step="10" value="" placeholder="Fx 600">
+        <input id="gaester" type="text" inputmode="numeric" aria-describedby="perNight" value="" placeholder="Fx 600">
         <div class="chips" aria-label="Hurtigvalg">
-          <button type="button" data-g="300">300</button><button type="button" data-g="450">450</button><button type="button" data-g="600">600</button><button type="button" data-g="800">800</button><button type="button" data-g="1000">1.000</button>
+          <button type="button" data-g="500">500</button><button type="button" data-g="600">600</button><button type="button" data-g="800">800</button><button type="button" data-g="1000">1.000</button>
         </div>
       </form>
       <div class="calc-out" aria-live="polite">
@@ -79,7 +78,8 @@
           <p class="monthly" id="monthly">—</p>
           <p class="fine" id="firstYear"></p>
         </div>
-        <p class="fine">Estimat ekskl. moms · 3 køb pr. 100 gæster</p>
+        <p class="condition" id="continuation"></p>
+        <p class="fine">Estimat ekskl. moms · 3 køb pr. 100 gæster · Vi regner med et månedsgennemsnit. Jeres andel beregnes for hver kalendermåned.</p>
       </div>
     </div>
   </div>
@@ -89,8 +89,8 @@
   <div class="solo">
     <p class="kicker">Indtjeningsgaranti</p>
     <p class="big">Mindst 2.500 kr.</p>
-    <p class="lead">De første seks uger, ekskl. moms.</p>
-    <p class="statement">Tjener I mindre, betaler vi forskellen.</p>
+    <p class="lead">Ekskl. moms for de første seks uger. Stopper I tidligere, beregnes garantien forholdsmæssigt frem til og med den dag, I giver besked.</p>
+    <p class="statement">I får altid det højeste af jeres optjente andel og garantien for perioden.</p>
     <p class="pill">Stop når som helst</p>
   </div>
 </section>
@@ -114,6 +114,6 @@
   <button class="nav-btn nav-btn--fs" id="fs" type="button" aria-label="Fuld skærm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 
-<script type="module" src="deck.js?v=11"></script>
+<script type="module" src="deck.js?v=19"></script>
 </body>
 </html>
