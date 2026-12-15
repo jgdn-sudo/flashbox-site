@@ -12,7 +12,7 @@
 <title>Flashbox × Pigen &amp; Trompeten</title>
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=3">
-<link rel="stylesheet" href="deck.css?v=13">
+<link rel="stylesheet" href="deck.css?v=14">
 </head>
 <body>
 <header class="bar" aria-hidden="true"><span class="wordmark">FLASHBOX</span><span class="partner">× Pigen &amp; Trompeten</span></header>
@@ -30,66 +30,61 @@
     <div class="copy">
       <p class="kicker">Det får I ud af den</p>
       <ol class="benefits">
-        <li><span class="num">01</span><div><h3>Gratis reklame</h3><p>Striben ender på køleskabet, ofte i årevis.</p></div></li>
-        <li><span class="num">02</span><div><h3>Passer sig selv</h3><p>Vi klarer det tekniske, support og papiret.</p></div></li>
-        <li><span class="num">03</span><div><h3>I betaler intet. I&nbsp;bliver betalt.</h3><p>Ekstra indtægt, der ikke kommer fra baren.</p></div></li>
+        <li><span class="num">01</span><div><h3>Ekstra indtægt</h3><p>I får en del af hvert køb.</p></div></li>
+        <li><span class="num">02</span><div><h3>Gratis reklame</h3><p>Jeres logo på køleskabe og opslagstavler, ofte i årevis.</p></div></li>
+        <li><span class="num">03</span><div><h3>Den passer sig selv</h3><p>Vi klarer det tekniske, support og papiret.</p></div></li>
       </ol>
-      <p class="punch">En promoter, der betaler jer.</p>
+      <p class="punch">Som en fotograf, der betaler jer for at arbejde her.</p>
     </div>
     <figure class="photo photo--cut"><img src="prints.png?v=2" alt="Fotostrips med Pigen &amp; Trompetens logo" loading="lazy"></figure>
   </div>
 </section>
 
-<section class="slide" data-n="3" aria-label="Jeres tal">
+<section class="slide slide--calc" data-n="3" aria-label="Beregner og garanti">
   <div class="calc">
     <p class="kicker">Jeres tal</p>
     <h2>Hvad kan I tjene?</h2>
-    <div class="calc-terms">
-      <p><b>50 %</b> de første seks uger (normalt 40 %)</p>
-      <p><b>25 %</b> derefter (normalt 20 %), <b>30 %</b> ved mindst 250 køb pr. kalendermåned efter refusioner</p>
-      <p>Følg indtjeningen i jeres egen app.</p>
-    </div>
     <div class="calc-grid">
       <form class="calc-in" id="calcForm" autocomplete="off">
-        <label for="naetter">Åbningsaftener pr. uge</label>
+        <label for="naetter">Aftener pr. uge</label>
         <div class="stepper" data-for="naetter"><button type="button" data-d="-1" aria-label="Færre aftener">−</button><output id="naetterOut">2</output><button type="button" data-d="1" aria-label="Flere aftener">+</button></div>
         <input type="hidden" id="naetter" value="2">
-        <label for="gaester">Gæster pr. åbningsaften</label>
+        <label for="gaester">Gæster pr. aften</label>
         <input id="gaester" type="number" inputmode="numeric" min="0" max="100000" step="10" value="" placeholder="Fx 600">
         <div class="chips" aria-label="Hurtigvalg">
           <button type="button" data-g="300">300</button><button type="button" data-g="450">450</button><button type="button" data-g="600">600</button><button type="button" data-g="800">800</button><button type="button" data-g="1000">1.000</button>
         </div>
+        <div class="stats" aria-live="polite">
+          <p><span>Køb pr. aften</span><b id="perNight">—</b></p>
+          <p><span>Fotostrips med logo pr. år</span><b id="prints">—</b></p>
+        </div>
       </form>
       <div class="calc-out" aria-live="polite">
-        <p class="label">Fotostrips med jeres logo med hjem pr. år</p>
-        <p class="result" id="prints">—</p>
-        <p class="monthly" id="perNight">Indtast gæster pr. aften</p>
-        <p class="fine scenario-range" id="printsRange"></p>
-        <div class="money">
-          <p class="label">Til klubben om året</p>
-          <p class="result result--2" id="annual">—</p>
-          <p class="monthly" id="monthly">—</p>
-          <p class="fine" id="firstYear"></p>
-          <p class="fine scenario-range" id="annualRange"></p>
+        <div class="shares">
+          <p>Normal klubandel <b>20 %</b></p>
+          <p>Jeres grundandel <b>25 %</b></p>
         </div>
-        <p class="fine">Estimat ekskl. moms · 3 køb pr. 100 gæster</p>
+        <div class="money">
+          <p class="label">Til jer på et almindeligt år</p>
+          <p class="result" id="annual">—</p>
+          <p class="fine" id="monthly"></p>
+          <p class="fine" id="firstYear" hidden></p>
+        </div>
+        <button id="showTrial" type="button" aria-controls="trial">Vis de første seks uger <span aria-hidden="true">→</span></button>
+        <div id="trial" hidden>
+          <h3>De første seks uger</h3>
+          <p>Dobbelt andel <b>50 %</b></p>
+          <p>Estimeret andel <b id="initialIncome">—</b></p>
+          <p class="guarantee">Indtjeningsgaranti <b>Mindst 3.500 kr.</b></p>
+          <div class="fine">Er jeres andel lavere, betaler vi forskellen. I kan stoppe når som helst.</div>
+        </div>
       </div>
     </div>
+    <p class="assumptions">3 køb pr. 100 gæster · Beløb ekskl. moms</p>
   </div>
 </section>
 
-<section class="slide" data-n="4" aria-label="Indtjeningsgaranti">
-  <div class="solo">
-    <p class="kicker">Indtjeningsgaranti</p>
-    <p class="big">Mindst 3.500 kr.</p>
-    <p class="was">normalt 2.500 kr.</p>
-    <p class="lead">De første seks uger, ekskl. moms.</p>
-    <p class="statement">Tjener I mindre, betaler vi forskellen.</p>
-    <p class="pill">Stop når som helst</p>
-  </div>
-</section>
-
-<section class="slide" data-n="5" aria-label="Placering">
+<section class="slide" data-n="4" aria-label="Placering">
   <div class="solo">
     <p class="kicker">Placeringen vælger vi sammen</p>
     <h2>Skal vi se pladsen?</h2>
@@ -103,11 +98,11 @@
 
 <nav class="ui" aria-label="Navigation">
   <button class="nav-btn" id="prev" type="button" aria-label="Forrige slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <span class="count" id="count">1 / 5</span>
+  <span class="count" id="count">1 / 4</span>
   <button class="nav-btn" id="next" type="button" aria-label="Næste slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="nav-btn nav-btn--fs" id="fs" type="button" aria-label="Fuld skærm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 
-<script type="module" src="deck.js?v=13"></script>
+<script type="module" src="deck.js?v=14"></script>
 </body>
 </html>

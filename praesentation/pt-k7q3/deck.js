@@ -8,23 +8,58 @@ const slides = [...deck.querySelectorAll('.slide')];
 const film = $('film'), play = $('play');
 let i = 0;
 
+const trial = $('trial');
+const calculator = trial.closest('.slide');
+function updateControls() {
+  const here = slides[i] === calculator;
+  $('prev').setAttribute('aria-label', here && !trial.hidden ? 'Skjul de første seks uger' : 'Forrige slide');
+  $('next').setAttribute('aria-label', here && trial.hidden ? 'Vis de første seks uger' : 'Næste slide');
+}
+
+function showTrial(visible) {
+  if (document.activeElement?.matches('input')) document.activeElement.blur();
+  trial.hidden = $('firstYear').hidden = !visible;
+  $('showTrial').hidden = visible;
+  updateControls();
+  // On short screens, keep the guarantee clear of the fixed navigation.
+  if (visible) {
+    const overlap = calculator.querySelector('.assumptions').getBoundingClientRect().bottom - document.querySelector('.ui').getBoundingClientRect().top;
+    if (overlap > 0) calculator.scrollTop += overlap + 8;
+  } else {
+    calculator.scrollTop = 0;
+  }
+}
+
 function go(n) {
   i = Math.max(0, Math.min(slides.length - 1, n));
   deck.style.transform = `translateX(${-i * 100}vw)`;
   $('count').textContent = `${i + 1} / ${slides.length}`;
   $('prev').disabled = i === 0;
   $('next').disabled = i === slides.length - 1;
+  slides.forEach((s, j) => { s.inert = j !== i; });
   if (!slides[i].contains(film) && !film.paused) film.pause();
-  if (document.activeElement && document.activeElement.blur && !slides[i].contains(document.activeElement)) document.activeElement.blur();
+  if (document.activeElement && !slides[i].contains(document.activeElement)) document.activeElement.blur();
+  updateControls();
   try { history.replaceState(null, '', '#' + (i + 1)); } catch {}
 }
-$('prev').addEventListener('click', () => go(i - 1));
-$('next').addEventListener('click', () => go(i + 1));
+
+// Slide 3 has two steps. The arrow, swipe and keyboard all follow the same order.
+function step(direction) {
+  if (slides[i] === calculator && trial.hidden === (direction > 0)) {
+    showTrial(direction > 0);
+    return;
+  }
+  go(i + direction);
+  if (slides[i] === calculator) showTrial(direction < 0);
+}
+$('showTrial').addEventListener('click', () => showTrial(true));
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
 
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input')) return;
-  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
-  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+  if (e.target.matches('input, video') || (e.key === ' ' && e.target.matches('button'))) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
 
 // Swipe only: a plain tap never changes slide.
@@ -37,7 +72,7 @@ deck.addEventListener('touchend', e => {
   if (sx === null) return;
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   sx = null;
-  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
 }, { passive: true });
 
 // Video: works like the one on flashbox.dk. Tap play: the button disappears at once
@@ -56,7 +91,6 @@ if (!(document.documentElement.requestFullscreen || document.documentElement.web
 
 // Calculator, same model as /beregner/.
 const nf = (n, d = 0) => new Intl.NumberFormat('da-DK', { maximumFractionDigits: d }).format(n);
-const range = (lo, hi, f) => Math.abs(hi - lo) < 0.5 ? f(lo) : `${f(lo)} – ${f(hi)}`;
 function render() {
   const nights = Number($('naetter').value);
   const raw = $('gaester').value.trim();
@@ -67,23 +101,15 @@ function render() {
   if (raw !== '' && Number.isFinite(guests) && guests >= 0 && guests <= 100000) {
     try { r = model.calculateRange(guests, nights, 2, terms); } catch { r = null; }
   }
-  if (!r) {
-    $('annual').textContent = '—';
-    $('monthly').textContent = '—';
-    $('prints').textContent = '—';
-    $('perNight').textContent = 'Indtast gæster pr. aften';
-    $('annualRange').textContent = '';
-    $('firstYear').textContent = '';
-    $('printsRange').textContent = '';
-    return;
-  }
-  $('annual').textContent = 'Ca. ' + nf(Math.round(r.base.annual / 100) * 100) + ' kr.';
-  $('monthly').textContent = 'Ca. ' + nf(r.base.annual / 12) + ' kr. pr. måned i gennemsnit';
-  $('firstYear').textContent = 'Første år ca. ' + nf(Math.round(r.base.firstYearAnnual / 100) * 100) + ' kr. med startbonus';
-  $('prints').textContent = nf(r.base.annualPrints);
-  $('perNight').textContent = 'Ca. ' + nf(r.base.purchasesPerNight) + ' køb pr. åbningsaften i gennemsnit';
-  $('annualRange').textContent = r.low.annual === r.high.annual ? '' : 'Spænd ' + range(r.low.annual, r.high.annual, nf) + ' kr.';
-  $('printsRange').textContent = r.low.annualPrints === r.high.annualPrints ? '' : 'Spænd ' + range(r.low.annualPrints, r.high.annualPrints, nf) + ' strips';
+  const base = r?.base;
+  const yearly = value => nf(Math.round(value / 100) * 100) + ' kr.';
+  $('annual').textContent = base ? 'Ca. ' + yearly(base.annual) : '—';
+  $('monthly').textContent = base ? 'Ca. ' + nf(base.annual / 12) + ' kr. pr. måned i gennemsnit' : 'Indtast gæster pr. aften';
+  $('firstYear').textContent = base ? 'Første år ca. ' + yearly(base.firstYearAnnual) + ' med startbonus' : '';
+  $('prints').textContent = base ? nf(base.annualPrints) : '—';
+  $('perNight').textContent = base ? nf(base.purchasesPerNight, 1) : '—';
+  // This is the estimated share alone. The fixed minimum is shown on the next line.
+  $('initialIncome').textContent = base ? 'Ca. ' + nf(base.initialIncome) + ' kr.' : '—';
 }
 for (const b of document.querySelectorAll('.stepper button')) {
   b.addEventListener('click', () => {

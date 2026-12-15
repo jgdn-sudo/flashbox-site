@@ -78,3 +78,45 @@ test('the calculator shows purchases per night and calls the prints fotostrips',
  assert.equal(f.byId('purchasesNightResult').textContent,'11–20');
  assert(f.dom.window.document.body.textContent.includes('fotostrips med jeres logo om året'));
 }finally{f.close();}});
+
+test('P&T shows the estimate, then six weeks and the guarantee, on slide 3', async () => {
+ const dir = new URL('../praesentation/pt-k7q3/', import.meta.url);
+ const html = await readFile(new URL('index.html', dir), 'utf8');
+ const script = await readFile(new URL('deck.js', dir), 'utf8');
+ const dom = new JSDOM(html, {url:'https://flashbox.test/praesentation/pt-k7q3/#3',runScripts:'outside-only'});
+ const {window} = dom;
+ const el = id => window.document.getElementById(id);
+ try {
+  window.__model = model;
+  window.eval(script.replace(/^import \* as model from '[^']+';/m, 'const model = window.__model;'));
+  const enter = value => {
+   el('gaester').value = value;
+   el('gaester').dispatchEvent(new window.Event('input'));
+  };
+  enter('600');
+  assert.equal(el('annual').textContent, 'Ca. 14.600 kr.');
+  assert.equal(el('perNight').textContent, '18');
+  assert.equal(el('prints').textContent, '3.744');
+  assert(el('trial').hidden && el('firstYear').hidden);
+  el('next').click();
+  assert.equal(el('count').textContent, '3 / 4');
+  assert(!el('trial').hidden && !el('firstYear').hidden);
+  assert.equal(el('initialIncome').textContent, 'Ca. 3.370 kr.');
+  assert.match(el('firstYear').textContent, /16\.400 kr\./);
+  assert.match(el('trial').textContent, /Mindst 3\.500 kr\./);
+  enter('800');
+  assert.equal(el('initialIncome').textContent, 'Ca. 4.493 kr.');
+  assert.match(el('trial').textContent, /Mindst 3\.500 kr\./);
+  el('next').click();
+  assert.equal(el('count').textContent, '4 / 4');
+  el('prev').click();
+  assert(!el('trial').hidden);
+  el('prev').click();
+  assert(el('trial').hidden);
+  el('showTrial').click();
+  assert(!el('trial').hidden);
+  enter('');
+  assert.equal(el('annual').textContent, '—');
+  assert.equal(el('initialIncome').textContent, '—');
+ } finally { window.close(); }
+});

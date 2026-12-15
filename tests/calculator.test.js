@@ -89,8 +89,11 @@ test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partn
  const std=await readFile(new URL('../praesentation/std-r8n2/index.html',import.meta.url),'utf8');
  const pt=await readFile(new URL('../praesentation/pt-k7q3/index.html',import.meta.url),'utf8');
  assert(std.includes('data-terms="standard"'));assert(std.includes('<b>20 %</b>'));assert(std.includes('Mindst 2.500 kr.'));assert(!/(?<!\d)3\.500|25 %|normalt/.test(std));
- assert(pt.includes('data-terms="launch-partner"'));assert(pt.includes('<b>25 %</b>'));assert(pt.includes('normalt 20 %'));assert(pt.includes('Mindst 3.500 kr.'));assert(pt.includes('normalt 2.500 kr.'));
- assert(pt.includes('<b>30 %</b> ved mindst 250 køb pr. kalendermåned efter refusioner'));
+ assert(pt.includes('data-terms="launch-partner"'));
+ assert.equal((pt.match(/<section class="slide/g)||[]).length,4);
+ assert.match(pt,/data-n="3"[\s\S]*Normal klubandel <b>20 %<\/b>[\s\S]*Jeres grundandel <b>25 %<\/b>/);
+ assert.match(pt,/id="trial" hidden[\s\S]*<b>50 %<\/b>[\s\S]*id="initialIncome"[\s\S]*Mindst 3\.500 kr\.[\s\S]*data-n="4" aria-label="Placering"/);
+ assert(!/30 %|250 køb|normalt 2\.500 kr\./.test(pt));
 });
 
 test('large-volume range exactly follows reference multipliers when no guarantee top-up applies',()=>{
