@@ -1,4 +1,4 @@
-import * as model from './calculator.js?v=20261214-2';
+import * as model from './calculator.js?v=20261216-1';
 const $=id=>document.getElementById(id);
 const number=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
 // 11/12 (Jesper): beregneren skal kunne skimmes. Runde tal, ét hovedtal, ingen startbonus offentligt.
@@ -49,8 +49,10 @@ function render(){
   const closed=data?.nights===0;
   $('continuation').textContent=model.continuationNote(data);
   $('taxLabel').textContent=closed?'Ingen åbningsaftener valgt. Vælg mindst én aften for at se et estimat.':openNote;
-  $('internalDetails').hidden=!internal||closed;
-  $('termsDescription').textContent=internal&&!closed?model.termsDescription(terms()):'';
+  $('method').hidden=closed||!data;
+  if ($('method').hidden) $('method').open=false;
+  $('internalDetails').hidden=!internal||closed||!data;
+  $('termsDescription').textContent=internal&&data&&!closed?[model.rangeRates(data),model.termsDescription(terms())].filter(Boolean).join(' '):'';
   $('calculationError').textContent=$('naetter').value===''?'Vælg antal aftener om ugen.':
     $('gaester').value===''?'Skriv antal gæster for at se jeres tal.':model.GUEST_ERROR;
   if(!data){for(const id of OUTPUTS)$(id).textContent='—';return;}

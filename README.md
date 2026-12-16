@@ -2,30 +2,30 @@
 
 Static GitHub Pages site. Publish the main branch from the repository root. The calculator is at /beregner/. Contact links open the visitor's SMS, phone, WhatsApp or mail app.
 
-## Current rules, 15 December 2026
+## Current rules, 16 December 2026
 
-The public calculator shows an ordinary year and its monthly average, rounded to the nearest 100 and 10 kroner respectively. Both estimates exclude VAT. The meeting view (`/beregner/?aftale=partner`) also shows the first year and the full terms. This is a display option on a static site. Business assumptions are maintained in Notion.
+The public calculator shows an ordinary year and its monthly average, rounded to the nearest 100 and 10 kroner respectively. Both estimates exclude VAT. “Sådan regner vi” contains assumptions and print estimates. In meeting mode (`/beregner/?aftale=partner`) it also contains year one and the full terms. This is a display option on a static site. Business assumptions are maintained in Notion.
 
 | Agreement | First 42 days | From day 43 | From day 43 in qualifying months | Full six-week minimum |
 |---|---:|---:|---:|---:|
 | Standard | 40% | 20% | 25% | DKK 2,500 |
 | Launch partner | 50% | 25% | 30% | DKK 3,500 |
 
-A box qualifies at 250 paid purchases after refunds in a calendar month. Introductory purchases count towards the threshold and keep their original rate. The higher ongoing rate applies to every eligible purchase in that month. Since the calculator has no calendar or actual monthly sales, it estimates the monthly count as the annual count divided by twelve for each scenario. Uneven months can change actual earnings. With 1,000 guests and two nights a week the standard range is DKK 13,600–31,600. Public pages omit share rates. The partner deck keeps the volume rate for agreement discussions and questions.
+A box qualifies at 250 paid purchases after refunds in a calendar month. Introductory purchases count towards the threshold and keep their original rate. The higher ongoing rate applies to every eligible purchase in that month. Since the calculator has no calendar or actual monthly sales, it estimates the monthly count as the annual count divided by twelve for each scenario. Uneven months can change actual earnings. With 1,000 guests per night and two nights a week the standard range is DKK 13,600–31,600. Public pages omit share rates. Meeting decks lead with earnings in kroner. Rates, including the Pigen & Trompeten estimate’s actual rate and each end of the standard range, appear only inside “Sådan regner vi”.
 
-Estimates assume 52 weeks of operation. The calculator flags forecasts below the current target of 500 guests per opening night. After the trial, fewer than 120 actual paid purchases per month lead to removal with 14 days’ notice. Forecasts alone do not trigger removal.
+Estimates assume 52 weeks of operation. The calculator flags forecasts below the current target of 500 guests per opening night. Flashbox keeps the box in place through the six-week review unless the club stops it. After the review Flashbox can terminate with 14 days’ notice. The club may stop at any time. There is no automatic sales cutoff.
 
 If the club stops early, its minimum is prorated through the notice date, including that day. Only the difference between the minimum and a lower earned share is topped up. The homepage, FAQ and both decks explain this. Without internet the club follows the agreed operating procedure with Flashbox and there are no live alerts. Staff must leave power connected until a safe shutdown has been verified. The three dashboard images are from one fictional demo club in the 0.18 app. They show sales excluding VAT. The public demo omits the rate, normal rate comparison and power controls. The sample has 208 purchases, 416 strips and DKK 2,595.84 in provisional earnings. There is no actual customer data.
 
 The calculator, its shared links and both decks accept whole guest counts from 0 to 100,000. In Danish notation `1000`, `1.000` and `1 000` mean the same thing. Invalid counts clear the estimate and leave a placeholder in the SMS draft.
 
-The Pigen & Trompeten deck has four slides and five steps. Slide 3 shows an ordinary year first, then the six-week offer with the estimated share and minimum separated. At 600 guests on two nights a week, the estimate is DKK 14,600 a year, DKK 3,370 before the minimum and DKK 16,400 for year one. The standard deck retains six slides. Both meeting URLs are unlisted and accessible to anyone with the link.
+Both decks default to weekly visits. The alternate nightly mode clears the input on a unit change. Changing nights keeps weekly revenue fixed in weekly mode. Shared public calculator links still use visits per night. The Pigen & Trompeten deck has four slides and five steps. Slide 3 shows an ordinary year first, then the six-week offer with the estimated share and minimum separated. At 1,200 weekly visits over two nights, the estimate is DKK 14,600 a year, DKK 3,370 before the minimum and DKK 16,400 for year one. The standard deck retains six slides. Both meeting URLs are unlisted and accessible to anyone with the link.
 
 Returning to a calculator page restores the numbers and deal on the same browser history entry. Changing them does not add entries, change the shareable URL or send a message.
 
 Run `npm ci` and `npm test`. The tests cover the rate boundary, closed weeks, shared calculator links, SMS drafts, page copy, local links, whole guest counts, keyboard handling, swipe cancellation and video retries. An optional check with Playwright and Chromium available is `node tools/check-displays.cjs`. It serves files from disk and tests both decks and calculator layouts at twelve viewport sizes. It also checks browser history restoration, the mobile contact menu, scroll clearance above slide navigation and retries after failed video requests on all three pages. Use `CHROMIUM` to specify a custom executable. Set `FLASHBOX_BROWSER=webkit` to use the WebKit binary installed by Playwright.
 
-During a manual check, use Tab and Space to play the video without advancing the slide, and enter 555 guests in both decks. The two calculator URLs should show the same results. The dated notes below describe earlier revisions.
+Both decks start with weekly visits. Switch to per night for a nightly count. Changing units clears the field. In weekly mode the nights control changes per-night averages only. Check 1,923 and 1,924 weekly visits on two nights at the volume boundary. Switch to per night and check that 600 × 2 matches 1,200 per week. Both public calculator URLs and all existing calculator links keep per-night counts. Tab and Space should play the video without advancing. The dated notes below describe earlier revisions.
 
 ## Calculator update, 11 November 2026
 

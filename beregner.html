@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/css/style.css?v=25">
-<link rel="stylesheet" href="/assets/css/calculator.css?v=12">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=13">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -44,16 +44,20 @@
 <p class="calc-label">Til klubben om året</p>
 <p class="calc-big" id="annualResult">—</p>
 <p class="calc-monthly" id="monthlyResult">—</p>
+<p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat.</p>
+<details class="calc-method" id="method">
+<summary>Sådan regner vi</summary>
+<p>Vi regner med 3 køb pr. 100 gæstebesøg. Vi viser et spænd fra 2,1 til 3,9 køb pr. 100 besøg. Estimatet bruger et månedsgennemsnit. Den faktiske andel beregnes for hver kalendermåned.</p>
 <ul class="calc-stats">
 <li><strong id="purchasesNightResult">—</strong><span>køb på en aften</span></li>
 <li><strong id="annualPrintsResult">—</strong><span>fotostrips med jeres logo om året</span></li>
 </ul>
 <p class="calc-condition" id="continuation"></p>
-<p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat. Vi regner med 3 køb pr. 100 gæster og et månedsgennemsnit. Jeres andel beregnes for hver kalendermåned.</p>
 <div class="calc-internal" id="internalDetails" hidden>
 <p><span>Første år med startbonus</span> <strong id="firstYearResult">—</strong></p>
 <p id="termsDescription"></p>
 </div>
+</details>
 </div>
 </div>
 </section>
@@ -77,6 +81,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=26"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=28"></script>
 </body>
 </html>

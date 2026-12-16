@@ -37,10 +37,6 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
 .num{font:700 clamp(.8rem,1.1vw,.95rem)/1 Inter,sans-serif;letter-spacing:.1em;color:var(--accent);padding-top:.5em}
 .benefits h3{font-size:clamp(1.35rem,2.4vw,2.1rem);font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .benefits p{font-size:clamp(.98rem,1.5vw,1.25rem);color:var(--soft);margin-top:6px}
-.rates{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);margin-top:12px}
-.rates div{display:flex;flex-direction:column}
-.rates b{font:800 clamp(1.8rem,3.4vw,2.9rem)/1 Montserrat,sans-serif;color:var(--accent);letter-spacing:-.02em}
-.rates span{font-size:clamp(.9rem,1.3vw,1.08rem);color:var(--soft);margin-top:6px}
 .was{font-size:clamp(.78rem,1.05vw,.92rem);color:var(--muted);margin-top:3px}
 .note{font-size:clamp(.74rem,1vw,.85rem);color:var(--muted);margin-top:10px}
 .punch{font-size:clamp(1.05rem,1.8vw,1.45rem);font-weight:700;color:var(--text);margin-top:clamp(18px,3.4vh,32px);padding-left:16px;border-left:3px solid var(--accent)}
@@ -90,7 +86,6 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
 .result{overflow-wrap:anywhere;font:800 clamp(1.8rem,3.4vw,2.8rem)/1.1 Montserrat,sans-serif;color:var(--text);letter-spacing:-.02em;margin:8px 0;font-variant-numeric:tabular-nums}
 .result--2{font-size:clamp(2rem,3.7vw,3.2rem);color:var(--accent)}
 .monthly{font-size:clamp(.95rem,1.4vw,1.15rem);color:var(--soft)}
-.money{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .fine{margin-top:16px;font-size:.76rem;color:var(--muted);line-height:1.5}
 
 /* Navigation */
@@ -131,9 +126,6 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
   .benefits li{gap:12px;padding-top:14px}
   .benefits h3{font-size:1.3rem}
   .benefits p{font-size:.95rem}
-  .rates{gap:22px;flex-wrap:nowrap}
-  .rates b{font-size:1.9rem}
-  .rates span{font-size:.85rem}
   .punch{font-size:1rem;margin-top:18px}
   .big{font-size:clamp(1.9rem,8.6vw,2.9rem);white-space:nowrap}
   .statement{font-size:1.25rem}
@@ -158,5 +150,5 @@ h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:800;line-height:1.06;letter-sp
   .calc-in{display:block}
   .calc-in label:not(:first-child){margin-top:16px}
 }
-.condition{margin-top:14px;padding-left:12px;border-left:3px solid var(--accent);color:var(--soft);font-size:clamp(.85rem,1.2vw,1rem);line-height:1.4}
-.condition:empty{display:none}
+
+@media (prefers-reduced-motion:reduce){.deck{transition:none}}

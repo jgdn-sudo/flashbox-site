@@ -95,7 +95,7 @@ test('terms descriptions state the figures of each term set',()=>{
 test('both old and canonical calculator URLs contain the same controls',async()=>{
  const page=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');assert.equal(page,await readFile(new URL('../beregner.html',import.meta.url),'utf8'));
  for(const id of ['gaester','naetter','annualResult','monthlyResult','firstYearResult'])assert(page.includes('id="'+id+'"'));
- // 11/12 (Jesper): no method box, no first-six-weeks breakdown and no foreign cases on the public calculator.
+ // 11/12 (Jesper): no first-six-weeks breakdown and no foreign cases on the public calculator.
  assert(!page.includes('Casenes momsgrundlag'));assert(!page.includes('id="initialResult"'));assert(!/startbonus/i.test(page.replace(/<div class="calc-internal"[\s\S]*?<\/div>/,'')));assert(!page.includes('id="venue"'));assert(!page.includes('app.notion.com'));
  assert(page.includes('id="aftale"'));assert(page.includes('<option value="normal" selected>Normal aftale</option>'));assert(page.includes('id="aftaleField" hidden'));assert(!page.includes('lanceringspartner i hver by'));assert(!/15 %/.test(page));
 });
@@ -108,14 +108,14 @@ test('the site has working canonical calculator links and no calculator form on 
 test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partner deck',async()=>{
  const std=await readFile(new URL('../praesentation/std-r8n2/index.html',import.meta.url),'utf8');
  const pt=await readFile(new URL('../praesentation/pt-k7q3/index.html',import.meta.url),'utf8');
- assert(std.includes('data-terms="standard"'));assert(std.includes('<b>20 %</b>'));assert(std.includes('Mindst 2.500 kr.'));assert(!/(?<!\d)3\.500|25 %|normalt/.test(std));
+ assert(std.includes('data-terms="standard"'));assert(std.includes('Mindst 2.500 kr.'));assert(!/(?<!\d)3\.500/.test(std));
  assert(pt.includes('data-terms="launch-partner"'));
  assert.equal((pt.match(/<section class="slide/g)||[]).length,4);
- assert.match(pt,/data-n="3"[\s\S]*Normal klubandel <b>20 %<\/b>[\s\S]*Jeres grundandel <b>25 %<\/b>/);
- assert.match(pt,/id="trial" hidden[\s\S]*<b>50 %<\/b>[\s\S]*id="initialIncome"[\s\S]*Mindst 3\.500 kr\.[\s\S]*data-n="4" aria-label="Placering"/);
- assert(!/30 %|250 køb|normalt 2\.500 kr\./.test(pt));
+ assert.match(pt,/id="trial" hidden[\s\S]*id="initialIncome"[\s\S]*mindst 3\.500 kr\.[\s\S]*data-n="4" aria-label="Placering"/);
  for(const page of [std,pt]){
-  assert.doesNotMatch(page,/30\s*%|250 køb/);
+  const front=page.replace(/<details id="method"[\s\S]*?<\/details>/,'');
+  assert.doesNotMatch(front,/\d+\s*%|250 betalte|månedsgennemsnit|52 ugers drift/);
+  assert.match(page,/<summary>Sådan regner vi<\/summary>/);
   assert.match(page,/månedsgennemsnit.*kalendermåned/);
   assert.match(page,/forholdsmæssigt frem til og med den dag, I giver besked/);
  }
@@ -131,4 +131,28 @@ test('large-volume range exactly follows reference multipliers when no guarantee
 
 test('calculator pages ask for a tailored estimate by sms with the entered numbers',async()=>{
  for(const file of ['../beregner/index.html','../beregner.html']){const page=await readFile(new URL(file,import.meta.url),'utf8');assert(page.includes('id="smsLead"'));assert(page.includes('Skriv en sms'));assert(!page.includes('Skriv til os på WhatsApp'));}
+});
+
+test('weekly visits feed each scenario once, without rounding to whole nightly averages',()=>{
+  for(const terms of [STD,LP]){
+    for (const n of [1,2,3,7]) {
+      assert.deepEqual(calculateRange(1000*n,n,2,terms,'week'),calculateRange(1000,n,2,terms));
+      const a=calculateRange(1923,n,2,terms,'week');
+      const b=calculateRange(1924,n,2,terms,'week');
+      assert.equal(a.base.share,terms.share);
+      assert.equal(b.base.share,terms.volumeTier.share);
+      assert.equal(b.low.share,terms.share);
+      assert.equal(a.high.share,terms.volumeTier.share);
+      assert.equal(b.base.annualPurchases,1924*3/100*52);
+      assert.equal(b.base.purchasesPerNight,1924*3/100/n);
+      assert.equal(b.base.initialIncome,Math.round(1924*3*6*NET_PRICE*terms.initialShare)/100);
+    }
+    for (const value of [-1,0.5,NaN,100001]) assert.throws(()=>calculateRange(value,2,2,terms,'week'));
+    assert.throws(()=>calculateRange(500,0,2,terms,'week'));
+    assert.throws(()=>calculateRange(500,1,2,terms,'month'));
+  }
+  const example=calculateRange(1200,2,2,LP,'week').base;
+  assert.equal(example.initialTotal,3500);
+  assert.equal(example.guaranteeTopUp,130.4);
+  assert.equal(calculateRange(3000,2,2,LP,'week').base.initialTotal,8424);
 });

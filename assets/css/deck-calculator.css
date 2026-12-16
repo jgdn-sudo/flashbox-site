@@ -1,0 +1,52 @@
+/* Compact period switch shared by both meeting decks. */
+.guest-unit{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
+.calc-in .guest-unit label{margin:0;font:600 .88rem Inter,sans-serif}
+.period{display:flex;gap:2px;background:var(--ink);border:1px solid var(--line);border-radius:11px;padding:3px}
+.period label{position:relative;cursor:pointer;flex:1}
+.period input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.period span{display:block;white-space:nowrap;border-radius:8px;padding:9px 10px;text-align:center;font-size:.81rem}
+.period input:checked+span{background:var(--accent);color:var(--ink);font-weight:750}
+.period input:focus-visible+span{outline:2px solid var(--text);outline-offset:2px}
+#guestHint,.rate-note{color:var(--soft);font-size:clamp(.78rem,1.15vw,.95rem);line-height:1.35;margin-top:8px}
+#guestHint:empty,.rate-note:empty{display:none}
+#gaester[aria-invalid=true]{border-color:#ffb48e}
+.calc-in:has(#gaester[aria-invalid=true]) #guestHint{color:#ffb48e}
+.rate-note{color:var(--accent);font-weight:600}
+.calc-in .chips button{padding:10px clamp(6px,.8vw,14px)}
+@media(max-width:760px),(orientation:portrait){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .stepper button{width:44px;height:48px}
+  .stepper output{min-width:32px;font-size:1.55rem}
+  .stepper{gap:7px}
+  #gaester{height:48px;font-size:1.4rem}
+  .calc-in,.calc-out{min-width:0}
+  .calc-in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 12px;align-items:end}
+  .calc-in>label,.calc-in>label:first-child{grid-area:1/1;margin:0 0 8px}
+  .calc-in .stepper{grid-area:2/1}
+  .guest-unit{grid-area:1/2;align-self:stretch;margin:0 0 8px;align-content:end}
+  .calc-in .guest-unit label{font-size:.8rem;margin:0}
+  .period{flex:1;max-width:180px}
+  .period span{font-size:.75rem;padding:9px 4px}
+  .calc-in #gaester{grid-area:2/2}
+  .calc-in .chips{display:none}
+  #guestHint{grid-area:3/1/4/-1}
+}
+@media(max-width:430px){
+  .calc-in{display:block}
+  .guest-unit{margin-top:10px}
+  .stepper{justify-content:space-between}
+  .period{flex:0 1 auto}
+  .period span{padding-inline:7px}
+}
+@media(forced-colors:active){
+  .period input:checked+span{outline:2px solid Highlight}
+}
+
+.calc .assumptions{margin-top:14px;color:var(--muted);font-size:clamp(.78rem,1vw,.94rem)}
+#method{margin:0;line-height:1.5;font-size:clamp(.8rem,1.15vw,.98rem)}
+#method summary{cursor:pointer;display:list-item;padding-block:12px;color:var(--soft);font-weight:600}
+#method p{margin-block:6px;max-width:85ch}
+#method p:empty{display:none}
+#method[open]{padding-bottom:12px}
+#method b{color:var(--text)}
+#showTrial{width:100%}

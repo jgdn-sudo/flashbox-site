@@ -5,7 +5,6 @@ export const INITIAL_WEEKS=6;
 export const BASE_USAGE_PERCENT=3;
 export const OPEN_WEEKS=52;
 const MIN_GUESTS=500;
-const CONTINUATION_PURCHASES=120;
 export const RANGE_LOW=0.7;
 export const RANGE_HIGH=1.3;
 // Parse the guest field as written in Danish, before a browser can coerce
@@ -62,40 +61,54 @@ export function calculateYearFromPurchases(purchases,terms=STANDARD_TERMS){
   if(!Number.isFinite(purchases)||purchases<0)throw new RangeError('Invalid purchases');
   return cents(purchases*NET_PRICE*ongoingShare(purchases,terms));
 }
-export function calculateScenario(guests,nights,usagePercent,terms=STANDARD_TERMS){
+// Keep whole weekly visits all the way through pricing. Rounding the nightly
+// average first can move a club across the 250-purchase boundary.
+export function calculateScenario(count,nights,usagePercent,terms=STANDARD_TERMS,period='night'){
   checkTerms(terms);
-  if(![guests,nights,usagePercent].every(Number.isFinite)||!Number.isInteger(guests)||!Number.isInteger(nights)||guests<0||guests>100000||nights<0||nights>7||usagePercent<0||usagePercent>100)throw new RangeError('Invalid scenario');
-  const purchasesPerNight=nights===0?0:guests*usagePercent/100;
-  const annualPurchases=purchasesPerNight*nights*OPEN_WEEKS;
+  if(!Number.isInteger(count)||count<0||count>100000||!Number.isInteger(nights)||nights<0||nights>7||
+     !Number.isFinite(usagePercent)||usagePercent<0||usagePercent>100||
+     !['night','week'].includes(period)||(period==='week'&&nights===0))throw new RangeError('Invalid scenario');
+  const weeklyGuests=period==='week'?count:count*nights;
+  const guests=period==='week'?count/nights:count;
+  const weeklyPurchases=weeklyGuests*usagePercent/100;
+  const purchasesPerNight=nights===0?0:weeklyPurchases/nights;
+  const annualPurchases=weeklyPurchases*OPEN_WEEKS;
   const share=ongoingShare(annualPurchases,terms);
   const annual=cents(annualPurchases*NET_PRICE*share);
-  const initialPurchases=purchasesPerNight*nights*INITIAL_WEEKS;
-  const initialRaw=initialPurchases*NET_PRICE*terms.initialShare;
+  const initialRaw=weeklyPurchases*INITIAL_WEEKS*NET_PRICE*terms.initialShare;
   const topupRaw=nights>0?Math.max(0,terms.minimumInitialIncome-initialRaw):0;
-  const ongoingRaw=purchasesPerNight*nights*NET_PRICE*(OPEN_WEEKS-INITIAL_WEEKS)*share;
+  const ongoingRaw=weeklyPurchases*NET_PRICE*(OPEN_WEEKS-INITIAL_WEEKS)*share;
   const initialIncome=cents(initialRaw),guaranteeTopUp=cents(topupRaw);
   const initialTotal=cents(initialRaw+topupRaw),ongoingFirstYear=cents(ongoingRaw);
   const firstYearAnnual=cents(initialRaw+topupRaw+ongoingRaw);
-  return {guests,nights,usagePercent,purchasesPerNight,annualPurchases,annual,initialIncome,guaranteeTopUp,initialTotal,ongoingFirstYear,firstYearAnnual};
+  return {guests,weeklyGuests,nights,usagePercent,purchasesPerNight,annualPurchases,share,annual,
+    initialIncome,guaranteeTopUp,initialTotal,ongoingFirstYear,firstYearAnnual};
 }
-export function calculateRange(guests,nights,peoplePerPurchase=2,terms=STANDARD_TERMS){
+export function calculateRange(count,nights,peoplePerPurchase=2,terms=STANDARD_TERMS,period='night'){
   if(!Number.isFinite(peoplePerPurchase)||peoplePerPurchase<1||peoplePerPurchase>2)throw new RangeError('Invalid print recipients');
-  const withLogo=scenario=>({...scenario,annualPrints:scenario.annualPurchases*2,annualLogoVisits:scenario.annualPurchases*peoplePerPurchase});
-  return {guests,nights,peoplePerPurchase,base:withLogo(calculateScenario(guests,nights,BASE_USAGE_PERCENT,terms)),low:withLogo(calculateScenario(guests,nights,BASE_USAGE_PERCENT*70/100,terms)),high:withLogo(calculateScenario(guests,nights,BASE_USAGE_PERCENT*130/100,terms))};
+  const scenario=rate=>{
+    const result=calculateScenario(count,nights,rate,terms,period);
+    return {...result,annualPrints:result.annualPurchases*2,annualLogoVisits:result.annualPurchases*peoplePerPurchase};
+  };
+  const base=scenario(BASE_USAGE_PERCENT);
+  return {guests:base.guests,weeklyGuests:base.weeklyGuests,nights,peoplePerPurchase,base,
+    low:scenario(BASE_USAGE_PERCENT*70/100),high:scenario(BASE_USAGE_PERCENT*130/100)};
 }
 
-// § 7 applies to actual purchases after the trial. A forecast can explain the rule,
-// never decide which months count or whether a particular box will be removed.
+// Only meeting displays show rates. Each end of a range is priced independently.
+export function rangeRates(range){
+  if(!range?.nights)return '';
+  const low=pct(range.low.share),high=pct(range.high.share);
+  return low===high?'Begge skøn bruger '+low+'.':'Lavt skøn bruger '+low+', højt skøn '+high+'.';
+}
+
 export function continuationNote(range){
   if(!range?.nights)return '';
   const lines=[];
   if(range.guests<MIN_GUESTS){
     lines.push('Vi søger i øjeblikket klubber med mindst '+MIN_GUESTS+' gæster på en typisk aften.');
   }
-  if(range.high.annualPurchases/12<CONTINUATION_PURCHASES){
-    lines.push('Selv det høje skøn ligger i gennemsnit under grænsen.');
-  }
-  lines.push('Årstallet forudsætter '+OPEN_WEEKS+' ugers drift. Ved under '+CONTINUATION_PURCHASES+' køb om måneden efter prøveperioden tager vi boksen ned med 14 dages varsel. Det er de faktiske køb, der tæller.');
+  lines.push('Årstallet forudsætter '+OPEN_WEEKS+' ugers drift. Efter prøveperioden ser vi på de faktiske køb sammen. Derefter kan Flashbox stoppe med 14 dages varsel. I kan stoppe når som helst.');
   return lines.join(' ');
 }
 

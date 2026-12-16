@@ -1,4 +1,5 @@
-import * as model from '/assets/js/calculator.js?v=20261214-2';
+import * as model from '/assets/js/calculator.js?v=20261216-1';
+import { setupCalculator } from '/assets/js/deck-calculator.js?v=1';
 
 const $ = id => document.getElementById(id);
 const deck = $('deck');
@@ -34,7 +35,7 @@ function revealTrial() {
   if (bottom <= top) return;
   const start = trial.querySelector('h3').getBoundingClientRect().top;
   const end = trial.querySelector('.guarantee').getBoundingClientRect().bottom;
-  const notes = calculator.querySelector('.assumptions').getBoundingClientRect().bottom;
+  const notes = $('method').querySelector('summary').getBoundingClientRect().bottom;
   const preferred = Math.max(0, notes - bottom);
   calculator.scrollTop += Math.max(end - bottom, Math.min(preferred, start - top));
 }
@@ -148,41 +149,20 @@ document.addEventListener('webkitfullscreenchange', updateFullscreen);
 
 // Calculator, same model as /beregner/.
 const nf = (n, d = 0) => new Intl.NumberFormat('da-DK', { maximumFractionDigits: d }).format(n);
-function render() {
-  const nights = Number($('naetter').value);
-  const raw = $('gaester').value.trim();
-  const guests = model.parseGuests(raw);
-  const invalid = guests === null && raw !== '';
-  $('gaester').setCustomValidity(invalid ? model.GUEST_ERROR : '');
-  $('gaester').setAttribute('aria-invalid', String(invalid));
-  $('naetterOut').textContent = nights;
-  for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(Number(b.dataset.g) === guests));
-  let r = null;
-  if (guests !== null) {
-    try { r = model.calculateRange(guests, nights, 2, terms); } catch { r = null; }
-  }
-  $('continuation').textContent = model.continuationNote(r);
+setupCalculator(document, terms, (r, label) => {
   const base = r?.base;
+  $('rateNote').textContent = base ? 'Årsskønnet bruger ' + nf(base.share * 100) + ' %.' : '';
   const yearly = value => nf(Math.round(value / 100) * 100) + ' kr.';
   $('annual').textContent = base ? 'Ca. ' + yearly(base.annual) : '—';
-  $('monthly').textContent = base ? 'Ca. ' + nf(base.annual / 12) + ' kr. pr. måned i gennemsnit' : 'Indtast gæster pr. aften';
+  $('monthly').textContent = base ? 'Ca. ' + nf(base.annual / 12) + ' kr. om måneden' : label ? 'Indtast ' + label : '—';
   $('firstYear').textContent = base ? 'Første år ca. ' + yearly(base.firstYearAnnual) + ' med startbonus' : '';
   $('prints').textContent = base ? nf(base.annualPrints) : '—';
-  $('perNight').textContent = base ? nf(base.purchasesPerNight, 1) : invalid ? model.GUEST_ERROR : '—';
-  $('annualRange').textContent = r ? 'Skøn pr. år ved lavere og højere salg · ' + nf(r.low.annual) + '–' + nf(r.high.annual) + ' kr.' : '';
+  $('perNight').textContent = base ? nf(base.purchasesPerNight, 1) : '—';
+  $('annualRange').textContent = r ? 'Skøn pr. år ved lavere og højere salg · ' + nf(r.low.annual) + '–' + nf(r.high.annual) + ' kr. ' + model.rangeRates(r) : '';
   $('printsRange').textContent = r ? 'Fotostrips pr. år · ' + nf(r.low.annualPrints) + '–' + nf(r.high.annualPrints) : '';
   // This is the estimated share alone. The fixed minimum is shown on the next line.
   $('initialIncome').textContent = base ? 'Ca. ' + nf(base.initialIncome) + ' kr.' : '—';
-}
-for (const b of document.querySelectorAll('.stepper button')) {
-  b.addEventListener('click', () => {
-    const v = Math.max(1, Math.min(7, Number($('naetter').value) + Number(b.dataset.d)));
-    $('naetter').value = v; render();
-  });
-}
-for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => { $('gaester').value = b.dataset.g; render(); });
-$('gaester').addEventListener('input', render);
-$('calcForm').addEventListener('submit', e => { e.preventDefault(); $('gaester').blur(); });
+});
 
 function openSlide() {
   const start = Number(location.hash.slice(1));
@@ -190,6 +170,4 @@ function openSlide() {
   if (slides[i] === calculator) showTrial(false);
 }
 window.addEventListener('hashchange', openSlide);
-window.addEventListener('pageshow', () => window.setTimeout(render, 0));
-render();
 openSlide();

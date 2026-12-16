@@ -1,4 +1,5 @@
-import * as model from '/assets/js/calculator.js?v=20261214-2';
+import * as model from '/assets/js/calculator.js?v=20261216-1';
+import { setupCalculator } from '/assets/js/deck-calculator.js?v=1';
 
 const $ = id => document.getElementById(id);
 const deck = $('deck');
@@ -14,6 +15,7 @@ function go(n) {
   $('count').textContent = `${i + 1} / ${slides.length}`;
   $('prev').disabled = i === 0;
   $('next').disabled = i === slides.length - 1;
+  if (!slides[i].contains($('method'))) $('method').open = false;
   if (!slides[i].contains(film) && !film.paused) film.pause();
   slides.forEach((slide, index) => slide.toggleAttribute('inert', index !== i));
   try { history.replaceState(null, '', '#' + (i + 1)); } catch {}
@@ -95,38 +97,16 @@ document.addEventListener('webkitfullscreenchange', updateFullscreen);
 // Calculator, same model as /beregner/.
 const nf = (n, d = 0) => new Intl.NumberFormat('da-DK', { maximumFractionDigits: d }).format(n);
 const range = (lo, hi, f) => Math.abs(hi - lo) < 0.5 ? f(lo) : `${f(lo)} – ${f(hi)}`;
-function render() {
-  const nights = Number($('naetter').value);
-  const raw = $('gaester').value.trim();
-  const guests = model.parseGuests(raw);
-  const invalid = guests === null && raw !== '';
-  $('gaester').setCustomValidity(invalid ? model.GUEST_ERROR : '');
-  $('gaester').setAttribute('aria-invalid', String(invalid));
-  $('naetterOut').textContent = nights;
-  for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(Number(b.dataset.g) === guests));
-  let r = null;
-  if (guests !== null) {
-    try { r = model.calculateRange(guests, nights, 2, terms); } catch { r = null; }
-  }
-  $('continuation').textContent = model.continuationNote(r);
-  if (!r) { $('annual').textContent = '—'; $('monthly').textContent = '—'; $('prints').textContent = '—'; $('perNight').textContent = invalid ? model.GUEST_ERROR : 'Indtast gæster pr. aften'; $('firstYear').textContent = ''; return; }
-  $('annual').textContent = range(r.low.annual, r.high.annual, nf) + ' kr.';
-  $('monthly').textContent = range(r.low.annual / 12, r.high.annual / 12, nf) + ' kr. pr. måned i gennemsnit';
+setupCalculator(document, terms, (r, label) => {
+  $('rateNote').textContent = model.rangeRates(r);
+  if (!r) { $('annual').textContent = '—'; $('monthly').textContent = '—'; $('prints').textContent = '—'; $('perNight').textContent = label ? 'Indtast ' + label : '—'; $('firstYear').textContent = ''; return; }
+  $('annual').textContent = range(r.low.annual, r.high.annual, n => nf(Math.round(n / 100) * 100)) + ' kr.';
+  $('monthly').textContent = range(r.low.annual / 12, r.high.annual / 12, n => nf(Math.round(n / 10) * 10)) + ' kr. om måneden';
   $('firstYear').textContent = 'Første år ' + range(r.low.firstYearAnnual, r.high.firstYearAnnual, nf) + ' kr. med startbonus';
   $('prints').textContent = range(r.low.annualPrints, r.high.annualPrints, nf);
   $('perNight').textContent = 'Svarer til ' + range(r.low.purchasesPerNight, r.high.purchasesPerNight, n => nf(n)) + ' køb pr. åbningsaften i gennemsnit';
-}
-for (const b of document.querySelectorAll('.stepper button')) {
-  b.addEventListener('click', () => {
-    const v = Math.max(1, Math.min(7, Number($('naetter').value) + Number(b.dataset.d)));
-    $('naetter').value = v; render();
-  });
-}
-for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => { $('gaester').value = b.dataset.g; render(); });
-$('gaester').addEventListener('input', render);
-$('calcForm').addEventListener('submit', e => { e.preventDefault(); $('gaester').blur(); });
+});
 
-render();
 function openSlide() {
   const start = Number(location.hash.slice(1));
   go(Number.isInteger(start) && start >= 1 ? start - 1 : 0);

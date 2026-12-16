@@ -54,3 +54,7 @@
 @media print{.top,.foot,.calc-lead,.calc-lead__alt{display:none!important}}
 .calc-condition{margin-top:18px;padding-left:14px;border-left:3px solid var(--accent);font-size:.92rem;line-height:1.55;color:var(--text)}
 .calc-condition:empty{display:none}
+
+.calc-method{margin-top:8px;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.calc-method summary{display:list-item;padding-block:12px;width:fit-content;color:var(--text);font-weight:600;cursor:pointer}
+.calc-method .calc-stats{margin-top:14px}

@@ -15,6 +15,22 @@ async function checkPage(page, route) {
   await field.fill('1.000');
   const annual = page.locator(route.startsWith('/beregner') ? '#annualResult' : '#annual');
   const displayed = await annual.innerText();
+  const method=page.locator('#method');
+  assert.equal(await method.locator('summary').innerText(),'Sådan regner vi');
+  assert(!await page.locator('#continuation').isVisible());
+  assert(!await page.locator('#firstYear, #firstYearResult').isVisible());
+  await method.locator('summary').click();
+  assert(await page.locator('#continuation').isVisible());
+  await method.locator('summary').click();
+  if (route.includes('/praesentation/')) {
+    assert(await page.isChecked('input[value="week"]'));
+    await page.click('input[value="night"]');
+    assert.equal(await field.inputValue(), '');
+    await field.fill('500');
+    assert.equal(await annual.innerText(),displayed);
+    await page.click('input[value="week"]');
+    await field.fill('1.000');
+  }
   assert.match(displayed, /\d{2}\.\d{3}/);
   await field.fill('1000');
   assert.equal(await annual.innerText(), displayed);
@@ -22,12 +38,13 @@ async function checkPage(page, route) {
   for (const [width, height] of sizes) {
     await page.setViewportSize({width, height});
     if (route.includes('/praesentation/')) {
+      await field.fill('2.400');
       const layouts = await page.evaluate(() => {
         const nav = document.querySelector('.ui').offsetHeight;
         const trial = document.querySelector('#trial'), method = document.querySelector('#method');
         const problems = [];
         const verify = phase => {
-          for (const el of document.querySelectorAll('.slide p,.slide h1,.slide h2,.slide li,.slide summary,.slide .fine')) {
+          for (const el of document.querySelectorAll('.slide p,.slide h1,.slide h2,.slide li,.slide summary,.slide .fine,.period,.guest-unit,.period span,.chips button')) {
             if (el.closest('[hidden], details:not([open]) > :not(summary)')) continue;
             const slide = el.closest('.slide');
             if (el.getBoundingClientRect().bottom + slide.scrollTop + nav > slide.scrollHeight + 1) {
@@ -39,6 +56,7 @@ async function checkPage(page, route) {
           }
         };
         verify('base');
+        if (!trial) { method.open = true; verify('terms'); method.open = false; }
         if (trial) {
           document.querySelector('#showTrial').click();
           verify('guarantee');
@@ -78,7 +96,7 @@ async function checkNavigation(page) {
   }
   await page.goto(origin + '/praesentation/pt-k7q3/#3');
   await page.evaluate(() => document.fonts.ready);
-  await page.fill('#gaester', '600');
+  await page.fill('#gaester', '1.200');
   assert.match(await page.innerText('#annual'), /14\.600/);
   const checkOffer = async () => {
     await page.waitForFunction(() => {
@@ -90,7 +108,8 @@ async function checkNavigation(page) {
     });
     assert.match(await page.innerText('#initialIncome'), /3\.370/);
     assert.match(await page.innerText('.guarantee b'), /3\.500/);
-    assert.match(await page.innerText('#firstYear'), /16\.400/);
+    assert(!await page.locator('#firstYear').isVisible());
+    assert.match(await page.textContent('#firstYear'), /16\.400/);
   };
   for (const [width, height] of sizes) {
     await page.setViewportSize({width, height});

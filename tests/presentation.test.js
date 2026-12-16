@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
 import * as model from '../assets/js/calculator.js';
+import {setupCalculator} from '../assets/js/deck-calculator.js';
 
 async function deckFixture(t, deck) {
   const base = new URL('../praesentation/'+deck+'/', import.meta.url);
@@ -12,7 +13,9 @@ async function deckFixture(t, deck) {
   t.after(()=>dom.window.close());
   const w = dom.window;
   w.__model = model;
-  w.eval(js.replace(/^import \* as model from '[^']+';/m,'const model = window.__model;'));
+  w.__setup = setupCalculator;
+  w.eval(js.replace(/^import \* as model from '[^']+';/m,'const model = window.__model;')
+    .replace(/^import \{ setupCalculator \} from '[^']+';/m,'const setupCalculator = window.__setup;'));
   const $ = id=>w.document.getElementById(id);
   const key = (el,key)=>el.dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
   const enter = value=>{
@@ -23,21 +26,23 @@ async function deckFixture(t, deck) {
 }
 
 for (const deck of ['pt-k7q3','std-r8n2']) {
-  test(deck+' discloses the operating conditions and the minimum activity before and after the trial',async t=>{
+  test(deck+' keeps the minimum guarantee separate from post-review cancellation rights',async t=>{
     const {w,$,enter}=await deckFixture(t,deck);
     const doc=w.document;
-    assert.deepEqual([...doc.querySelectorAll('.chips button')].map(b=>Number(b.dataset.g)),[500,600,800,1000]);
+    assert.deepEqual([...doc.querySelectorAll('.chips button')].map(b=>Number(b.dataset.g)),[1000,1500,2000,3000]);
     assert.match(doc.querySelector('.benefits').textContent,/Uden internet aftaler vi med jer, hvordan personalet starter og lukker boksen/);
     assert.doesNotMatch(doc.querySelector('.benefits').textContent,/Passer sig selv|på stikket|træk stikket|slukker automatisk/i);
     const guarantee=doc.querySelector('[aria-label="Indtjeningsgaranti"]').textContent;
-    assert.match(guarantee,/Stopper I tidligere.*forholdsmæssigt.*frem til og med den dag, I giver besked/);
-    assert.match(guarantee,/højeste af jeres optjente andel og garantien/);
-    enter('499');
+    assert.match(guarantee,/tidligt stop tilpasses garantien/);
+    assert.match($('method').textContent,/Stopper I tidligere.*forholdsmæssigt.*frem til og med den dag, I giver besked/);
+    assert.match($('method').textContent,/højeste af jeres optjente andel og garantien/);
+    enter('999');
     assert.match($('continuation').textContent,/mindst 500 gæster/);
-    doc.querySelector('[data-g="500"]').click();
+    doc.querySelector('[data-g="1000"]').click();
     doc.querySelector('[data-d="-1"]').click();
     assert.equal($('naetterOut').textContent,'1');
-    assert.match($('continuation').textContent,/høje skøn.*52 ugers drift.*under 120 køb om måneden.*14 dages varsel.*faktiske køb/);
+    assert.match($('continuation').textContent,/52 ugers drift.*faktiske køb.*Derefter kan Flashbox stoppe med 14 dages varsel.*I kan stoppe når som helst/);
+    assert.doesNotMatch(doc.body.textContent,/120 køb|under grænsen/);
     assert.doesNotMatch($('continuation').textContent,/mindst 500/);
     doc.querySelector('[data-d="1"]').click();
     assert.doesNotMatch($('continuation').textContent,/høje skøn/);
@@ -93,7 +98,7 @@ for(const deck of ['pt-k7q3','std-r8n2']){
     enter('1.00');
     assert.equal($('annual').textContent,'—');
     assert.equal(chip.getAttribute('aria-pressed'),'false');
-    assert.match($('perNight').textContent,/1000 eller 1\.000/);
+    assert.match($('guestHint').textContent,/1000 eller 1\.000/);
     enter('1 000');
     assert.deepEqual(amounts(),expected);
     assert($('gaester').checkValidity());
@@ -164,5 +169,85 @@ for(const deck of ['pt-k7q3','std-r8n2']){
     assert.match($('count').textContent,/^3 /);
     assert.equal(key($('prev'),'ArrowLeft'),false);
     assert.match($('count').textContent,/^2 /);
+  });
+}
+
+for (const deck of ['pt-k7q3', 'std-r8n2']) {
+  test(deck+' defaults to weeks, keeps weekly revenue on a nights change and clears on a unit change',async t=>{
+    const {w,$,enter,key}=await deckFixture(t,deck);
+    const doc=w.document;
+    const night=doc.querySelector('[name=period][value=night]');
+    const week=doc.querySelector('[name=period][value=week]');
+    assert(week.checked);
+    assert.equal($('guestLabel').textContent,'Gæster pr. uge');
+    enter('2.400');
+    const annual=$('annual').textContent;
+    assert.match($('guestHint').textContent,/1\.200/);
+    if(deck==='pt-k7q3'){
+      assert.match(annual,/35\.000/);
+      assert.match($('rateNote').textContent,/30 %/);
+      assert.match($('initialIncome').textContent,/6\.739/);
+    } else {
+      assert.match($('rateNote').textContent,/20 %.*25 %/);
+    }
+    doc.querySelector('[data-d="1"]').click();
+    assert.equal($('annual').textContent,annual);
+    assert.match($('guestHint').textContent,/800/);
+    assert(key(night,'ArrowRight'));
+    night.click();
+    assert.equal($('guestLabel').textContent,'Gæster pr. aften');
+    assert.equal($('gaester').value,'');
+    assert.equal($('annual').textContent,'—');
+    assert.equal($('rateNote').textContent,'');
+    assert.equal($('guestHint').textContent,'');
+    doc.querySelector('[data-g="800"]').click();
+    assert.equal($('annual').textContent,annual);
+    assert.match($('guestHint').textContent,/2\.400/);
+    doc.querySelector('[data-d="-1"]').click();
+    assert.notEqual($('annual').textContent,annual);
+    week.click();
+    enter('1.923');
+    if(deck==='pt-k7q3'){
+      assert.match($('rateNote').textContent,/25 %/);
+      assert.match($('annual').textContent,/23\.400/);
+      enter('1924');
+      assert.match($('rateNote').textContent,/30 %/);
+      assert.match($('annual').textContent,/28\.100/);
+      enter('1200');
+      assert.match($('annual').textContent,/14\.600/);
+      assert.match($('initialIncome').textContent,/3\.370/);
+      assert.match($('rateNote').textContent,/25 %/);
+    }
+    enter('3,000');
+    assert.equal($('annual').textContent,'—');
+    assert.equal($('rateNote').textContent,'');
+    assert.match($('guestHint').textContent,/helt antal/);
+  });
+}
+
+for (const deck of ['pt-k7q3','std-r8n2']) {
+  test(deck+' shows kroner first and keeps rates, first year and assumptions behind one disclosure',async t=>{
+    const {w,$,enter}=await deckFixture(t,deck);
+    const method=$('method');
+    assert.equal(method.tagName,'DETAILS');
+    assert.equal(method.open,false);
+    assert.equal(method.querySelector('summary').textContent,'Sådan regner vi');
+    for (const id of ['firstYear','prints','perNight','rateNote','continuation'])
+      assert(method.contains($(id)),id);
+    for(const input of ['1.200','2.400','3.000']){
+      enter(input);
+      const visible=w.document.querySelector('main').cloneNode(true);
+      visible.querySelector('#method').remove();
+      assert.doesNotMatch(visible.textContent,/\d\s*%|250 betalte|52 ugers|køb pr\. 100|grundandel|startandel|månedsgennemsnit|startbonus/);
+      assert.match(visible.querySelector('#annual').textContent,/kr\./);
+      assert.match(visible.querySelector('#monthly').textContent,/kr\. om måneden/);
+      assert.match(visible.textContent,/Estimat ekskl\. moms/);
+      assert.match(method.textContent,/250 betalte køb efter refusioner/);
+      assert.match(method.textContent,deck==='pt-k7q3'?/50 %[\s\S]*25 %[\s\S]*30 %/:/40 %[\s\S]*20 %[\s\S]*25 %/);
+      assert.equal(method.open,false);
+    }
+    method.open=true;
+    $('next').click();
+    assert.equal(method.open,false);
   });
 }

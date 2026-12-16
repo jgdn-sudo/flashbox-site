@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
 import * as model from '../assets/js/calculator.js';
+import {setupCalculator} from '../assets/js/deck-calculator.js';
 async function fixture(query=''){
  const html=await readFile(new URL('../beregner/index.html',import.meta.url),'utf8');
  const script=await readFile(new URL('../assets/js/calculator-page.js',import.meta.url),'utf8');
@@ -13,7 +14,7 @@ async function fixture(query=''){
  const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {dom,byId,input,close:()=>dom.window.close()};
 }
-test('calculator shows one rounded yearly range, the month and two small stats, and no startbonus publicly',async()=>{const f=await fixture('?gaester=600');try{
+test('calculator leads with one rounded yearly range and month, with usage stats available on request',async()=>{const f=await fixture('?gaester=600');try{
  // 8/12 (Jesper): the big number is an ordinary year. 11/12: rounded for scanning, no startbonus or guarantee on the public calculator.
  assert.equal(f.byId('annualResult').textContent,'8.200–15.200 kr.');
  assert.equal(f.byId('monthlyResult').textContent,'680–1.270 kr. om måneden');
@@ -25,7 +26,7 @@ test('calculator shows one rounded yearly range, the month and two small stats, 
  assert(!/startbonus|garanti|seks uger|\d+ %/i.test(visible.textContent));
  assert.match(f.byId('taxLabel').textContent,/Ekskl. moms og før skat/i);
  assert.equal(f.byId('calculationError').hidden,true);
- assert.equal(f.byId('method'),null);assert.equal(f.byId('personer'),null);
+ assert.equal(f.byId('method').open,false);assert.equal(f.byId('personer'),null);
 }finally{f.close()}});
 test('calculator needs no venue name and opening presets recalculate',async()=>{const f=await fixture();try{
  assert.equal(f.byId('venue'),null);
@@ -85,7 +86,7 @@ test('standard calculator prices each end of the range separately without disclo
  assert.equal(f.byId('naetter').value,'2');
  assert.equal(f.byId('annualResult').textContent,'13.600–31.600 kr.');
  assert.equal(f.byId('termsDescription').textContent,'');
- assert.match(f.byId('taxLabel').textContent,/månedsgennemsnit.*kalendermåned/);
+ assert.match(f.byId('method').textContent,/månedsgennemsnit.*kalendermåned/);
  assert.match(decodeURIComponent(f.byId('smsLead').href),/åbent 2 aftener/);
 });
 
@@ -132,7 +133,8 @@ test('homepage explains internet and early stop at both decision and FAQ',async 
  }
  assert.match(doc.getElementById('faq').textContent,/ingen driftsalarmer/);
  assert.match(doc.getElementById('faq').textContent,/lad stikket sidde i/);
- assert.match(doc.getElementById('faq').textContent,/under 120 køb om måneden efter prøveperioden.*14 dages varsel/);
+ assert.match(doc.getElementById('faq').textContent,/Efter seks uger.*Derefter kan Flashbox stoppe med 14 dages varsel.*I kan stoppe når som helst/);
+ assert.doesNotMatch(doc.getElementById('faq').textContent,/120 køb/);
  assert.match(doc.getElementById('dashboard').textContent,/salg, vi har registreret.*på nettet og sender målinger/);
  assert.match(doc.querySelector('#dashboard img').alt,/ekskl. moms/);
 });
@@ -142,15 +144,15 @@ test('annual estimates reflect the continuation rule without deciding on actual 
   const f=await fixture(query);
   t.after(f.close);
   const note=()=>f.byId('continuation').textContent;
-  assert.match(note(),/52 ugers drift.*under 120 køb om måneden efter prøveperioden.*14 dages varsel.*faktiske køb/);
-  assert.match(note(),/høje skøn/);
+  assert.match(note(),/52 ugers drift.*faktiske køb.*Derefter kan Flashbox stoppe med 14 dages varsel.*I kan stoppe når som helst/);
+  assert.doesNotMatch(note(),/høje skøn|120 køb/);
   assert.doesNotMatch(note(),/mindst 500/);
   assert.equal(f.byId('annualResult').textContent,query.includes('partner')?'4.300–7.900 kr.':'3.400–6.300 kr.');
   f.input('gaester','499');
   assert.match(note(),/mindst 500 gæster/);
   f.input('gaester','1000');
   f.input('naetter','2');
-  assert.match(note(),/under 120 køb/);
+  assert.doesNotMatch(note(),/120 køb/);
   assert.doesNotMatch(note(),/høje skøn|mindst 500/);
   f.input('naetter','0');
   assert.equal(note(),'');
@@ -303,12 +305,14 @@ test('P&T shows the estimate, then six weeks and the guarantee, on slide 3', asy
  const el = id => window.document.getElementById(id);
  try {
   window.__model = model;
-  window.eval(script.replace(/^import \* as model from '[^']+';/m, 'const model = window.__model;'));
+  window.__setup = setupCalculator;
+  window.eval(script.replace(/^import \* as model from '[^']+';/m, 'const model = window.__model;')
+   .replace(/^import \{ setupCalculator \} from '[^']+';/m, 'const setupCalculator = window.__setup;'));
   const enter = value => {
    el('gaester').value = value;
    el('gaester').dispatchEvent(new window.Event('input'));
   };
-  enter('600');
+  enter('1.200');
   assert.equal(el('annual').textContent, 'Ca. 14.600 kr.');
   assert.equal(el('perNight').textContent, '18');
   assert.equal(el('prints').textContent, '3.744');
@@ -318,10 +322,10 @@ test('P&T shows the estimate, then six weeks and the guarantee, on slide 3', asy
   assert(!el('trial').hidden && !el('firstYear').hidden);
   assert.equal(el('initialIncome').textContent, 'Ca. 3.370 kr.');
   assert.match(el('firstYear').textContent, /16\.400 kr\./);
-  assert.match(el('trial').textContent, /Mindst 3\.500 kr\./);
-  enter('800');
+  assert.match(el('trial').textContent, /mindst 3\.500 kr\./);
+  enter('1.600');
   assert.equal(el('initialIncome').textContent, 'Ca. 4.493 kr.');
-  assert.match(el('trial').textContent, /Mindst 3\.500 kr\./);
+  assert.match(el('trial').textContent, /mindst 3\.500 kr\./);
   el('next').click();
   assert.equal(el('count').textContent, '4 / 4');
   el('prev').click();
@@ -382,4 +386,25 @@ test('a club can tell monthly statements from bank dates, actual start and picku
  assert.match(copy,/39 kr. inkl. moms.*to ens fotostrips med tre billeder/);
  assert.match(doc.querySelector('#dashboard').textContent,/fiktive tal/);
  assert.deepEqual([...doc.querySelectorAll('#dashboard img')].map(i=>i.width+'x'+i.height),Array(3).fill('780x1702'));
+});
+
+test('both calculator modes leave assumptions collapsed until requested',async t=>{
+  for (const suffix of ['', '&aftale=partner']) {
+    const f=await fixture('?gaester=1200&naetter=2'+suffix);
+    t.after(f.close);
+    const details=f.byId('method');
+    assert.equal(details.tagName,'DETAILS');
+    assert.equal(details.open,false);
+    assert.equal(details.querySelector('summary').textContent,'Sådan regner vi');
+    for(const id of ['continuation','termsDescription','firstYearResult','annualPrintsResult','purchasesNightResult'])
+      assert(details.contains(f.byId(id)),id);
+    const results=f.byId('calculationResults').cloneNode(true);
+    results.querySelector('#method').remove();
+    assert.match(results.textContent,/kr\. om måneden/);
+    assert.doesNotMatch(results.textContent,/%|52 ugers|3 køb pr|kalendermåned|14 dages/);
+    details.open=true;
+    f.input('gaester','');
+    assert.equal(details.open,false);
+    assert.equal(f.byId('termsDescription').textContent,'');
+  }
 });
