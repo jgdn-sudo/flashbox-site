@@ -128,7 +128,7 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  assert.doesNotMatch(landing,/wi-?fi|internet|smartstik|driftsalarmer|papirbeholdning|målinger|500 gæster/i);
  const hero=copy('.hero');
  assert.equal(copy('.hero h1'),'Tjen ekstra på jeres klubaftener');
- assert.equal(copy('.hero__lead'),'I får en indtægt, der ikke kommer fra baren. Vi passer boksen.');
+ assert.equal(copy('.hero__lead'),'I får en ekstra indtægt, der ikke kommer fra baren. Vi passer boksen.');
  assert.doesNotMatch(hero,/gratis reklame|fotograf/i);
  assert.ok(doc.querySelector('.hero + #fordele + #aftalen'));
  assert.deepEqual([...doc.querySelectorAll('#fordele h2')].map(h=>h.textContent),
