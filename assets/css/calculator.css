@@ -18,10 +18,6 @@
 .calc-label{font-size:.95rem;color:var(--muted)}
 .calc-big{font:800 clamp(2.2rem,7vw,3.4rem)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--accent);margin:6px 0 6px;font-variant-numeric:tabular-nums;text-wrap:balance;overflow-wrap:anywhere}
 .calc-monthly{font-size:1.1rem;color:var(--text);font-variant-numeric:tabular-nums}
-.calc-prints{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:18px 0;border-block:1px solid var(--line)}
-.calc-prints img{flex:none;width:55px}
-.calc-prints p+p{font-size:.97rem;line-height:1.4;margin-top:4px;text-wrap:balance}
-.calc-prints strong{display:block;color:var(--text);font:800 clamp(1.35rem,4vw,1.72rem)/1.2 Montserrat,sans-serif;letter-spacing:-.02em;margin-bottom:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .calc-purchases{margin-top:10px}
 .calc-purchases strong{color:var(--text)}
 .calc-fine{font-size:.82rem;color:var(--muted);margin-top:18px}
@@ -44,16 +40,12 @@
   .field label{font-size:.85rem}
   .calc-out{padding:20px 20px 10px}
   .calc-big{font-size:clamp(1.5rem,7.4vw,2.6rem)}
-  .calc-prints{gap:10px;margin-top:14px;padding:12px 0}
-  .calc-prints img{width:48px}
-  .calc-prints p+p{font-size:.9rem}
   .calc-lead{flex-direction:column;align-items:stretch;gap:14px;padding:18px 20px}
   .calc-lead .btn{width:100%;text-align:center}
 }
 @media (max-width:380px){
   .calc-inputs{padding-inline:14px;gap:8px}
   .field label{font-size:.8rem}
-  .calc-prints img{width:42px}
 }
 @media (max-width:340px){
   .calc-inputs{grid-template-columns:1fr}

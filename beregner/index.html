@@ -5,16 +5,17 @@
 <link rel="canonical" href="https://flashbox.dk/beregner/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beregn jeres indtjening · Flashbox</title>
-<meta name="description" content="Beregn et estimat for jeres klubs indtjening med Flashbox ud fra jeres egne tal.">
+<meta name="description" content="Se, hvad jeres klub kan tjene med Flashbox ud fra jeres gæstetal.">
 <meta name="theme-color" content="#0b0a09">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flashbox.dk/beregner/">
 <meta property="og:title" content="Beregn jeres indtjening · Flashbox">
-<meta property="og:description" content="Beregn et estimat for jeres klubs indtjening med Flashbox ud fra jeres egne tal.">
-<meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=4">
+<meta property="og:description" content="Se, hvad jeres klub kan tjene med Flashbox ud fra jeres gæstetal.">
+<meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=8">
+<meta property="og:image:alt" content="Flashbox · Tjen ekstra på jeres klubaftener">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=28">
-<link rel="stylesheet" href="/assets/css/calculator.css?v=15">
+<link rel="stylesheet" href="/assets/css/style.css?v=29">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=16">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -44,17 +45,11 @@
 <p class="calc-big" id="annualResult">—</p>
 <p class="calc-monthly" id="monthlyResult">—</p>
 <p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat.</p>
-<div class="calc-prints" id="printEstimate">
-  <div>
-    <p class="calc-label">Gratis reklame</p>
-    <p><strong id="annualPrintsResult">—</strong> fotostrips med jeres logo om året</p>
-  </div>
-  <img src="/assets/img/fotostrips.webp" width="540" height="817" alt="">
-</div>
 <details class="calc-method" id="method">
 <summary>Sådan regner vi</summary>
-<p>Vi regner med 3 køb pr. 100 gæstebesøg og viser et spænd fra 2,1 til 3,9 køb. Vi bruger et månedsgennemsnit. Jeres faktiske andel beregnes pr. kalendermåned.</p>
-<p class="calc-purchases">Det svarer til <strong id="purchasesNightResult">—</strong> køb på en aften.</p>
+<p>Vi regner med 3 køb pr. 100 gæstebesøg. Spændet går fra 2,1 til 3,9 køb.</p>
+<p class="calc-purchases">Det svarer til <strong id="purchasesNightResult">—</strong> køb pr. aften og <strong id="annualPrintsResult">—</strong> fotostrips med jeres logo om året.</p>
+<p class="calc-purchases">Estimatet bruger et månedsgennemsnit. Jeres andel beregnes ud fra betalte køb efter refusioner i hver kalendermåned.</p>
 <p class="calc-condition" id="continuation"></p>
 <div class="calc-internal" id="internalDetails" hidden>
 <p><span>Første år med startbonus</span> <strong id="firstYearResult">—</strong></p>
@@ -67,7 +62,7 @@
 <div class="calc-lead">
 <div>
 <h2>Skal vi finde en plads i jeres klub?</h2>
-<p>Vi kigger forbi og vurderer placeringen sammen med jer. Gratis og uforpligtende.</p>
+<p>Vi kigger forbi – gratis og uforpligtende.</p>
 </div>
 <a class="btn btn--primary" id="smsLead" href="sms:+4540505488?&amp;body=Hej%20Flashbox%21%20Vi%20er%20%5Bklubbens%20navn%5D%20i%20%5Bby%5D.%20Vi%20har%20ca.%20%5Bantal%5D%20g%C3%A6ster%20pr.%20aften%20og%20%C3%A5bent%202%20aftener%20om%20ugen.%20Hvorn%C3%A5r%20kan%20I%20kigge%20forbi%20og%20se%2C%20hvor%20boksen%20kan%20st%C3%A5%3F">Skriv en sms</a>
 </div>
@@ -84,6 +79,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=30"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=31"></script>
 </body>
 </html>

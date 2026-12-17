@@ -1,4 +1,4 @@
-import * as model from './calculator.js?v=20261217-1';
+import * as model from './calculator.js?v=20261217-2';
 const $=id=>document.getElementById(id);
 const number=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
 // 11/12 (Jesper): beregneren skal kunne skimmes. Runde tal, ét hovedtal, ingen startbonus offentligt.
@@ -22,8 +22,6 @@ const internal=params.get('aftale')==='partner';
 $('aftale').value=internal?'partner':'normal';
 if(internal){
   $('aftaleField').hidden=false;
-  // Mødevisningen beholder både køb og fotostrips under “Sådan regner vi”.
-  $('method').insertBefore($('printEstimate'),$('continuation'));
   const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
   robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);
 }
@@ -49,9 +47,8 @@ function render(){
   updateSms(guests);
   const data=read(guests);$('calculationError').hidden=!!data;$('calculationResults').hidden=!data;
   const closed=data?.nights===0;
-  $('continuation').textContent=model.continuationNote(data);
+  $('continuation').textContent=model.continuationNote(data,{includeTerms:internal});
   $('taxLabel').textContent=closed?'Ingen åbningsaftener valgt. Vælg mindst én aften for at se et estimat.':openNote;
-  $('printEstimate').hidden=closed||!data;
   $('method').hidden=closed||!data;
   if ($('method').hidden) $('method').open=false;
   $('internalDetails').hidden=!internal||closed||!data;

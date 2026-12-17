@@ -20,7 +20,7 @@ async function checkPage(page, route) {
   assert(!await page.locator('#continuation').isVisible());
   assert(!await page.locator('#firstYear, #firstYearResult').isVisible());
   if (route.startsWith('/beregner')) {
-    assert.equal(await page.locator('#annualPrintsResult').isVisible(), !route.includes('aftale=partner'));
+    assert(!await page.locator('#annualPrintsResult').isVisible());
   }
   await method.locator('summary').click();
   assert(await page.locator('#continuation').isVisible());
@@ -179,6 +179,7 @@ async function checkClubExamples(page) {
       const screen = shot.parentElement;
       const prints = document.querySelector('.hero__prints').getBoundingClientRect();
       const play = document.querySelector('.video__play span').getBoundingClientRect();
+      const pillars = [...document.querySelectorAll('#fordele .pillar')].map(item=>item.getBoundingClientRect());
       const b = shot.getBoundingClientRect();
       return [
         shot.naturalWidth, shot.naturalHeight,
@@ -186,10 +187,12 @@ async function checkClubExamples(page) {
         // The visible portion includes the amount but stops before the next paragraph.
         screen.clientHeight / b.width > .79 && screen.clientHeight / b.width < .84,
         prints.width > 100 && prints.left >= 0 && prints.right < play.left,
-        document.documentElement.scrollWidth <= innerWidth
+        document.documentElement.scrollWidth <= innerWidth,
+        pillars.length === 3 && pillars.every((p,i) => i===0 || (innerWidth<=820
+          ? p.top >= pillars[i-1].bottom : p.top === pillars[0].top && p.left >= pillars[i-1].right))
       ];
     });
-    assert.deepEqual(result, [780,1702,true,true,true,true], 'front page at ' + width);
+    assert.deepEqual(result, [780,1702,true,true,true,true,true], 'front page at ' + width);
   }
   await page.locator('#faq details').evaluateAll(rows => rows.forEach(row => row.open=true));
   for (const width of [320, 390, 720, 1280]) {
@@ -197,7 +200,7 @@ async function checkClubExamples(page) {
     assert(await page.evaluate(() => [...document.querySelectorAll('#faq summary, #faq p')].every(
       el => el.getBoundingClientRect().right<=innerWidth && el.scrollWidth<=el.clientWidth+1)), 'FAQ at ' + width);
   }
-  console.log('Photo strips, earnings preview and open FAQ fit at phone and desktop widths');
+  console.log('Photo strips, benefits, earnings preview and open FAQ fit at phone and desktop widths');
 }
 
 async function checkContact(page) {

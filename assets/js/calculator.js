@@ -102,13 +102,14 @@ export function rangeRates(range){
   return low===high?'Begge skøn bruger '+low+'.':'Lavt skøn bruger '+low+', højt skøn '+high+'.';
 }
 
-export function continuationNote(range){
+export function continuationNote(range,{includeTerms=true}={}){
   if(!range?.nights)return '';
   const lines=[];
   if(range.weeklyGuests<MIN_WEEKLY_GUESTS){
     lines.push('Vi søger klubber med mindst '+MIN_WEEKLY_GUESTS.toLocaleString('da-DK')+' gæstebesøg om ugen.');
   }
-  lines.push('Årstallet forudsætter '+OPEN_WEEKS+' ugers drift. Efter prøveperioden ser vi på de faktiske køb sammen. Derefter kan Flashbox stoppe med 14 dages varsel. I kan stoppe når som helst.');
+  lines.push('Årstallet forudsætter '+OPEN_WEEKS+' ugers drift.');
+  if(includeTerms)lines.push('Efter prøveperioden ser vi på de faktiske køb sammen. Derefter kan Flashbox stoppe med 14 dages varsel. I kan stoppe når som helst.');
   return lines.join(' ');
 }
 

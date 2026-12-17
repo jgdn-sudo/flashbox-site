@@ -14,7 +14,7 @@ async function fixture(query=''){
  const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {dom,byId,input,close:()=>dom.window.close()};
 }
-test('public calculator shows annual income, monthly average and logo prints before the assumptions',async()=>{const f=await fixture('?gaester=600');try{
+test('public calculator shows earnings first and includes logo prints in its assumptions',async()=>{const f=await fixture('?gaester=600');try{
  // 8/12 (Jesper): the big number is an ordinary year. 11/12: rounded for scanning, no startbonus or guarantee on the public calculator.
  assert.equal(f.byId('annualResult').textContent,'8.200–15.200 kr.');
  assert.equal(f.byId('monthlyResult').textContent,'680–1.270 kr. om måneden');
@@ -127,11 +127,13 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  assert.doesNotMatch(landing,/Intet arbejde for personalet|\d\s*%|startbonus|lanceringspartner|ekstra (?:stor )?andel/i);
  assert.doesNotMatch(landing,/wi-?fi|internet|smartstik|driftsalarmer|papir|målinger|500 gæster/i);
  const hero=copy('.hero');
- assert.match(hero,/andel af hvert køb/i);
- assert.doesNotMatch(copy('.hero h1'),/\.$/);
- assert.match(hero,/tager jeres logo med hjem/i);
- assert.match(hero,/gratis reklame/i);
- assert.match(hero,/Vi passer boksen/i);
+ assert.equal(copy('.hero h1'),'Tjen ekstra på jeres klubaftener');
+ assert.equal(copy('.hero__lead'),'I får en ekstra indtægt, som ikke kommer fra baren. Vi passer boksen.');
+ assert.doesNotMatch(hero,/gratis reklame|fotograf/i);
+ assert.ok(doc.querySelector('.hero + #fordele + #aftalen'));
+ assert.deepEqual([...doc.querySelectorAll('#fordele h2')].map(h=>h.textContent),
+   ['Ekstra indtægt','Gratis reklame','Vi passer boksen']);
+ assert.match(copy('#fordele'),/Gæsterne betaler for billederne.*andel af hvert køb.*jeres logo.*hjælper gæsterne direkte/i);
  assert.doesNotMatch(hero,/Gæsterne køber to fotostrips/i);
  assert.match(copy('.hero__terms'),/0 kr\. for klubben.*ingen binding/i);
  assert.ok(doc.querySelector('.hero__terms + a[href="/beregner/"]'));
@@ -140,7 +142,9 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  const guarantee=copy('#aftalen');
  assert.match(guarantee,/2\.500 kr\..*seks uger/i);
  assert.match(guarantee,/betaler vi forskellen/i);
- assert.match(guarantee,/ekskl\. moms.*stopper I.*til og med den dag/i);
+ assert.doesNotMatch(guarantee,/ekskl\. moms|stopper I|ved tidligt stop/i);
+ assert.ok([...doc.querySelectorAll('#faq details:not([open])')].some(item=>
+   /garantien pr\. dag til og med den dag, I giver besked/i.test(item.textContent)));
  assert.match(copy('#dashboard'),/fiktive tal/i);
  assert.equal(doc.querySelectorAll('#dashboard img').length,1);
  const example=doc.querySelector('#dashboard img');
@@ -152,12 +156,14 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  assert.match(decodeURIComponent(doc.querySelector('#kontakt a[href^="sms:"]').href),/gæstebesøg om ugen.*kigge forbi/i);
 });
 
-test('annual estimates reflect the continuation rule without deciding on actual sales',async t=>{
+test('annual estimates include the 52-week assumption and keep termination terms in meeting mode',async t=>{
  for(const query of ['?gaester=500&naetter=1','?gaester=500&naetter=1&aftale=partner']){
   const f=await fixture(query);
   t.after(f.close);
   const note=()=>f.byId('continuation').textContent;
-  assert.match(note(),/52 ugers drift.*faktiske køb.*Derefter kan Flashbox stoppe med 14 dages varsel.*I kan stoppe når som helst/);
+  assert.match(note(),/52 ugers drift/);
+  if(query.includes('partner'))assert.match(note(),/faktiske køb.*Derefter kan Flashbox stoppe med 14 dages varsel.*I kan stoppe når som helst/);
+  else assert.doesNotMatch(note(),/prøveperioden|varsel|stoppe/);
   assert.doesNotMatch(note(),/høje skøn|120 køb/);
   const minimum=/mindst 1\.000 gæstebesøg om ugen/;
   assert.match(note(),minimum);
@@ -173,7 +179,8 @@ test('annual estimates reflect the continuation rule without deciding on actual 
   f.input('naetter','0');
   assert.equal(note(),'');
   f.input('naetter','1');
-  assert.match(note(),/faktiske køb/);
+  assert.match(note(),/52 ugers drift/);
+  assert.equal(note().includes('faktiske køb'),query.includes('partner'));
   f.input('gaester','');
   assert.equal(note(),'');
  }
@@ -272,12 +279,15 @@ test('shared links never join different lines into one guest count',async t=>{
   }
 });
 
-test('FAQ matches the agreement on refunds, photo deletion and access',async t=>{
+test('calculator explains refunds and the FAQ covers payment, photo deletion and access',async t=>{
   const dom=new JSDOM(await readFile(new URL('../index.html',import.meta.url),'utf8'));
   t.after(()=>dom.window.close());
   const faq=dom.window.document.getElementById('faq').textContent;
-  assert.match(faq,/betalte køb efter refusioner, ekskl. moms/);
-  assert.match(faq,/Originaler og printfiler.*60–75 minutter.*ingen adgang.*ikke online/);
+  const f=await fixture('?gaester=600');
+  t.after(f.close);
+  assert.match(f.byId('method').textContent,/betalte køb efter refusioner/);
+  assert.match(faq,/Alle beløb er ekskl\. moms/);
+  assert.match(faq,/Billederne slettes normalt efter 60–75 minutter.*ingen adgang.*ikke online/);
 });
 
 test('local pages, links, media, scripts, fragments and contact details resolve consistently',async t=>{
@@ -396,12 +406,12 @@ test('short FAQ keeps eligibility, monthly statements, quarterly payouts and sto
  const copy=faq.textContent.replace(/\s+/g,' ');
  assert.ok(faq.querySelectorAll('details').length<=6);
  assert.match(copy,/mindst 1\.000 gæstebesøg om ugen/);
- assert.match(copy,/opgørelse hver måned.*kvartal.*første bankdag/i);
- assert.match(copy,/garantitillæg.*efter de 42 dage.*senest 14 dage efter afhentning/);
+ assert.match(copy,/opgørelse hver måned.*pengene hvert kvartal/i);
+ assert.doesNotMatch(copy,/bankdag|garantitillæg|42 dage|14 dage/i);
  assert.match(copy,/stoppe når som helst/i);
  assert.match(copy,/henter boksen inden for en uge/);
- assert.match(copy,/Flashbox.*14 dages varsel/);
- assert.match(copy,/reagerer samme dag/);
+ assert.match(copy,/Aftalen fortsætter, til en af os siger op/);
+ assert.match(faq.querySelector('#til-hvem').textContent,/Boksen fylder ikke en tom klub/);
  assert.doesNotMatch(copy,/120 køb/);
 });
 
@@ -418,16 +428,15 @@ test('both calculator modes leave assumptions collapsed until requested',async t
     const results=f.byId('calculationResults').cloneNode(true);
     results.querySelector('#method').remove();
     assert.match(results.textContent,/kr\. om måneden/);
-    assert.equal(details.contains(f.byId('annualPrintsResult')),Boolean(suffix));
-    if(!suffix){
-      assert.match(results.textContent,/kr\. om måneden[\s\S]*Gratis reklame[\s\S]*fotostrips med jeres logo om året/);
-      assert.equal(results.querySelectorAll('#annualPrintsResult').length,1);
-      assert.equal(f.byId('printEstimate').hidden,false);
-      f.input('naetter','0');
-      assert.equal(f.byId('printEstimate').hidden,true);
-      f.input('naetter','2');
-      assert.equal(f.byId('printEstimate').hidden,false);
-    }
+    assert.equal(details.querySelectorAll('#annualPrintsResult').length,1);
+    assert.doesNotMatch(results.textContent,/reklame|fotostrips/i);
+    assert.equal(details.hidden,false);
+    details.open=true;
+    f.input('naetter','0');
+    assert.equal(details.hidden,true);
+    f.input('naetter','2');
+    assert.equal(details.hidden,false);
+    assert.equal(details.open,false);
     assert.doesNotMatch(results.textContent,/%|52 ugers|3 køb pr|kalendermåned|14 dages/);
     details.open=true;
     f.input('gaester','');
