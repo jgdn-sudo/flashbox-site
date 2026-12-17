@@ -125,15 +125,17 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  const copy=selector=>doc.querySelector(selector).textContent.replace(/\s+/g,' ');
  const landing=copy('main');
  assert.doesNotMatch(landing,/Intet arbejde for personalet|\d\s*%|startbonus|lanceringspartner|ekstra (?:stor )?andel/i);
- assert.doesNotMatch(landing,/wi-?fi|internet|smartstik|driftsalarmer|papir|målinger|500 gæster/i);
+ assert.doesNotMatch(landing,/wi-?fi|internet|smartstik|driftsalarmer|papirbeholdning|målinger|500 gæster/i);
  const hero=copy('.hero');
  assert.equal(copy('.hero h1'),'Tjen ekstra på jeres klubaftener');
- assert.equal(copy('.hero__lead'),'I får en ekstra indtægt, som ikke kommer fra baren. Vi passer boksen.');
+ assert.equal(copy('.hero__lead'),'I får en indtægt, der ikke kommer fra baren. Vi passer boksen.');
  assert.doesNotMatch(hero,/gratis reklame|fotograf/i);
  assert.ok(doc.querySelector('.hero + #fordele + #aftalen'));
  assert.deepEqual([...doc.querySelectorAll('#fordele h2')].map(h=>h.textContent),
    ['Ekstra indtægt','Gratis reklame','Vi passer boksen']);
- assert.match(copy('#fordele'),/Gæsterne betaler for billederne.*andel af hvert køb.*jeres logo.*hjælper gæsterne direkte/i);
+ assert.match(copy('#fordele'),/Gæsterne betaler for billederne.*andel af hvert køb/i);
+ assert.equal(copy('#fordele .pillar:nth-child(2) p'),'Jeres logo på gæsternes køleskabe.');
+ assert.equal(copy('#fordele .pillar:nth-child(3) p'),'Vi står for vedligeholdelse, papirskift og al support.');
  assert.doesNotMatch(hero,/Gæsterne køber to fotostrips/i);
  assert.match(copy('.hero__terms'),/0 kr\. for klubben.*ingen binding/i);
  assert.ok(doc.querySelector('.hero__terms + a[href="/beregner/"]'));
