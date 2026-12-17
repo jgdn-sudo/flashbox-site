@@ -129,9 +129,10 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  const hero=copy('.hero');
  assert.match(hero,/andel af hvert køb/i);
  assert.match(hero,/fotostrips.*jeres logo/i);
- assert.match(hero,/0 kr\./);
- assert.match(hero,/ingen binding/i);
- assert.ok(doc.querySelector('.hero a[href="/beregner/"]'));
+ assert.match(hero,/Gæsterne køber.*fotostrips/i);
+ assert.match(hero,/sætter boksen op og passer den/i);
+ assert.match(copy('.hero__terms'),/0 kr\. for klubben.*ingen binding/i);
+ assert.ok(doc.querySelector('.hero__terms + a[href="/beregner/"]'));
  assert.ok(doc.querySelector('.hero img[alt*="logo"]'));
  assert.equal(landing.match(/2\.500 kr\./g)?.length,1);
  const guarantee=copy('#aftalen');
