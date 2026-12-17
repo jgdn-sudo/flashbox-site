@@ -1,4 +1,4 @@
-import * as model from './calculator.js?v=20261216-1';
+import * as model from './calculator.js?v=20261217-1';
 const $=id=>document.getElementById(id);
 const number=n=>new Intl.NumberFormat('da-DK',{maximumFractionDigits:0}).format(n);
 // 11/12 (Jesper): beregneren skal kunne skimmes. Runde tal, ét hovedtal, ingen startbonus offentligt.

@@ -13,8 +13,8 @@
 <meta property="og:description" content="Beregn et estimat for jeres klubs indtjening med Flashbox ud fra jeres egne tal.">
 <meta property="og:image" content="https://flashbox.dk/assets/img/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=25">
-<link rel="stylesheet" href="/assets/css/calculator.css?v=13">
+<link rel="stylesheet" href="/assets/css/style.css?v=26">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=14">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -31,7 +31,6 @@
 <main class="calculator-page__main">
 <div class="wrap calc-wrap">
 <h1 class="calculator-page__title">Hvad kan jeres klub tjene?</h1>
-<p class="calculator-page__note">Skriv jeres tal, så ser I et estimat med det samme.</p>
 <section class="calc-card" id="beregner">
 <form id="calculatorInputs" class="calc-inputs">
 <div class="field calc-inputs__deal" id="aftaleField" hidden><label for="aftale">Aftale</label><select id="aftale"><option value="normal" selected>Normal aftale</option><option value="partner">Lanceringspartner</option></select></div>
@@ -47,7 +46,7 @@
 <p class="calc-fine" id="taxLabel">Estimat ekskl. moms og før skat.</p>
 <details class="calc-method" id="method">
 <summary>Sådan regner vi</summary>
-<p>Vi regner med 3 køb pr. 100 gæstebesøg. Vi viser et spænd fra 2,1 til 3,9 køb pr. 100 besøg. Estimatet bruger et månedsgennemsnit. Den faktiske andel beregnes for hver kalendermåned.</p>
+<p>Vi regner med 3 køb pr. 100 gæstebesøg og viser et spænd fra 2,1 til 3,9 køb. Vi bruger et månedsgennemsnit. Jeres faktiske andel beregnes pr. kalendermåned.</p>
 <ul class="calc-stats">
 <li><strong id="purchasesNightResult">—</strong><span>køb på en aften</span></li>
 <li><strong id="annualPrintsResult">—</strong><span>fotostrips med jeres logo om året</span></li>
@@ -63,8 +62,8 @@
 </section>
 <div class="calc-lead">
 <div>
-<h2>Vil I have et bud på netop jeres klub?</h2>
-<p>Send klubbens navn og by på sms, gerne med et billede af stedet.</p>
+<h2>Vil I have et personligt bud?</h2>
+<p>Send os klubbens navn og by.</p>
 </div>
 <a class="btn btn--primary" id="smsLead" href="sms:+4540505488?&amp;body=Hej%20Flashbox%21%20Vi%20er%20%5Bklubbens%20navn%5D%20i%20%5Bby%5D.%20Vi%20har%20ca.%20%5Bantal%5D%20g%C3%A6ster%20pr.%20aften%20og%20%C3%A5bent%202%20aftener%20om%20ugen.%20Kan%20vi%20f%C3%A5%20et%20personligt%20bud%20p%C3%A5%2C%20hvad%20vi%20kan%20tjene%3F">Skriv en sms</a>
 </div>
@@ -81,6 +80,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/calculator-page.js?v=28"></script>
+<script type="module" src="/assets/js/calculator-page.js?v=29"></script>
 </body>
 </html>

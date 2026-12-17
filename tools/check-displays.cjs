@@ -160,24 +160,32 @@ async function checkHistory(page) {
 
 async function checkClubExamples(page) {
   await page.goto(origin + '/');
-  const images = page.locator('#dashboard img');
-  assert.equal(await images.count(), 3);
-  for (const [width, height] of [[320, 568], [390, 844], [720, 540], [768, 1024], [1280, 800]]) {
+  const example = page.locator('#dashboard img');
+  assert.equal(await example.count(), 1);
+  await example.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('#dashboard img').complete);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.querySelectorAll('main img')].map(img => img.decode()));
+  });
+  for (const [width, height] of sizes) {
     await page.setViewportSize({width, height});
-    for (let n = 0; n < 3; n++) {
-      const shot = images.nth(n);
-      await shot.evaluate(img => img.scrollIntoView({block:'center', inline:'center', behavior:'instant'}));
-      // WebKit starts loading a lazy image on the next render. Wait for a source before decoding it.
-      await page.waitForFunction(i => document.querySelectorAll('#dashboard img')[i].complete, n);
-      const result = await shot.evaluate(async img => {
-        await img.decode();
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const b = img.getBoundingClientRect();
-        return [img.naturalWidth, img.naturalHeight, b.width>160 && b.x>=-1 && b.right<=innerWidth+1,
-          document.documentElement.scrollWidth<=innerWidth];
-      });
-      assert.deepEqual(result, [780,1702,true,true], 'demo ' + n + ' at ' + width);
-    }
+    const result = await page.evaluate(() => {
+      const shot = document.querySelector('#dashboard img');
+      const screen = shot.parentElement;
+      const prints = document.querySelector('.hero__prints').getBoundingClientRect();
+      const play = document.querySelector('.video__play span').getBoundingClientRect();
+      const b = shot.getBoundingClientRect();
+      return [
+        shot.naturalWidth, shot.naturalHeight,
+        b.width > 160 && b.x >= 0 && b.right <= innerWidth + 1,
+        // The visible portion includes the amount but stops before the next paragraph.
+        screen.clientHeight / b.width > .79 && screen.clientHeight / b.width < .84,
+        prints.width > 100 && prints.left >= 0 && prints.right < play.left,
+        document.documentElement.scrollWidth <= innerWidth
+      ];
+    });
+    assert.deepEqual(result, [780,1702,true,true,true,true], 'front page at ' + width);
   }
   await page.locator('#faq details').evaluateAll(rows => rows.forEach(row => row.open=true));
   for (const width of [320, 390, 720, 1280]) {
@@ -185,7 +193,7 @@ async function checkClubExamples(page) {
     assert(await page.evaluate(() => [...document.querySelectorAll('#faq summary, #faq p')].every(
       el => el.getBoundingClientRect().right<=innerWidth && el.scrollWidth<=el.clientWidth+1)), 'FAQ at ' + width);
   }
-  console.log('Three dashboard images, horizontal scrolling and the complete FAQ fit at phone and desktop widths');
+  console.log('Photo strips, earnings preview and open FAQ fit at phone and desktop widths');
 }
 
 async function checkContact(page) {
@@ -253,6 +261,7 @@ async function checkContact(page) {
     await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
     assert.equal(await caption.innerText(), initial);
     assert.ok(await play.isHidden());
+    assert.ok(await page.locator('.hero__prints').isHidden());
     assert.deepEqual(errors, []);
     console.log('Video retry played the local MP4, no page errors');
   } finally {

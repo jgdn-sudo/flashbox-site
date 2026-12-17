@@ -37,13 +37,15 @@ for (const deck of ['pt-k7q3','std-r8n2']) {
     assert.match($('method').textContent,/Stopper I tidligere.*forholdsmæssigt.*frem til og med den dag, I giver besked/);
     assert.match($('method').textContent,/højeste af jeres optjente andel og garantien/);
     enter('999');
-    assert.match($('continuation').textContent,/mindst 500 gæster/);
+    const minimum=/mindst 1\.000 gæstebesøg om ugen/;
+    assert.match($('continuation').textContent,minimum);
     doc.querySelector('[data-g="1000"]').click();
+    assert.doesNotMatch($('continuation').textContent,minimum);
     doc.querySelector('[data-d="-1"]').click();
     assert.equal($('naetterOut').textContent,'1');
     assert.match($('continuation').textContent,/52 ugers drift.*faktiske køb.*Derefter kan Flashbox stoppe med 14 dages varsel.*I kan stoppe når som helst/);
     assert.doesNotMatch(doc.body.textContent,/120 køb|under grænsen/);
-    assert.doesNotMatch($('continuation').textContent,/mindst 500/);
+    assert.doesNotMatch($('continuation').textContent,minimum);
     doc.querySelector('[data-d="1"]').click();
     assert.doesNotMatch($('continuation').textContent,/høje skøn/);
     assert.match($('continuation').textContent,/faktiske køb/);

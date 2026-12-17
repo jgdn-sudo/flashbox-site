@@ -4,7 +4,7 @@ export const NET_PRICE=PRICE/(1+VAT_RATE);
 export const INITIAL_WEEKS=6;
 export const BASE_USAGE_PERCENT=3;
 export const OPEN_WEEKS=52;
-const MIN_GUESTS=500;
+const MIN_WEEKLY_GUESTS=1000;
 export const RANGE_LOW=0.7;
 export const RANGE_HIGH=1.3;
 // Parse the guest field as written in Danish, before a browser can coerce
@@ -105,8 +105,8 @@ export function rangeRates(range){
 export function continuationNote(range){
   if(!range?.nights)return '';
   const lines=[];
-  if(range.guests<MIN_GUESTS){
-    lines.push('Vi søger i øjeblikket klubber med mindst '+MIN_GUESTS+' gæster på en typisk aften.');
+  if(range.weeklyGuests<MIN_WEEKLY_GUESTS){
+    lines.push('Vi søger klubber med mindst '+MIN_WEEKLY_GUESTS.toLocaleString('da-DK')+' gæstebesøg om ugen.');
   }
   lines.push('Årstallet forudsætter '+OPEN_WEEKS+' ugers drift. Efter prøveperioden ser vi på de faktiske køb sammen. Derefter kan Flashbox stoppe med 14 dages varsel. I kan stoppe når som helst.');
   return lines.join(' ');
