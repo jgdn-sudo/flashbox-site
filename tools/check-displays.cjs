@@ -19,8 +19,12 @@ async function checkPage(page, route) {
   assert.equal(await method.locator('summary').innerText(),'Sådan regner vi');
   assert(!await page.locator('#continuation').isVisible());
   assert(!await page.locator('#firstYear, #firstYearResult').isVisible());
+  if (route.startsWith('/beregner')) {
+    assert.equal(await page.locator('#annualPrintsResult').isVisible(), !route.includes('aftale=partner'));
+  }
   await method.locator('summary').click();
   assert(await page.locator('#continuation').isVisible());
+  if (route.startsWith('/beregner')) assert(await page.locator('#annualPrintsResult').isVisible());
   await method.locator('summary').click();
   if (route.includes('/praesentation/')) {
     assert(await page.isChecked('input[value="week"]'));
@@ -210,7 +214,10 @@ async function checkContact(page) {
     }).map(button => button.textContent));
     assert.deepEqual(failures, [], route + ' contact links');
   }
-  console.log('Contact anchors and buttons fit at 320px');
+  const team = page.locator('.team__photo');
+  await team.evaluate(img => img.decode());
+  assert(await team.isVisible());
+  console.log('Contact anchors and buttons fit at 320px, team photo loaded');
 }
 
 (async () => {

@@ -14,7 +14,7 @@ async function fixture(query=''){
  const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {dom,byId,input,close:()=>dom.window.close()};
 }
-test('calculator leads with one rounded yearly range and month, with usage stats available on request',async()=>{const f=await fixture('?gaester=600');try{
+test('public calculator shows annual income, monthly average and logo prints before the assumptions',async()=>{const f=await fixture('?gaester=600');try{
  // 8/12 (Jesper): the big number is an ordinary year. 11/12: rounded for scanning, no startbonus or guarantee on the public calculator.
  assert.equal(f.byId('annualResult').textContent,'8.200–15.200 kr.');
  assert.equal(f.byId('monthlyResult').textContent,'680–1.270 kr. om måneden');
@@ -73,7 +73,7 @@ test('launch partner estimates apply the 30 percent rate only to the scenarios t
 }finally{f.close()}});
 test('the sms link carries the entered guests and nights',async()=>{const f=await fixture('?gaester=600&naetter=3');try{
  const href=decodeURIComponent(f.byId('smsLead').getAttribute('href'));
- assert(href.startsWith('sms:+4540505488?&body='));assert(href.includes('ca. 600 gæster pr. aften og åbent 3 aftener om ugen'));assert(href.includes('personligt bud'));
+ assert(href.startsWith('sms:+4540505488?&body='));assert(href.includes('ca. 600 gæster pr. aften og åbent 3 aftener om ugen'));assert.match(href,/Hvornår kan I kigge forbi.*hvor boksen kan stå/);
 }finally{f.close();}});
 test('the calculator shows purchases per night and calls the prints fotostrips',async()=>{const f=await fixture('?gaester=500&naetter=2');try{
  assert.equal(f.byId('purchasesNightResult').textContent,'11–20');
@@ -128,9 +128,11 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  assert.doesNotMatch(landing,/wi-?fi|internet|smartstik|driftsalarmer|papir|målinger|500 gæster/i);
  const hero=copy('.hero');
  assert.match(hero,/andel af hvert køb/i);
- assert.match(hero,/fotostrips.*jeres logo/i);
- assert.match(hero,/Gæsterne køber.*fotostrips/i);
- assert.match(hero,/sætter boksen op og passer den/i);
+ assert.doesNotMatch(copy('.hero h1'),/\.$/);
+ assert.match(hero,/tager jeres logo med hjem/i);
+ assert.match(hero,/gratis reklame/i);
+ assert.match(hero,/Vi passer boksen/i);
+ assert.doesNotMatch(hero,/Gæsterne køber to fotostrips/i);
  assert.match(copy('.hero__terms'),/0 kr\. for klubben.*ingen binding/i);
  assert.ok(doc.querySelector('.hero__terms + a[href="/beregner/"]'));
  assert.ok(doc.querySelector('.hero img[alt*="logo"]'));
@@ -144,7 +146,10 @@ test('homepage leads with the club outcome and keeps a single earnings example',
  const example=doc.querySelector('#dashboard img');
  assert.match(example.src,/indtjening\.webp/);
  assert.match(example.alt,/andel.*ekskl\. moms/i);
- assert.match(decodeURIComponent(doc.querySelector('#kontakt a[href^="sms:"]').href),/gæstebesøg om ugen/i);
+ assert.match(copy('#faq'),/0,83 m²/);
+ assert.doesNotMatch(copy('#faq'),/\d+\s*cm\b/);
+ assert.match(copy('#kontakt'),/plads i jeres klub.*gratis og uforpligtende/i);
+ assert.match(decodeURIComponent(doc.querySelector('#kontakt a[href^="sms:"]').href),/gæstebesøg om ugen.*kigge forbi/i);
 });
 
 test('annual estimates reflect the continuation rule without deciding on actual sales',async t=>{
@@ -408,15 +413,38 @@ test('both calculator modes leave assumptions collapsed until requested',async t
     assert.equal(details.tagName,'DETAILS');
     assert.equal(details.open,false);
     assert.equal(details.querySelector('summary').textContent,'Sådan regner vi');
-    for(const id of ['continuation','termsDescription','firstYearResult','annualPrintsResult','purchasesNightResult'])
+    for(const id of ['continuation','termsDescription','firstYearResult','purchasesNightResult'])
       assert(details.contains(f.byId(id)),id);
     const results=f.byId('calculationResults').cloneNode(true);
     results.querySelector('#method').remove();
     assert.match(results.textContent,/kr\. om måneden/);
+    assert.equal(details.contains(f.byId('annualPrintsResult')),Boolean(suffix));
+    if(!suffix){
+      assert.match(results.textContent,/kr\. om måneden[\s\S]*Gratis reklame[\s\S]*fotostrips med jeres logo om året/);
+      assert.equal(results.querySelectorAll('#annualPrintsResult').length,1);
+      assert.equal(f.byId('printEstimate').hidden,false);
+      f.input('naetter','0');
+      assert.equal(f.byId('printEstimate').hidden,true);
+      f.input('naetter','2');
+      assert.equal(f.byId('printEstimate').hidden,false);
+    }
     assert.doesNotMatch(results.textContent,/%|52 ugers|3 køb pr|kalendermåned|14 dages/);
     details.open=true;
     f.input('gaester','');
     assert.equal(details.open,false);
     assert.equal(f.byId('termsDescription').textContent,'');
+  }
+});
+
+test('contact pages and calculator fallbacks invite the club to a visit',async t=>{
+  for (const route of ['index.html','om-os/index.html','beregner/index.html','beregner.html']){
+    const dom=new JSDOM(await readFile(new URL('../'+route,import.meta.url),'utf8'));
+    t.after(()=>dom.window.close());
+    const doc=dom.window.document;
+    assert.match(doc.querySelector('main').textContent,/gratis og uforpligtende/i);
+    const sms=decodeURIComponent(doc.querySelector('a[href^="sms:"]').href);
+    assert.match(sms,/kigge forbi.*hvor boksen kan stå/);
+    assert.doesNotMatch(sms,/personligt bud/);
+    if(route==='om-os/index.html')assert.match(doc.querySelector('.team img').alt,/Jesper og Robert/);
   }
 });

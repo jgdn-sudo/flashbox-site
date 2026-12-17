@@ -22,6 +22,8 @@ const internal=params.get('aftale')==='partner';
 $('aftale').value=internal?'partner':'normal';
 if(internal){
   $('aftaleField').hidden=false;
+  // Mødevisningen beholder både køb og fotostrips under “Sådan regner vi”.
+  $('method').insertBefore($('printEstimate'),$('continuation'));
   const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
   robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);
 }
@@ -34,7 +36,7 @@ function updateSms(guestCount){
   const link=$('smsLead');if(!link)return;
   const guests=guestCount===null?'[antal]':number(guestCount);
   const nights=$('naetter').checkValidity()?$('naetter').value:'[antal]';
-  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights==='1'?'aften':'aftener'} om ugen. Kan vi få et personligt bud på, hvad vi kan tjene?`;
+  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights==='1'?'aften':'aftener'} om ugen. Hvornår kan I kigge forbi og se, hvor boksen kan stå?`;
   link.href='sms:+4540505488?&body='+encodeURIComponent(text);
 }
 const OUTPUTS=['annualResult','monthlyResult','purchasesNightResult','annualPrintsResult','firstYearResult'];
@@ -49,6 +51,7 @@ function render(){
   const closed=data?.nights===0;
   $('continuation').textContent=model.continuationNote(data);
   $('taxLabel').textContent=closed?'Ingen åbningsaftener valgt. Vælg mindst én aften for at se et estimat.':openNote;
+  $('printEstimate').hidden=closed||!data;
   $('method').hidden=closed||!data;
   if ($('method').hidden) $('method').open=false;
   $('internalDetails').hidden=!internal||closed||!data;

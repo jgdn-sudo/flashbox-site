@@ -4,9 +4,9 @@ Static GitHub Pages site. Publish the main branch from the repository root. The 
 
 ## Current rules, 17 December 2026
 
-The homepage leads with the club’s earnings, two photo strips with the club logo, and the calculator. It states the six-week minimum once. The app preview shows only the fictional earnings example. Keep the introductory share, connectivity and equipment instructions out of public marketing copy. The video and meeting media are unchanged. The public strip image is a WebP export of the standard print artwork.
+The homepage leads with earnings, free advertising and managed service. The public calculator shows annual logo prints below the estimated earnings. The contact links invite clubs to arrange a visit. The About page uses Jesper and Robert’s own test strips. The homepage states the six-week minimum once. The app preview shows only the fictional earnings example. Keep the introductory share, connectivity and equipment instructions out of public marketing copy. The video and meeting media are unchanged. The public strip image is a WebP export of the standard print artwork.
 
-The public calculator shows an ordinary year and its monthly average, rounded to the nearest 100 and 10 kroner respectively. Both estimates exclude VAT. “Sådan regner vi” contains assumptions and print estimates. In meeting mode (`/beregner/?aftale=partner`) it also contains year one and the full terms. This is a display option on a static site. Business assumptions are maintained in Notion.
+The public calculator shows an ordinary year and its monthly average, rounded to the nearest 100 and 10 kroner respectively. Both estimates exclude VAT. “Sådan regner vi” contains assumptions and estimated purchases per night. In meeting mode (`/beregner/?aftale=partner`) it also contains the print estimate, year one and the full terms. This is a display option on a static site. Business assumptions are maintained in Notion.
 
 | Agreement | First 42 days | From day 43 | From day 43 in qualifying months | Full six-week minimum |
 |---|---:|---:|---:|---:|
