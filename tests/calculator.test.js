@@ -132,7 +132,7 @@ test('large-volume range exactly follows reference multipliers when no guarantee
  assert.equal(result.high.guaranteeTopUp,0);
 });
 
-test('both calculator URLs have a working SMS invitation to visit the club',async()=>{
+test('both calculator URLs have a working SMS link for an earnings estimate',async()=>{
  for(const file of ['../beregner/index.html','../beregner.html']){const page=await readFile(new URL(file,import.meta.url),'utf8');assert(page.includes('id="smsLead"'));assert(page.includes('Skriv en sms'));assert(!page.includes('Skriv til os på WhatsApp'));}
 });
 

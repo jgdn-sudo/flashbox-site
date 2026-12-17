@@ -34,7 +34,7 @@ function updateSms(guestCount){
   const link=$('smsLead');if(!link)return;
   const guests=guestCount===null?'[antal]':number(guestCount);
   const nights=$('naetter').checkValidity()?$('naetter').value:'[antal]';
-  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights==='1'?'aften':'aftener'} om ugen. Hvornår kan I kigge forbi og se, hvor boksen kan stå?`;
+  const text=`Hej Flashbox! Vi er [klubbens navn] i [by]. Vi har ca. ${guests} gæster pr. aften og åbent ${nights} ${nights==='1'?'aften':'aftener'} om ugen. Kan vi få et personligt bud på, hvad vi kan tjene?`;
   link.href='sms:+4540505488?&body='+encodeURIComponent(text);
 }
 const OUTPUTS=['annualResult','monthlyResult','purchasesNightResult','annualPrintsResult','firstYearResult'];
