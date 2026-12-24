@@ -223,35 +223,12 @@ test('bad grouping and decimals clear prices and SMS counts until corrected',asy
   assert.equal(model.parseGuests('0'),0);
 });
 
-test('homepage video restores the play button on rejection or media error, then reloads on retry',async t=>{
+test('homepage shows a still picture of the box and no video',async()=>{
   const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
-  const dom=new JSDOM(html,{runScripts:'outside-only'});
-  t.after(()=>dom.window.close());
-  const w=dom.window,d=w.document;
-  const film=d.querySelector('.video video'),button=d.querySelector('.video__play');
-  const caption=d.querySelector('.video__caption'),initial=caption.textContent;
-  let loads=0,attempts=0;
-  film.load=()=>{loads++};
-  film.play=async()=>{if(++attempts===1)throw Error('offline')};
-  w.eval([...d.scripts].find(s=>s.textContent.includes('video__play')).textContent);
-  button.click();
-  await new Promise(resolve=>setTimeout(resolve,0));
-  assert.equal(button.disabled,false);
-  assert.equal(film.controls,false);
-  assert(!button.closest('.is-playing'));
-  assert.match(caption.textContent,/prøve igen/);
-  button.click();
-  assert.equal(film.controls,true);
-  assert.equal(caption.textContent,initial);
-  Object.defineProperty(film,'error',{value:{code:2}});
-  film.dispatchEvent(new w.Event('error'));
-  assert(!button.disabled);
-  assert.match(button.getAttribute('aria-label'),/igen/);
-  button.click();
-  assert.equal(loads,1);
-  assert.equal(attempts,3);
-  assert.equal(film.controls,true);
-  assert.equal(caption.textContent,initial);
+  const d=new JSDOM(html).window.document;
+  assert.equal(d.querySelector('video'),null);
+  assert.doesNotMatch(html,/\.mp4/);
+  assert(d.querySelector('.hero__box').getAttribute('src').startsWith('/assets/media/flashbox-poster.jpg'));
 });
 
 test('browser history restores price and SMS from restored fields, including invalid values',async t=>{

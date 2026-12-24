@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="Flashbox · Tjen ekstra på jeres klubaftener">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=30">
+<link rel="stylesheet" href="/assets/css/style.css?v=31">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=4">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
@@ -46,12 +46,8 @@
       <a class="btn btn--primary" href="/beregner/">Se, hvad I kan tjene <span aria-hidden="true">→</span></a>
     </div>
     <figure class="hero__media">
-      <div class="video">
-        <video src="/assets/media/flashbox.mp4?v=2c65c66d" poster="/assets/media/flashbox-poster.jpg?v=bea67c0e" controls playsinline preload="none" width="1080" height="1920" aria-label="Video: sådan bruger gæsterne Flashbox" aria-describedby="film-info"></video>
-        <button class="video__play" type="button" aria-label="Afspil videoen" aria-describedby="film-info" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
-      </div>
+      <img class="hero__box" src="/assets/media/flashbox-poster.jpg?v=bea67c0e" width="1080" height="1920" alt="Visualisering af fotoboksen Flashbox med forhæng, skærm og kortbetaling">
       <img class="hero__prints" src="/assets/img/fotostrips.webp?v=273c8e43" width="540" height="817" alt="To ens fotostrips med tre billeder og plads til jeres logo nederst">
-      <figcaption class="video__caption" id="film-info" role="status">16 sek.</figcaption>
     </figure>
   </div>
 </section>
@@ -145,47 +141,5 @@
   </div>
 </footer>
 
-<script>
-(()=>{
-  const box=document.querySelector('.video');
-  if(!box)return;
-  const film=box.querySelector('video'),play=box.querySelector('.video__play');
-  const caption=box.parentElement.querySelector('.video__caption');
-  const initial=caption.textContent;
-  let attempt=0;
-  film.controls=false;
-  play.hidden=false;
-  function retry(){
-    attempt++;
-    box.classList.remove('is-playing');
-    film.controls=false;
-    play.disabled=false;
-    play.setAttribute('aria-label','Prøv at afspille videoen igen');
-    caption.textContent='Videoen kunne ikke afspilles. Tryk på afspil for at prøve igen.';
-    if(document.activeElement===film)play.focus({preventScroll:true});
-  }
-  film.addEventListener('error',retry);
-  play.addEventListener('click',async()=>{
-    const current=++attempt;
-    play.disabled=true;
-    caption.textContent=initial;
-    try{
-      if(film.error)film.load();
-      film.controls=true;
-      box.classList.add('is-playing');
-      film.focus({preventScroll:true});
-      const bounds=box.getBoundingClientRect();
-      if((bounds.top<0||bounds.bottom>window.innerHeight) &&
-         matchMedia('(max-width:720px),(pointer:coarse) and (max-width:1024px) and (max-height:520px)').matches){
-        const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-        box.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'});
-      }
-      await film.play();
-    }catch{
-      if(current===attempt)retry();
-    }
-  });
-})();
-</script>
 </body>
 </html>

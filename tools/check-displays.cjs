@@ -178,8 +178,7 @@ async function checkClubExamples(page) {
       const shot = document.querySelector('#dashboard img');
       const screen = shot.parentElement;
       const prints = document.querySelector('.hero__prints').getBoundingClientRect();
-      const play = document.querySelector('.video__play span').getBoundingClientRect();
-      const video = document.querySelector('.video').getBoundingClientRect();
+      const box = document.querySelector('.hero__box').getBoundingClientRect();
       const pillars = [...document.querySelectorAll('#fordele .pillar')].map(item=>item.getBoundingClientRect());
       const b = shot.getBoundingClientRect();
       return [
@@ -187,9 +186,9 @@ async function checkClubExamples(page) {
         b.width > 160 && b.x >= 0 && b.right <= innerWidth + 1,
         // The visible portion includes the amount but stops before the next paragraph.
         screen.clientHeight / b.width > .79 && screen.clientHeight / b.width < .84,
-        prints.width > 100 && prints.left >= 0 && prints.right < play.left,
-        innerWidth > 720 || (Math.abs(video.left + video.right - innerWidth) < 1 &&
-          prints.left < video.left && prints.right > video.left && video.height <= innerHeight),
+        prints.width > 100 && prints.left >= 0 && prints.right < box.left + box.width / 2,
+        innerWidth > 720 || (Math.abs(box.left + box.right - innerWidth) < 1 &&
+          prints.left < box.left && prints.right > box.left && box.height <= innerHeight),
         document.documentElement.scrollWidth <= innerWidth,
         pillars.length === 3 && pillars.every((p,i) => i===0 || (innerWidth<=820
           ? p.top >= pillars[i-1].bottom : p.top === pillars[0].top && p.left >= pillars[i-1].right))
@@ -261,41 +260,8 @@ async function checkContact(page) {
       assert(await page.locator('#film').evaluate(film => film.paused));
       console.log(route, 'failed preload, failed playback, retry and pause OK');
     }
-    rejectVideo = true;
-    await page.goto(origin + '/');
-    const play = page.locator('.video__play');
-    const caption = page.locator('.video__caption');
-    const initial = await caption.innerText();
-    await play.click();
-    await page.getByText('Videoen kunne ikke afspilles.', {exact:false}).waitFor();
-    assert.ok(await play.isVisible());
-    rejectVideo = false;
-    await play.click();
-    await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
-    assert.equal(await caption.innerText(), initial);
-    assert.ok(await play.isHidden());
-    assert.ok(await page.locator('.hero__prints').isHidden());
-    await page.setViewportSize({width:390,height:844});
-    await page.goto(origin + '/');
-    await page.evaluate(() => document.fonts.ready);
-    const poster = await page.locator('.video').boundingBox();
-    assert(poster.width >= 345 && poster.y + poster.height > 844);
-    // Click the visible play icon without first scrolling the entire player into view.
-    await page.click('.video__play span');
-    await page.waitForFunction(() => {
-      const film = document.querySelector('.video video');
-      const r = film.getBoundingClientRect();
-      return film.currentTime > 0 && r.top >= 0 && r.bottom <= innerHeight &&
-        Math.abs(r.top + r.bottom - innerHeight) < 2;
-    });
-    const playing = await page.locator('.video video').boundingBox();
-    assert(Math.abs(playing.x) < 1 && Math.abs(playing.width - 390) < 1);
-    assert(Math.abs(playing.height - playing.width * 16/9) < 1);
-    assert(await page.evaluate(() => document.querySelector('video').playsInline &&
-      !document.fullscreenElement && document.documentElement.scrollWidth <= innerWidth));
-    assert(await page.locator('.hero__prints').isHidden());
     assert.deepEqual(errors, []);
-    console.log('Video retry and centred inline mobile playback OK, no page errors');
+    console.log('No page errors');
   } finally {
     await browser.close();
   }
