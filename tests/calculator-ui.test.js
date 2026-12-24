@@ -69,7 +69,7 @@ test('normal deal is the default and hidden; ?aftale=partner shows the deal, rat
 test('launch partner estimates apply the 30 percent rate only to the scenarios that qualify',async()=>{const f=await fixture('?gaester=1000&aftale=partner');try{
  assert.equal(f.byId('annualResult').textContent,'17.000–38.000 kr.');
  assert.equal(f.byId('firstYearResult').textContent,'19.000–40.900 kr.');
- assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb pr. boks efter refusioner/);
+ assert.match(f.byId('termsDescription').textContent,/30 %.*250 betalte køb om måneden efter refusioner.*750 køb i et helt kvartal/);
 }finally{f.close()}});
 test('the sms link carries the entered guests and nights',async()=>{const f=await fixture('?gaester=600&naetter=3');try{
  const href=decodeURIComponent(f.byId('smsLead').getAttribute('href'));
@@ -86,7 +86,7 @@ test('standard calculator prices each end of the range separately without disclo
  assert.equal(f.byId('naetter').value,'2');
  assert.equal(f.byId('annualResult').textContent,'13.600–31.600 kr.');
  assert.equal(f.byId('termsDescription').textContent,'');
- assert.match(f.byId('method').textContent,/månedsgennemsnit.*kalendermåned/);
+ assert.match(f.byId('method').textContent,/gennemsnit.*hvert kvartal/);
  assert.match(decodeURIComponent(f.byId('smsLead').href),/åbent 2 aftener/);
 });
 

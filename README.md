@@ -8,12 +8,12 @@ The homepage and social preview focus on “Tjen ekstra på jeres klubaftener”
 
 The public calculator shows an ordinary year and its monthly average, rounded to the nearest 100 and 10 kroner respectively. Both estimates exclude VAT. “Sådan regner vi” contains assumptions, estimated purchases per night and annual logo prints. In meeting mode (`/beregner/?aftale=partner`) it also contains year one and the full terms. This is a display option on a static site. Business assumptions are maintained in Notion.
 
-| Agreement | First 42 days | From day 43 | From day 43 in qualifying months | Full six-week minimum |
+| Agreement | First 42 days | From day 43 | From day 43 in qualifying quarters | Full six-week minimum |
 |---|---:|---:|---:|---:|
 | Standard | 40% | 20% | 25% | DKK 2,500 |
 | Launch partner | 50% | 25% | 30% | DKK 3,500 |
 
-A box qualifies at 250 paid purchases after refunds in a calendar month. Introductory purchases count towards the threshold and keep their original rate. The higher ongoing rate applies to every eligible purchase in that month. Since the calculator has no calendar or actual monthly sales, it estimates the monthly count as the annual count divided by twelve for each scenario. Uneven months can change actual earnings. With 1,000 guests per night and two nights a week the standard range is DKK 13,600–31,600. Public pages omit share rates. Meeting decks lead with earnings in kroner. Rates, including the Pigen & Trompeten estimate’s actual rate and each end of the standard range, appear only inside “Sådan regner vi”.
+A box qualifies at 750 paid purchases after refunds in a calendar quarter, worded to clubs as 250 a month on average. The first quarter's threshold is reduced by its days. Introductory purchases count towards the threshold and keep their original rate. The higher ongoing rate applies to every eligible purchase in that quarter. Since the calculator has no calendar or actual sales, it estimates the quarterly count as the annual count divided by four for each scenario. Uneven quarters can change actual earnings. With 1,000 guests per night and two nights a week the standard range is DKK 13,600–31,600. Public pages omit share rates. Meeting decks lead with earnings in kroner. Rates, including the Pigen & Trompeten estimate’s actual rate and each end of the standard range, appear only inside “Sådan regner vi”.
 
 Estimates assume 52 weeks of operation. The calculator checks for 1,000 guest visits per week, using the weekly total or the nightly average times opening nights. Flashbox keeps the box in place through the six-week review unless the club stops it. After the review Flashbox can terminate with 14 days’ notice. The club may stop at any time. There is no automatic sales cutoff.
 

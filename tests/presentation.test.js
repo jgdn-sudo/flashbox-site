@@ -30,7 +30,8 @@ for (const deck of ['pt-k7q3','std-r8n2']) {
     const {w,$,enter}=await deckFixture(t,deck);
     const doc=w.document;
     assert.deepEqual([...doc.querySelectorAll('.chips button')].map(b=>Number(b.dataset.g)),[1000,1500,2000,3000]);
-    assert.match(doc.querySelector('.benefits').textContent,/Uden internet aftaler vi med jer, hvordan personalet starter og lukker boksen/);
+    // The Pigen & Trompeten deck deliberately leaves the internet sentence out of slide 2 (9296c03).
+    assert.equal(/Uden internet aftaler vi med jer, hvordan personalet starter og lukker boksen/.test(doc.querySelector('.benefits').textContent),deck==='std-r8n2');
     assert.doesNotMatch(doc.querySelector('.benefits').textContent,/Passer sig selv|på stikket|træk stikket|slukker automatisk/i);
     const guarantee=doc.querySelector('[aria-label="Indtjeningsgaranti"]').textContent;
     assert.match(guarantee,/tidligt stop tilpasses garantien/);
@@ -244,7 +245,7 @@ for (const deck of ['pt-k7q3','std-r8n2']) {
       assert.match(visible.querySelector('#annual').textContent,/kr\./);
       assert.match(visible.querySelector('#monthly').textContent,/kr\. om måneden/);
       assert.match(visible.textContent,/Estimat ekskl\. moms/);
-      assert.match(method.textContent,/250 betalte køb efter refusioner/);
+      assert.match(method.textContent,/250 betalte køb om måneden efter refusioner\. Vi gør det op pr\. kvartal/);
       assert.match(method.textContent,deck==='pt-k7q3'?/50 %[\s\S]*25 %[\s\S]*30 %/:/40 %[\s\S]*20 %[\s\S]*25 %/);
       assert.equal(method.open,false);
     }

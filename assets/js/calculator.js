@@ -17,18 +17,19 @@ export function parseGuests(raw) {
   return guests<=100000?guests:null;
 }
 export const GUEST_ERROR='Skriv et helt antal gæster fra 0 til 100.000, fx 1000 eller 1.000.';
-// Terms mirror Notion's register. Amounts are excl. VAT; the initial period is 42 days.
+// Terms mirror Notion's register. Amounts are excl. VAT; the initial period is 42 days. The tier counts paid
+// purchases per calendar quarter: 750, or 250 a month on average.
 export const STANDARD_TERMS=Object.freeze({
   initialShare:0.40,
   share:0.20,
   minimumInitialIncome:2500,
-  volumeTier:Object.freeze({minimumPurchases:250,share:0.25})
+  volumeTier:Object.freeze({minimumPurchases:750,share:0.25})
 });
 export const LAUNCH_PARTNER_TERMS=Object.freeze({
   initialShare:0.50,
   share:0.25,
   minimumInitialIncome:3500,
-  volumeTier:Object.freeze({minimumPurchases:250,share:0.30})
+  volumeTier:Object.freeze({minimumPurchases:750,share:0.30})
 });
 const pct=n=>Math.round(n*100)+' %';
 const kr=(n,d=0)=>new Intl.NumberFormat('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n)+' kr.';
@@ -36,7 +37,7 @@ export function termsDescription(terms=STANDARD_TERMS){
   checkTerms(terms);
   const tier=terms.volumeTier;
   const tierDescription=tier
-    ? ' Fra uge 7 stiger andelen til '+pct(tier.share)+' af alle køb efter opstartsperioden i en kalendermåned med mindst '+tier.minimumPurchases+' betalte køb pr. boks efter refusioner. Køb i de første seks uger tæller med i månedens antal og beholder deres oprindelige sats. Estimatet bruger det gennemsnitlige antal køb pr. måned.'
+    ? ' Fra uge 7 stiger andelen til '+pct(tier.share)+', når boksen i gennemsnit har mindst '+tier.minimumPurchases/3+' betalte køb om måneden efter refusioner. Det gøres op pr. kvartal, altså '+tier.minimumPurchases+' køb i et helt kvartal, og gælder alle kvartalets køb efter opstartsperioden. Køb i de første seks uger tæller med og beholder deres oprindelige sats. I det første kvartal tilpasses grænsen efter antal dage. Estimatet bruger et gennemsnitligt kvartal.'
     : '';
   const regularRate=tier?'som udgangspunkt '+pct(terms.share):pct(terms.share);
   return 'Beregneren tager udgangspunkt i tre køb pr. 100 gæstebesøg og viser et spænd fra 70 til 130 % af det forventede antal køb, som Fotonbox’ offentlige beregner. Spændet er valgt i modellen, ikke målt usikkerhed. Jeres andel beregnes af salget ekskl. moms. Vi bruger '+pct(terms.initialShare)+' de første seks uger og '+regularRate+' de følgende 46 uger, svarende til '+kr(NET_PRICE*terms.initialShare,2)+' og '+kr(NET_PRICE*terms.share,2)+' pr. køb efter moms.'+tierDescription+' Indtjeningsgarantien er '+kr(terms.minimumInitialIncome)+' ekskl. moms for alle 42 dage. Stopper I tidligere, beregnes garantien forholdsmæssigt frem til og med den dag, I giver besked. I hver ende af spændet medregnes kun den nødvendige forskel op til minimum.';
@@ -53,7 +54,7 @@ function checkTerms(terms){
 }
 function ongoingShare(annualPurchases,terms){
   const tier=terms.volumeTier;
-  return tier&&annualPurchases/12>=tier.minimumPurchases?tier.share:terms.share;
+  return tier&&annualPurchases/4>=tier.minimumPurchases?tier.share:terms.share;
 }
 const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
 export function calculateYearFromPurchases(purchases,terms=STANDARD_TERMS){
@@ -62,7 +63,7 @@ export function calculateYearFromPurchases(purchases,terms=STANDARD_TERMS){
   return cents(purchases*NET_PRICE*ongoingShare(purchases,terms));
 }
 // Keep whole weekly visits all the way through pricing. Rounding the nightly
-// average first can move a club across the 250-purchase boundary.
+// average first can move a club across the 750-purchase boundary.
 export function calculateScenario(count,nights,usagePercent,terms=STANDARD_TERMS,period='night'){
   checkTerms(terms);
   if(!Number.isInteger(count)||count<0||count>100000||!Number.isInteger(nights)||nights<0||nights>7||
@@ -115,5 +116,5 @@ export function continuationNote(range,{includeTerms=true}={}){
 
 /** Public fine print without share percentages (Jesper 7/12): the rates come in the meeting and the agreement. */
 export function publicTermsDescription(terms=STANDARD_TERMS){
-  return 'Beregneren tager udgangspunkt i tre køb pr. 100 gæstebesøg og viser et spænd fra 70 til 130 % af det forventede antal køb. Spændet er valgt i modellen, ikke målt usikkerhed. Jeres andel beregnes af salget ekskl. moms. Estimatet bruger et månedsgennemsnit. Den faktiske andel afhænger af antallet af betalte køb efter refusioner pr. boks i hver kalendermåned. Indtjeningsgarantien er '+kr(terms.minimumInitialIncome)+' ekskl. moms for alle 42 dage. Stopper I tidligere, beregnes garantien forholdsmæssigt frem til og med den dag, I giver besked. Jeres præcise andel står i tilbuddet.';
+  return 'Beregneren tager udgangspunkt i tre køb pr. 100 gæstebesøg og viser et spænd fra 70 til 130 % af det forventede antal køb. Spændet er valgt i modellen, ikke målt usikkerhed. Jeres andel beregnes af salget ekskl. moms. Estimatet bruger et gennemsnit. Den faktiske andel afhænger af antallet af betalte køb efter refusioner pr. boks i hvert kvartal. Indtjeningsgarantien er '+kr(terms.minimumInitialIncome)+' ekskl. moms for alle 42 dage. Stopper I tidligere, beregnes garantien forholdsmæssigt frem til og med den dag, I giver besked. Jeres præcise andel står i tilbuddet.';
 }

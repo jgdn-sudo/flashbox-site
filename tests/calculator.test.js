@@ -6,8 +6,8 @@ const STD=STANDARD_TERMS,LP=LAUNCH_PARTNER_TERMS;
 
 test('approved after-VAT amounts per purchase for standard and launch-partner terms',()=>{
  assert.equal(PRICE,39);assert.equal(NET_PRICE,31.2);
- assert.deepEqual({...STD},{initialShare:0.40,share:0.20,minimumInitialIncome:2500,volumeTier:{minimumPurchases:250,share:0.25}});
- assert.deepEqual({...LP},{initialShare:0.50,share:0.25,minimumInitialIncome:3500,volumeTier:{minimumPurchases:250,share:0.30}});
+ assert.deepEqual({...STD},{initialShare:0.40,share:0.20,minimumInitialIncome:2500,volumeTier:{minimumPurchases:750,share:0.25}});
+ assert.deepEqual({...LP},{initialShare:0.50,share:0.25,minimumInitialIncome:3500,volumeTier:{minimumPurchases:750,share:0.30}});
  assert.equal(NET_PRICE*STD.initialShare,12.48);assert.equal(NET_PRICE*STD.share,6.24);
  assert.equal(NET_PRICE*LP.initialShare,15.6);assert.equal(Math.round(NET_PRICE*LP.share*100)/100,7.8);
  for(const terms of [STD,LP])assert(Object.isFrozen(terms)&&Object.isFrozen(terms.volumeTier));
@@ -59,10 +59,12 @@ test('invalid values cannot produce misleading numeric results',()=>{
  for(const people of [NaN,0,3])assert.throws(()=>calculateRange(600,2,people));assert.throws(()=>calculateYearFromPurchases(-1));
  for(const terms of [null,{},{initialShare:0.4,share:1.2,minimumInitialIncome:2500},{initialShare:0.4,share:0.2,minimumInitialIncome:-1},{initialShare:NaN,share:0.2,minimumInitialIncome:2500}])assert.throws(()=>calculateScenario(600,2,3,terms));
 });
-test('standard tier applies to all ordinary purchases from a monthly average of 250, never to the first 42 days',()=>{
+test('standard tier applies to all ordinary purchases from 750 a quarter, never to the first 42 days',()=>{
  assert.equal(calculateYearFromPurchases(150*12),11232);
  assert.equal(calculateYearFromPurchases(249*12),18645.12);
  assert.equal(calculateYearFromPurchases(250*12),23400);
+ assert.equal(calculateYearFromPurchases(749*4),18695.04);
+ assert.equal(calculateYearFromPurchases(750*4),23400);
  assert.equal(calculateYearFromPurchases(251*12),23493.6);
  assert.equal(calculateYearFromPurchases(400*12),37440);
  assert.equal(calculateYearFromPurchases(30*2*52),24336);
@@ -73,7 +75,7 @@ test('standard tier applies to all ordinary purchases from a monthly average of 
  assert.equal(above.firstYearAnnual,26020.8);
  assert.equal(calculateYearFromPurchases(1656,LP),12916.8);
 });
-test('launch partner gets 30 percent of all purchases at 250 per month',()=>{
+test('launch partner gets 30 percent of all purchases at 750 per quarter',()=>{
  assert.equal(calculateYearFromPurchases(249*12,LP),23306.4);
  assert.equal(calculateYearFromPurchases(250*12,LP),28080);
  assert.equal(calculateYearFromPurchases(251*12,LP),28192.32);
@@ -89,7 +91,7 @@ test('terms descriptions state the figures of each term set',()=>{
  const lp=termsDescription(LP);for(const text of ['25 % de følgende 46 uger','15,60 kr. og 7,80 kr.','Fra uge 7 stiger andelen til 30 %','Indtjeningsgarantien er 3.500 kr.'])assert(lp.includes(text),text);
  for(const terms of [STD,LP]){
   const description=termsDescription(terms);
-  for(const text of ['kalendermåned med mindst 250 betalte køb pr. boks efter refusioner','Køb i de første seks uger tæller med','gennemsnitlige antal køb pr. måned','frem til og med den dag, I giver besked'])assert(description.includes(text),text);
+  for(const text of ['i gennemsnit har mindst 250 betalte køb om måneden efter refusioner','gøres op pr. kvartal, altså 750 køb i et helt kvartal','Køb i de første seks uger tæller med','gennemsnitligt kvartal','frem til og med den dag, I giver besked'])assert(description.includes(text),text);
  }
 });
 test('both old and canonical calculator URLs contain the same controls',async()=>{
@@ -119,7 +121,8 @@ test('meeting decks: public-standard deck and the Pigen & Trompeten launch-partn
   const front=page.replace(/<details id="method"[\s\S]*?<\/details>/,'');
   assert.doesNotMatch(front,/\d+\s*%|250 betalte|månedsgennemsnit|52 ugers drift/);
   assert.match(page,/<summary>Sådan regner vi<\/summary>/);
-  assert.match(page,/månedsgennemsnit.*kalendermåned/);
+  assert.match(page,/mindst 250 betalte køb om måneden.*pr\. kvartal, altså 750 køb/);
+  assert.doesNotMatch(page,/kalendermåned/);
   assert.match(page,/forholdsmæssigt frem til og med den dag, I giver besked/);
  }
 });
