@@ -223,12 +223,14 @@ test('bad grouping and decimals clear prices and SMS counts until corrected',asy
   assert.equal(model.parseGuests('0'),0);
 });
 
-test('homepage shows a still picture of the box and no video',async()=>{
+test('homepage shows only the photo strips, no box picture or video',async()=>{
   const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
   const d=new JSDOM(html).window.document;
   assert.equal(d.querySelector('video'),null);
   assert.doesNotMatch(html,/\.mp4/);
-  assert(d.querySelector('.hero__box').getAttribute('src').startsWith('/assets/media/flashbox-poster.jpg'));
+  assert.doesNotMatch(html,/flashbox-poster/);
+  assert.equal(d.querySelectorAll('.hero img').length,1);
+  assert(d.querySelector('.hero__prints'));
 });
 
 test('browser history restores price and SMS from restored fields, including invalid values',async t=>{

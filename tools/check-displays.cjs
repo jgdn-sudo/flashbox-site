@@ -178,7 +178,6 @@ async function checkClubExamples(page) {
       const shot = document.querySelector('#dashboard img');
       const screen = shot.parentElement;
       const prints = document.querySelector('.hero__prints').getBoundingClientRect();
-      const box = document.querySelector('.hero__box').getBoundingClientRect();
       const pillars = [...document.querySelectorAll('#fordele .pillar')].map(item=>item.getBoundingClientRect());
       const b = shot.getBoundingClientRect();
       return [
@@ -186,9 +185,8 @@ async function checkClubExamples(page) {
         b.width > 160 && b.x >= 0 && b.right <= innerWidth + 1,
         // The visible portion includes the amount but stops before the next paragraph.
         screen.clientHeight / b.width > .79 && screen.clientHeight / b.width < .84,
-        prints.width > 100 && prints.left >= 0 && prints.right < box.left + box.width / 2,
-        innerWidth > 720 || (Math.abs(box.left + box.right - innerWidth) < 1 &&
-          prints.left < box.left && prints.right > box.left && box.height <= innerHeight),
+        prints.width > 100 && prints.left >= 0 && prints.right <= innerWidth,
+        innerWidth > 720 || Math.abs(prints.left + prints.right - innerWidth) < 1,
         document.documentElement.scrollWidth <= innerWidth,
         pillars.length === 3 && pillars.every((p,i) => i===0 || (innerWidth<=820
           ? p.top >= pillars[i-1].bottom : p.top === pillars[0].top && p.left >= pillars[i-1].right))
